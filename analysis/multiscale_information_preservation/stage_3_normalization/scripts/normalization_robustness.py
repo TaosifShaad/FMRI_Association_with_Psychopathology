@@ -812,7 +812,7 @@ def load_inputs(dest):
 
 
 def protected_paths():
-    return [p for p in F.PROTECTED if p != F.PHENO] + [INPUTS / "methodological_roster_60.tsv", INPUTS / "temporal_subset_manifest.tsv.gz",
+    return [p for p in F.protected_inputs() if p != F.PHENO] + [INPUTS / "methodological_roster_60.tsv", INPUTS / "temporal_subset_manifest.tsv.gz",
                                                        PREV / "config.json", PREV_DIAG / "report.md", PREV_DIAG / "normalization_sensitivity.tsv.gz",
                                                        PREV_DIAG / "completion.json", Path(F.__file__), Path(D.__file__)]
 

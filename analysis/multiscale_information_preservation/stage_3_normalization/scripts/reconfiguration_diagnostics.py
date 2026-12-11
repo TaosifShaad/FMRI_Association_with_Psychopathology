@@ -735,7 +735,7 @@ def compute(dest, job):
     config = S2.load_policy()
     for p, h in S2.FROZEN.items():
         require(F.sha(p) == h, f"Frozen Stage 2 input changed: {p}")
-    before = {str(p): F.sha(p) for p in F.PROTECTED + [PREV / "participant_roster.tsv", PREV / "temporal_subset_manifest.tsv.gz",
+    before = {str(p): F.sha(p) for p in F.protected_inputs() + [PREV / "participant_roster.tsv", PREV / "temporal_subset_manifest.tsv.gz",
                                                        PREV / "participant_reliability.tsv", PREV / "regional_reliability.tsv",
                                                        F.__file__]}
     synth = synthetic_tests()

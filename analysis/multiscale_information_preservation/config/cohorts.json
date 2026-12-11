@@ -1,0 +1,71 @@
+{
+  "created": "2026-12-08",
+  "methodological_60": {
+    "file": "config/methodological_roster_60.tsv",
+    "roster_sha256": "c22660cd275214de79bd8de4e575d148725ce83a8222f827f51d5c01c4e50475",
+    "file_sha256": "fc58841c1a6524db56099c6f127e3683877dcb9f894133d8e04fbd776203255f",
+    "sites": {
+      "HBNsiteCBIC": 30,
+      "HBNsiteRU": 30
+    },
+    "used_by": [
+      "9128063",
+      "9236822",
+      "9287169"
+    ],
+    "status": "historical exploratory cohort (reproduced on the same participants; not independent validation)"
+  },
+  "development_449": {
+    "file": "config/development_cohort_449.tsv",
+    "roster_sha256": "d86a97db2db0324355a2df68dd704cf525d548c43cb903dc3e9b9942ed7ec800",
+    "sites": {
+      "HBNsiteRU": 266,
+      "HBNsiteCBIC": 183
+    },
+    "source": [
+      "models/cnn_isc/config/development_manifest.json (ids only)",
+      "metadata/stage4_predictive_benchmark_v01.json (site)"
+    ],
+    "folds": {
+      "file": "config/development_folds_449.tsv",
+      "file_sha256": "88f9572fca618401a71f1455dbddf3eee0757bfe3f67fec325b8f0686df9b4bb",
+      "source": "models/cnn_isc/config/development_manifest.json (outer/inner id lists only; target fields not accessed)",
+      "source_sha256": "8672dd12ce9e5c936716a1b9934cfb7c160359483b73f2bca3671b1e6d4e1c2e",
+      "outer": 5,
+      "inner_per_outer": 4,
+      "frozen": "2026-12-08 before any Stage 5A classifier evaluation"
+    }
+  },
+  "confirmation_389": {
+    "file": "config/confirmation_cohort_389.tsv",
+    "roster_sha256": "53df04f052d78ef489d16d876181520e5fbdf72697b95f11f57633a2e0416ec4",
+    "sites": {
+      "HBNsiteRU": 236,
+      "HBNsiteCBIC": 153
+    },
+    "status": "Completed in reliability confirmation job 9868863; reporting resume 9874000"
+  },
+  "benchmark_reserve": {
+    "status": "PROTECTED: no recordings, images or outcomes accessed; final benchmark evaluation not performed",
+    "split_file": "metadata/stage4_predictive_benchmark_v01.json",
+    "split_file_sha256": "fbaefa564c8df23d49998375709cf5a7931b2c863a0f86dddb34de483ffd6ad1",
+    "reserve_count": 121,
+    "overlap_with_development": 0,
+    "definition": "Original PSC-SD benchmark reserve: the 121 IDs in metadata/stage4_predictive_benchmark_v01.json[\"reserve\"]."
+  },
+  "temporal_subsets": {
+    "file": "config/temporal_subset_manifest.tsv.gz",
+    "file_sha256": "f8296d52a54f5146a8a1a9f5da1c98ed6a4ee6b1bb35800ba2fa2a0b17b51830",
+    "source": "models/reconfiguration_estimation/validation/results/reconfiguration_feasibility_v01/9128063/temporal_subset_manifest.tsv.gz"
+  },
+  "isc_admitted_reserve": {
+    "status": "PROTECTED: no recordings, images or outcomes accessed",
+    "definition": "ISC-admitted benchmark reserve: plan.json subjects with eligible=true and group=\"benchmark_reserve\"",
+    "source": "scripts/preprocessing/stage_3/ISC/results/isc_production_exp/7793951/frozen/plan.json",
+    "source_sha256": "1185e00e6d7a15de2dcb7a8fec11301c7c04d262adf2984a9948a7f32b4acc03",
+    "reserve_count": 108,
+    "subset_of_original_reserve": true,
+    "overlap_with_development": 0,
+    "ids_sha256": "47f8addef658f2d800013dc8a1d5c9693474ae29216b54b7460326f56fa04c89"
+  }
+}
