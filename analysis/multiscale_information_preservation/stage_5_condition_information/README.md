@@ -1,17 +1,20 @@
 # Condition information
 
-Stage 5A uses the frozen 449-person development cohort, paired Rest/Movie
-PSC-SD and participant-grouped nested folds. The technical and nonspatial
-controls, regional/voxel models, spatial permutation and feature-fusion
-comparisons, and cross-site metrics are in the retained implementation.
-See [reviewed results](results/stage_5a.md). The corrected A10 loader uses
-condition-specific rows only. A10b excludes the limbic seed.
-Paired ordering accuracy asks which image in a pair scores as Movie; it is
-different from ordinary single-image classification accuracy.
+Stage 5A compares nonspatial, regional and voxelwise representations, including
+ReHo and six-network FC. The corrected A10 loader uses Rest and Movie rows
+only and excludes the limbic seed from A10b. See
+[reviewed Stage 5A results](results/stage_5a.md).
 
-Historical execution requires the local frozen cohort/fold TSVs, source split,
-atlas and atlas plan, processed PSC-SD maps, motion QC and A10 connectivity
-anatomical feature table. `HBN_CONNECTIVITY_RESULT` selects the table's
-directory. The source audit accepts explicit source, atlas plan and Stage 5A
-result paths. Its original local compact-feature NPZ is an authorized-only
-input. No participant matrices or predictions are included.
+Stage 5B evaluates G0/G0m, Gaussian smoothing, prefiltered downsampling and
+spatial components on the frozen 449 and paired nested folds. See
+[reviewed Stage 5B results](results/stage_5b.md). Both stages require local
+authorized cohort/fold TSVs, atlas, PSC-SD maps and motion QC. Stage 5A also
+uses the connectivity anatomy table via `HBN_CONNECTIVITY_RESULT`. The
+independent A10 audit takes explicit source, atlas plan and result arguments.
+
+Stage 5B requires the original Stage 5A result bundle via
+`HBN_STAGE5A_RESULT`, including saved private out-of-fold/cross-site
+predictions, the compact feature evidence and
+`checkpoint/pca_info.json`. The portable publication does not supply those
+artifacts or establish exact checkpoint regeneration. The provided source
+preserves the historical methodology and is not an end-to-end verified replay.
