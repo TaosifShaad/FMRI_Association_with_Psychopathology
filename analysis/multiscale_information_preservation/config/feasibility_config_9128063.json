@@ -1,0 +1,182 @@
+{
+  "experiment": "reconfiguration_feasibility_v01",
+  "job_id": "9128063",
+  "roster_sha256": "c22660cd275214de79bd8de4e575d148725ce83a8222f827f51d5c01c4e50475",
+  "roster_n": 60,
+  "seed": 41973,
+  "bootstrap": 5000,
+  "selection": "Frozen 449 development cohort (models/cnn_isc/config/development_manifest.json, 'id' only; \u2282 stage4 development split). Sites HBNsiteCBIC and HBNsiteRU, 30 each; within site 3 age tertiles \u00d7 3 motion tertiles (motion = mean of Rest and Movie mean FD from the frozen Stage 2 QC table), proportional largest-remainder allocation, numpy default_rng(41973) sampling without replacement in stratum order. Sex and retained frames reported descriptively.",
+  "strata": [
+    {
+      "site": "HBNsiteCBIC",
+      "age_tertile": 0,
+      "motion_tertile": 0,
+      "available": 8,
+      "selected": 1
+    },
+    {
+      "site": "HBNsiteCBIC",
+      "age_tertile": 0,
+      "motion_tertile": 1,
+      "available": 21,
+      "selected": 4
+    },
+    {
+      "site": "HBNsiteCBIC",
+      "age_tertile": 0,
+      "motion_tertile": 2,
+      "available": 32,
+      "selected": 5
+    },
+    {
+      "site": "HBNsiteCBIC",
+      "age_tertile": 1,
+      "motion_tertile": 0,
+      "available": 17,
+      "selected": 3
+    },
+    {
+      "site": "HBNsiteCBIC",
+      "age_tertile": 1,
+      "motion_tertile": 1,
+      "available": 23,
+      "selected": 4
+    },
+    {
+      "site": "HBNsiteCBIC",
+      "age_tertile": 1,
+      "motion_tertile": 2,
+      "available": 21,
+      "selected": 3
+    },
+    {
+      "site": "HBNsiteCBIC",
+      "age_tertile": 2,
+      "motion_tertile": 0,
+      "available": 36,
+      "selected": 6
+    },
+    {
+      "site": "HBNsiteCBIC",
+      "age_tertile": 2,
+      "motion_tertile": 1,
+      "available": 17,
+      "selected": 3
+    },
+    {
+      "site": "HBNsiteCBIC",
+      "age_tertile": 2,
+      "motion_tertile": 2,
+      "available": 8,
+      "selected": 1
+    },
+    {
+      "site": "HBNsiteRU",
+      "age_tertile": 0,
+      "motion_tertile": 0,
+      "available": 21,
+      "selected": 2
+    },
+    {
+      "site": "HBNsiteRU",
+      "age_tertile": 0,
+      "motion_tertile": 1,
+      "available": 27,
+      "selected": 3
+    },
+    {
+      "site": "HBNsiteRU",
+      "age_tertile": 0,
+      "motion_tertile": 2,
+      "available": 41,
+      "selected": 5
+    },
+    {
+      "site": "HBNsiteRU",
+      "age_tertile": 1,
+      "motion_tertile": 0,
+      "available": 17,
+      "selected": 2
+    },
+    {
+      "site": "HBNsiteRU",
+      "age_tertile": 1,
+      "motion_tertile": 1,
+      "available": 33,
+      "selected": 4
+    },
+    {
+      "site": "HBNsiteRU",
+      "age_tertile": 1,
+      "motion_tertile": 2,
+      "available": 38,
+      "selected": 4
+    },
+    {
+      "site": "HBNsiteRU",
+      "age_tertile": 2,
+      "motion_tertile": 0,
+      "available": 51,
+      "selected": 6
+    },
+    {
+      "site": "HBNsiteRU",
+      "age_tertile": 2,
+      "motion_tertile": 1,
+      "available": 28,
+      "selected": 3
+    },
+    {
+      "site": "HBNsiteRU",
+      "age_tertile": 2,
+      "motion_tertile": 2,
+      "available": 10,
+      "selected": 1
+    }
+  ],
+  "subsets": {
+    "block_frames": 12,
+    "final_block": "positions 240-246 (7 frames) form block 20, assigned to A by alternation",
+    "chronological": "positions 0-123 vs 124-246 (original indices 3-126 vs 127-249)",
+    "matching": "all four subsets thinned to the minimum available retained count via floor((j+0.5)*n_avail/n) on sorted available positions",
+    "min_frames": 75,
+    "min_df": 40,
+    "min_df_duration": 30,
+    "max_condition_number": 10000.0,
+    "budgets": [
+      60,
+      80,
+      100
+    ],
+    "nesting": "100 \u2282 matched; 80 \u2282 100; 60 \u2282 80 (same thinning rule)"
+  },
+  "regression": "Subset design: intercept, original-coordinate linear trend, the 29 production confound columns (24 motion incl. upstream fMRIPrep derivatives/squares from the complete recording, 5 aCompCor from the complete recording) restricted to the subset rows and standardized within the subset; rank by SVD tolerance as Stage 2. PSC baseline = voxel mean over the subset frames.",
+  "shared_control": "full-recording production residuals at the subset positions; SD = sqrt(RSS_subset / (n_subset * df_full / n_full)); not independent",
+  "smoothing": {
+    "fwhm": {
+      "B0": 0.0,
+      "B1": 2.0,
+      "B2": 4.0,
+      "B3": 6.0,
+      "B4": 8.0
+    },
+    "sigma_voxels": {
+      "B0": 0.0,
+      "B1": 0.42466090014400953,
+      "B2": 0.8493218002880191,
+      "B3": 1.2739827004320285,
+      "B4": 1.6986436005760381
+    },
+    "truncate": 4.0,
+    "min_mass": 0.5
+  },
+  "thresholds": {
+    "sign_eps": 0.1,
+    "region_min_voxels": 10,
+    "region_min_fraction": 0.5,
+    "min_pairs": 30
+  },
+  "nrmse_scale": "RMSE / spatial SD of the subset-average map ((a+b)/2) on the same support",
+  "processing_wall_seconds": 245.12340951804072,
+  "worker_cpu_seconds": 920.7911471120003
+}
