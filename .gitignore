@@ -277,3 +277,6 @@ slurms/
 !/prediction_models/results/internalizing/absolute_pscsd_change.json
 !/prediction_models/results/internalizing/signed_emotional_change.json
 !/prediction_models/results/internalizing/signed_emotional_change_catboost.json
+
+# Reviewed aggregate analysis evidence
+!/analysis/multiscale_information_preservation/stage_1_representation_audit/results/summary.md
