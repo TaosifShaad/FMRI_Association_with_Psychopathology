@@ -221,3 +221,46 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local research inputs and generated outputs
+/data/*
+!/data/README.md
+/processed/
+/metadata/
+/private/
+/local/
+results/*
+!results/README.md
+checkpoints/
+outputs/
+*.nii
+*.nii.gz
+participants.tsv
+*participant_manifest*
+*participant_accounting*
+*download_manifest*
+*predictions.tsv*
+*predictions.csv*
+processing_record.json
+
+# Credential and local environment files
+/fmri_env/
+.env.*
+!.env.example
+credentials.json
+secrets.json
+*.pem
+*.key
+.netrc
+.git-credentials
+
+# Temporary files and scheduler artifacts
+tmp/
+temp/
+*.tmp
+*.swp
+*.bak
+*.out
+*.err
+*.slurm
+slurms/
