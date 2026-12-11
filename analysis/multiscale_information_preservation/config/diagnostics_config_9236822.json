@@ -1,0 +1,77 @@
+{
+  "experiment": "reconfiguration_diagnostics_v01",
+  "job_id": "9236822",
+  "roster_sha256": "c22660cd275214de79bd8de4e575d148725ce83a8222f827f51d5c01c4e50475",
+  "previous_job": "9128063",
+  "seed": 41973,
+  "bootstrap": 5000,
+  "primary_contrasts": {
+    "C1": "Change in the signed voxel Pearson-minus-Spearman gap (distributed): participant median of [(Pearson-Spearman) under E3 (directional exclusion of the 1% most extreme |change| voxels, averaged over both defining subsets)] minus [(Pearson-Spearman) under E0]. Negative = gap reduced.",
+    "C2": "Change in chronological signed voxel Pearson: participant median of [Pearson under N1 shared full-recording denominator] minus [Pearson under N0 original subset-specific PSC].",
+    "C3": "Boundary/interior normalized disagreement ratio (distributed, N0): participant median of ND_shell / ND_interior, ND = mean((D_A-D_B)^2) / (mean(D_A^2)+mean(D_B^2)) within the stratum (scale-free; shell = production mask minus 6-neighbour interior; interior = all other mask voxels).",
+    "C4": "Change in median-across-regions across-participant Spearman of regional mean signed change (distributed): L1 (minus each participant's subset-specific whole-brain mean change) minus L0, on common eligible regions; regional correlations recomputed inside each bootstrap replicate.",
+    "C5": "Participant median of [within-participant voxel Spearman(A,B) of the fine component D-L4] minus [same for the broad component L4] (distributed, common smoothing support).",
+    "C6": "Participant median within-participant voxel Spearman(A,B) of the component removed by 4 mm smoothing (D-L4); secondary: its difference from the original-map Spearman on the same support."
+  },
+  "bootstrap_rule": "5,000 site-stratified participant bootstrap replicates (participants keep all maps together); statistic recomputed per replicate (median over resampled participants; C4 recomputes regional correlations); nominal 2.5/97.5 percentiles and Bonferroni 0.05/6 two-sided percentiles.",
+  "multiplicity": "Bonferroni over 6 primary contrasts",
+  "decision_rules": {
+    "tail": "C1 reduces the median Pearson-Spearman gap by >= 50% (relative to the E0 gap)",
+    "normalization": "C2 >= 0.15",
+    "boundary": "C3 > 2",
+    "global": "C4 <= -0.15",
+    "fine_unstable": "median fine-scale (D-L4) voxel Spearman after E3 exclusion < 0.60",
+    "removed_reproducible": "C6 lower nominal CI > 0.30 and 4 mm amplitude retention < 0.80",
+    "temporal": "chronological signed voxel Spearman under N1 + E3 is >= 0.10 below distributed (participant medians)",
+    "classification": "A if tail or normalization; B if fine_unstable and removed_reproducible and not A; C if global, or neither fine_unstable nor removed_reproducible; D if temporal. Exactly one -> that category; several -> E (mixed, all listed); none -> E (inconclusive)."
+  },
+  "extreme_configs": {
+    "E1": 0.001,
+    "E2": 0.005,
+    "E3": 0.01,
+    "E4": 0.05
+  },
+  "winsor_configs": {
+    "E5": [
+      0.005,
+      0.995
+    ],
+    "E6": [
+      0.01,
+      0.99
+    ]
+  },
+  "random_controls": "seed 41973, 3 realizations",
+  "floors": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "denominator_fractions": [
+    0.025,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "scales_fwhm_mm": [
+    0.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0
+  ],
+  "boundary_strata": {
+    "shell": "production mask minus 6-neighbour interior (feasibility interior())",
+    "distance": "scipy distance_transform_edt(mask, sampling=2 mm): Euclidean distance from each mask voxel centre to the nearest non-mask voxel centre",
+    "interior_le4mm": "interior and distance <= 4 mm",
+    "interior_4to6mm": "4 < distance <= 6 mm",
+    "interior_gt6mm": "distance > 6 mm"
+  },
+  "normalized_disagreement": "ND = mean((A-B)^2)/(mean(A^2)+mean(B^2))",
+  "gap_direction": "Pearson minus Spearman; C1 negative = gap reduced",
+  "component_reliability": "within-participant voxel Spearman between subsets",
+  "voxel_bootstrap_replicates": 200,
+  "implementation_sha256": "3cf01dd52f9f1ef2f4b792bc60afc22d3b053834ac4b1a52dc61cd583023411e",
+  "compute_stage_sha256": "74b1a0884d13c569b9da8b39899f76cccad6332ed1cbc19dc7e751ae703b661b",
+  "feasibility_sha256": "b4fb319e78321f0122df310a8b4914057f28e7ec276d94dee8686f4104752157"
+}

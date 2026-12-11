@@ -1,0 +1,128 @@
+{
+  "experiment": "normalization_robustness_v01",
+  "job_id": "9287169",
+  "roster_sha256": "c22660cd275214de79bd8de4e575d148725ce83a8222f827f51d5c01c4e50475",
+  "previous_jobs": {
+    "feasibility": "9128063",
+    "diagnostics": "9236822",
+    "diagnostics_resumed_reporting": "9238483"
+  },
+  "seed": 41973,
+  "bootstrap": 5000,
+  "full_configs": {
+    "N0": [
+      "mean",
+      null
+    ],
+    "N3a": [
+      "mean",
+      0.05
+    ],
+    "N3b": [
+      "mean",
+      0.1
+    ],
+    "N3c": [
+      "mean",
+      0.2
+    ],
+    "N4a": [
+      "median",
+      null
+    ],
+    "N4b": [
+      "trim",
+      null
+    ],
+    "N4c": [
+      "median",
+      0.1
+    ]
+  },
+  "subset_configs": {
+    "N1": [
+      "mean",
+      null
+    ],
+    "N2": [
+      "fullmean",
+      null
+    ],
+    "N3a": [
+      "mean",
+      0.05
+    ],
+    "N3b": [
+      "mean",
+      0.1
+    ],
+    "N3c": [
+      "mean",
+      0.2
+    ],
+    "N4a": [
+      "median",
+      null
+    ],
+    "N4b": [
+      "trim",
+      null
+    ],
+    "N4c": [
+      "median",
+      0.1
+    ]
+  },
+  "trim_fraction_each_end": 0.1,
+  "floor_reference": {
+    "full_mean": "Stage 2 positive median of the full-recording mean over valid common anatomical-mask voxels (exact production population)",
+    "other": "positive median of the same estimator over the production shared mask (per participant, condition and subset)"
+  },
+  "invalid_policy": "baseline <= 0 or non-finite -> invalid; floors never validate; paired comparisons use joint finite support",
+  "smoothing_reps": [
+    "N1",
+    "N3b",
+    "N4a",
+    "N4b"
+  ],
+  "fwhm_mm": [
+    0.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0
+  ],
+  "real_contrasts": {
+    "R1": "chronological within-participant signed voxel Pearson: median(N2) - median(N1)  [shared-preprocessing reference]",
+    "R2": "distributed within-participant signed voxel Spearman: median(N3b) - median(N1)",
+    "R3": "distributed within-participant signed voxel Spearman: median(N4a) - median(N1)",
+    "R4": "distributed across-participant voxel Spearman: median over voxels (N3b) - (N1)",
+    "R5": "distributed across-participant voxel Spearman: median over voxels (N4a) - (N1)",
+    "R6": "distributed fine-scale residual H4 within-participant Spearman: median(N3b) - median(N1)"
+  },
+  "voxel_bootstrap": "R4/R5: 2000 site-stratified participant bootstrap replicates; voxel set fixed in advance as a random subsample of 20000 common-support voxels (seed 41973); median across-participant Spearman recomputed per replicate. Participants are resampled; voxels are never resampled.",
+  "multiplicity": {
+    "real": "Bonferroni over 6",
+    "simulation": "Bonferroni over 3 primary (N3b, N4a, N4b)"
+  },
+  "simulation_criteria": {
+    "c1": "relative RMSE reduction >= 10% over S3-S5 (full recording), Bonferroni CI excludes 0 for primary candidates",
+    "c2": "RMSE increase <= 5% in each of S1, S2",
+    "c3": "low-baseline amplitude ratio (S2) >= 0.90 x original",
+    "c4": "S0 false-change RMS <= 1.05 x original",
+    "c5": "S7 across-participant accuracy >= original - 0.02"
+  },
+  "decision_rules": {
+    "production_unaffected": "median participant fraction of production voxels with full-recording baseline < 10% of the Stage 2 positive median (either condition) <= 1% AND median full-recording signed-change Pearson vs N0 >= 0.95 for N3b and N4a",
+    "A": "production_unaffected AND no deployable candidate passes all simulation criteria c1-c5",
+    "B": "NOT production_unaffected AND at least one deployable candidate passes c1-c5",
+    "C": "H4 distributed within-participant Spearman < 0.7 (original) AND reproducible (H4 within Spearman >= 0.4 or across-participant H4 voxel Spearman >= 0.3) AND simulation smoothing harms (S7 full-recording RMSE at 4 mm > unsmoothed, or fine-scale recovery drops by > 0.1)",
+    "D": "some predefined simple representation (original/N3b/N4a/N4b, FWHM 0-8 mm) reaches distributed within Spearman >= 0.8 AND across-participant voxel Spearman >= 0.7 with simulated S7 RMSE at that FWHM <= unsmoothed",
+    "E": "a candidate improves real-data reliability (Bonferroni CI > 0) while failing simulation accuracy c1 or c2, or none of A-D supported"
+  },
+  "low_baseline_rel": 0.2,
+  "implementation_sha256": "6a8cb1046e25d083219af90da4c4662e637737f2f9bd9e07cf30b201691d181a",
+  "compute_stage_sha256": "e583c9dae993757518b243e2f6d43170232dda98796d688ed8d40deaf301530f",
+  "feasibility_sha256": "b4fb319e78321f0122df310a8b4914057f28e7ec276d94dee8686f4104752157",
+  "diagnostics_sha256": "c28a0eb97880e5474614e7a9106568e3316f746cb0b5dd7eaed7b720ae00b67d"
+}
