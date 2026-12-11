@@ -1,0 +1,7 @@
+# Separate environment for the retained CatBoost model.
+# Portable wheels and combined installation have not been verified.
+numpy==1.26.4
+scipy==1.17.1
+pandas==2.3.3
+scikit-learn==1.8.0
+catboost==1.2.7
