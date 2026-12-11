@@ -1,0 +1,106 @@
+{
+  "status": "COMPLETE",
+  "checks_passed": 68,
+  "checks_total": 68,
+  "cohort_n": 389,
+  "job": 9868863,
+  "reporting_resume_job": 9874000,
+  "rows": [
+    {
+      "representation": "G0",
+      "voxel_size_mm": "2",
+      "compression_ratio_vs_shared_mask_measured": "1",
+      "matched_cohort_paired_accuracy": "0.89717224",
+      "within_rest_spearman": "0.95834665",
+      "within_movie_spearman": "0.95618934",
+      "within_signed_spearman": "0.63163288",
+      "identification_within_site_signed": "1",
+      "centered_rms_retention_signed_vs_G0m": "1.1373315",
+      "between_participant_variance_retention_signed_within_site": ""
+    },
+    {
+      "representation": "G0m",
+      "voxel_size_mm": "2",
+      "compression_ratio_vs_shared_mask_measured": "1.0203298",
+      "matched_cohort_paired_accuracy": "0.88431877",
+      "within_rest_spearman": "0.95599202",
+      "within_movie_spearman": "0.95363793",
+      "within_signed_spearman": "0.62240147",
+      "identification_within_site_signed": "1",
+      "centered_rms_retention_signed_vs_G0m": "1",
+      "between_participant_variance_retention_signed_within_site": "1"
+    },
+    {
+      "representation": "G4",
+      "voxel_size_mm": "2",
+      "compression_ratio_vs_shared_mask_measured": "1.0203298",
+      "matched_cohort_paired_accuracy": "0.89717224",
+      "within_rest_spearman": "0.99343078",
+      "within_movie_spearman": "0.99322945",
+      "within_signed_spearman": "0.78674965",
+      "identification_within_site_signed": "1",
+      "centered_rms_retention_signed_vs_G0m": "0.44129443",
+      "between_participant_variance_retention_signed_within_site": "0.33449903"
+    },
+    {
+      "representation": "G8",
+      "voxel_size_mm": "2",
+      "compression_ratio_vs_shared_mask_measured": "1.0203298",
+      "matched_cohort_paired_accuracy": "0.9151671",
+      "within_rest_spearman": "0.99731054",
+      "within_movie_spearman": "0.99727538",
+      "within_signed_spearman": "0.87259319",
+      "identification_within_site_signed": "0.99871465",
+      "centered_rms_retention_signed_vs_G0m": "0.27555529",
+      "between_participant_variance_retention_signed_within_site": "0.24708261"
+    },
+    {
+      "representation": "G12",
+      "voxel_size_mm": "2",
+      "compression_ratio_vs_shared_mask_measured": "1.0203298",
+      "matched_cohort_paired_accuracy": "0.92030848",
+      "within_rest_spearman": "0.99791971",
+      "within_movie_spearman": "0.9978311",
+      "within_signed_spearman": "0.90558671",
+      "identification_within_site_signed": "0.99871465",
+      "centered_rms_retention_signed_vs_G0m": "0.21109888",
+      "between_participant_variance_retention_signed_within_site": "0.23857975"
+    },
+    {
+      "representation": "D8",
+      "voxel_size_mm": "8",
+      "compression_ratio_vs_shared_mask_measured": "65.162738",
+      "matched_cohort_paired_accuracy": "0.92544987",
+      "within_rest_spearman": "0.99791088",
+      "within_movie_spearman": "0.99780754",
+      "within_signed_spearman": "0.90554968",
+      "identification_within_site_signed": "0.99871465",
+      "centered_rms_retention_signed_vs_G0m": "0.21982698",
+      "between_participant_variance_retention_signed_within_site": "0.23919202"
+    },
+    {
+      "representation": "F",
+      "voxel_size_mm": "2",
+      "compression_ratio_vs_shared_mask_measured": "1.0203298",
+      "matched_cohort_paired_accuracy": "0.8277635",
+      "within_rest_spearman": "0.76134603",
+      "within_movie_spearman": "0.75629682",
+      "within_signed_spearman": "0.57306264",
+      "identification_within_site_signed": "1",
+      "centered_rms_retention_signed_vs_G0m": "0.75034618",
+      "between_participant_variance_retention_signed_within_site": "0.47525963"
+    },
+    {
+      "representation": "M",
+      "voxel_size_mm": "2",
+      "compression_ratio_vs_shared_mask_measured": "1.0203298",
+      "matched_cohort_paired_accuracy": "0.88174807",
+      "within_rest_spearman": "0.95338092",
+      "within_movie_spearman": "0.95301526",
+      "within_signed_spearman": "0.74931471",
+      "identification_within_site_signed": "1",
+      "centered_rms_retention_signed_vs_G0m": "0.2474447",
+      "between_participant_variance_retention_signed_within_site": "0.061099797"
+    }
+  ]
+}

@@ -286,3 +286,6 @@ slurms/
 
 # Reviewed aggregate analysis evidence
 !/analysis/multiscale_information_preservation/stage_5_condition_information/results/stage_5b.md
+
+# Reviewed aggregate analysis evidence
+!/analysis/multiscale_information_preservation/stage_2_reliability/results/stage_2b.json
