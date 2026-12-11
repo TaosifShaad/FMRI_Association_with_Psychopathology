@@ -1,0 +1,23 @@
+{
+  "metrics": {
+    "n": 449,
+    "mse": 1.0306119449524,
+    "rmse": 1.0151905953821676,
+    "mae": 0.855999722553766,
+    "r2": 0.005920226420330854,
+    "pearson": 0.08743829787481339,
+    "spearman": 0.08642705466152144,
+    "bias": 0.0032915203716236195,
+    "predicted_mean": 0.2256095044584833,
+    "predicted_sd": 0.1311944009200752,
+    "observed_mean": 0.22231798408685968,
+    "observed_sd": 1.01820908370699,
+    "sd_ratio": 0.12884819338130066,
+    "calibration_slope": 0.6786148534970691,
+    "calibration_intercept": 0.0692160232712197
+  },
+  "historical_saved_replay": {
+    "status": "PASS",
+    "max_abs_prediction_difference": 0.0
+  }
+}

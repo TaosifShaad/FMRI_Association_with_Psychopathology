@@ -1,0 +1,180 @@
+{
+  "models": {
+    "emotion_movie_sex": {
+      "target": "externalizing",
+      "target_column": "externalizing_mcelroy_harmonized_all_samples",
+      "method": "dem7",
+      "blocks": [
+        "movie_psc_sd",
+        "positive",
+        "negative"
+      ],
+      "n": 425,
+      "metadata": [
+        "sex"
+      ],
+      "roster_sha256": "62a610eb0d1f71de4ac2cde29e321c3391b135f946c0dce5971e1590cdf43679"
+    },
+    "movie_pscsd_sex": {
+      "target": "externalizing",
+      "target_column": "externalizing_mcelroy_harmonized_all_samples",
+      "method": "dem7",
+      "blocks": [
+        "movie_psc_sd"
+      ],
+      "n": 449,
+      "metadata": [
+        "sex"
+      ],
+      "roster_sha256": "d86a97db2db0324355a2df68dd704cf525d548c43cb903dc3e9b9942ed7ec800"
+    },
+    "movie_pscsd_standardized_pca": {
+      "target": "externalizing",
+      "target_column": "externalizing_mcelroy_harmonized_all_samples",
+      "method": "standardized",
+      "blocks": [
+        "movie_psc_sd"
+      ],
+      "n": 449,
+      "metadata": [],
+      "roster_sha256": "d86a97db2db0324355a2df68dd704cf525d548c43cb903dc3e9b9942ed7ec800"
+    },
+    "movie_standardized_pca_separate_penalty_m8": {
+      "target": "externalizing",
+      "target_column": "externalizing_mcelroy_harmonized_all_samples",
+      "method": "m8",
+      "blocks": [
+        "movie_psc_sd"
+      ],
+      "n": 449,
+      "metadata": [
+        "age",
+        "sex",
+        "bmi",
+        "handedness"
+      ],
+      "roster_sha256": "d86a97db2db0324355a2df68dd704cf525d548c43cb903dc3e9b9942ed7ec800"
+    },
+    "signed_gradient_change": {
+      "target": "internalizing",
+      "target_column": "internalizing_mcelroy_harmonized_all_samples",
+      "method": "ridge",
+      "blocks": [
+        "gradient_movie",
+        "gradient_rest"
+      ],
+      "n": 449,
+      "metadata": [],
+      "roster_sha256": "d86a97db2db0324355a2df68dd704cf525d548c43cb903dc3e9b9942ed7ec800"
+    },
+    "signed_gradient_change_age": {
+      "target": "internalizing",
+      "target_column": "internalizing_mcelroy_harmonized_all_samples",
+      "method": "age",
+      "blocks": [
+        "gradient_movie",
+        "gradient_rest"
+      ],
+      "n": 449,
+      "metadata": [
+        "age"
+      ],
+      "roster_sha256": "d86a97db2db0324355a2df68dd704cf525d548c43cb903dc3e9b9942ed7ec800"
+    },
+    "absolute_pscsd_change": {
+      "target": "internalizing",
+      "target_column": "internalizing_mcelroy_harmonized_all_samples",
+      "method": "ridge",
+      "blocks": [
+        "movie_psc_sd",
+        "rest_psc_sd"
+      ],
+      "n": 449,
+      "metadata": [],
+      "roster_sha256": "d86a97db2db0324355a2df68dd704cf525d548c43cb903dc3e9b9942ed7ec800"
+    },
+    "signed_emotional_change": {
+      "target": "internalizing",
+      "target_column": "internalizing_mcelroy_harmonized_all_samples",
+      "method": "ridge",
+      "blocks": [
+        "positive",
+        "negative",
+        "whole_rest"
+      ],
+      "n": 425,
+      "metadata": [],
+      "roster_sha256": "62a610eb0d1f71de4ac2cde29e321c3391b135f946c0dce5971e1590cdf43679"
+    },
+    "signed_emotional_change_catboost": {
+      "target": "internalizing",
+      "target_column": "internalizing_mcelroy_harmonized_all_samples",
+      "method": "catboost",
+      "blocks": [
+        "positive",
+        "negative",
+        "whole_rest"
+      ],
+      "n": 425,
+      "metadata": [],
+      "roster_sha256": "62a610eb0d1f71de4ac2cde29e321c3391b135f946c0dce5971e1590cdf43679"
+    }
+  },
+  "outer_folds": 5,
+  "inner_folds": 4,
+  "components": [
+    8,
+    16,
+    24,
+    32,
+    64
+  ],
+  "ridge_alphas": [
+    0.01,
+    0.1,
+    1,
+    10,
+    100,
+    1000
+  ],
+  "extended_alphas": [
+    0.01,
+    0.1,
+    1,
+    10,
+    100,
+    1000,
+    3000,
+    10000
+  ],
+  "separate_imaging": [
+    1,
+    10,
+    100,
+    1000,
+    10000
+  ],
+  "separate_metadata": [
+    0.01,
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "catboost": {
+    "depth": [
+      2,
+      4
+    ],
+    "iterations": [
+      100,
+      300
+    ],
+    "l2_leaf_reg": [
+      5,
+      20
+    ],
+    "learning_rate": 0.03,
+    "random_seed": 41973
+  }
+}
