@@ -488,7 +488,7 @@ def diagnostics(base, raw, voxels, labels, counts, motion, maps, parcels, names,
         for condition, values in [("rest", a), ("movie", b), ("movie_minus_rest", b-a),
                                   ("absolute_movie_minus_rest", abs(b-a))]:
             valid = np.isfinite(values) if condition in CONDITIONS else common
-            for name, row in zip(names, regional(values, parcels, valid)):
+            for name, row in zip(names, representations.regional(values, parcels, valid)):
                 anatomy.append(dict(**base, representation=key, condition=condition, region=name, **row))
     retained = [np.array(row["retained_original_indices"]) for row in motion]
     selected = motion[0]["selected_original_indices"]
