@@ -1,0 +1,96 @@
+{
+  "version": "v02",
+  "status": "PROPOSED_NOT_PRODUCTION_APPROVED",
+  "policy_name": "fd_censoring_for_temporal_sd",
+  "input_suffixes": {
+    "bold": "_space-MNI152NLin6Asym_res-2_desc-preproc_bold.nii.gz",
+    "mask": "_space-MNI152NLin6Asym_res-2_desc-brain_mask.nii.gz",
+    "confounds": "_desc-confounds_timeseries.tsv"
+  },
+  "selected_window": {
+    "start_index_inclusive": 3,
+    "stop_index_exclusive": 250,
+    "expected_frames": 247,
+    "tr_seconds": 0.8,
+    "duration_seconds": 197.6
+  },
+  "motion_detection": {
+    "fd_column": "framewise_displacement",
+    "fd_threshold_mm": 0.5,
+    "comparison": "greater_than",
+    "censor_previous_frames": 0,
+    "censor_following_frames": 0,
+    "also_censor_in_window_nonsteady_state_outliers": true,
+    "std_dvars_column": "std_dvars",
+    "std_dvars_diagnostic_threshold": 1.5,
+    "std_dvars_used_for_censoring": false,
+    "std_dvars_definition": "fMRIPrep standardized DVARS: derivative of RMS variance over brain voxels, standardized by the expected temporal-difference variance"
+  },
+  "condition_eligibility": {
+    "maximum_contaminated_fraction": 0.2,
+    "minimum_usable_frames": 160,
+    "minimum_effective_residual_df": 100,
+    "minimum_retained_span_fraction": 0.8,
+    "coverage_partitions": 4,
+    "minimum_retained_fraction_per_partition": 0.5,
+    "maximum_consecutive_contaminated_frames": 25,
+    "require_finite_fd_and_nuisance_confounds": true,
+    "require_exactly_five_acompcor_components": true
+  },
+  "nuisance_model": {
+    "motion_parameters": [
+      "trans_x",
+      "trans_y",
+      "trans_z",
+      "rot_x",
+      "rot_y",
+      "rot_z"
+    ],
+    "include_derivatives": true,
+    "include_squared_terms": true,
+    "acompcor_components": [
+      "a_comp_cor_00",
+      "a_comp_cor_01",
+      "a_comp_cor_02",
+      "a_comp_cor_03",
+      "a_comp_cor_04"
+    ],
+    "intercept": true,
+    "linear_trend": true,
+    "temporal_filter": "none",
+    "fit_rows": "usable_rows_only",
+    "percent_signal_change_mean_rows": "usable_rows_only"
+  },
+  "spatial_mask": {
+    "combine_anatomical_masks": "intersection",
+    "minimum_mean_bold_fraction_of_positive_median": 0.05,
+    "zero_definition_absolute_bold_le": 1e-06,
+    "maximum_zero_occupancy_fraction_each_condition": 0.01,
+    "minimum_retained_voxels": 100000,
+    "minimum_fraction_of_intensity_screened_mask": 0.98,
+    "exclude_nonfinite_voxels": true
+  },
+  "variability_estimator": {
+    "map": "temporal residual standard deviation in percent signal change units",
+    "included_residuals": "usable_rows_only",
+    "denominator": "n_usable_minus_rank_of_usable_design",
+    "formula": "sqrt(sum(residual_usable^2) / effective_residual_df)"
+  },
+  "paired_analysis": {
+    "require_both_conditions_eligible": true,
+    "force_equal_usable_frame_counts": false,
+    "usable_frame_difference_flag": 25,
+    "handling": "retain condition-specific usable rows and rank-adjusted estimates; record frame-count imbalance for sensitivity analysis"
+  },
+  "provisional_thresholds": [
+    "fd_threshold_mm",
+    "maximum_contaminated_fraction",
+    "minimum_usable_frames",
+    "minimum_effective_residual_df",
+    "minimum_retained_span_fraction",
+    "minimum_retained_fraction_per_partition",
+    "maximum_consecutive_contaminated_frames",
+    "usable_frame_difference_flag"
+  ],
+  "notes": "Proposed Stage 2 policy. Thresholds combine fMRIPrep/Nilearn conventions with objective cohort diagnostics and remain provisional until production approval. Standardized DVARS is diagnostic only to avoid censoring genuine movie-evoked BOLD transitions."
+}
