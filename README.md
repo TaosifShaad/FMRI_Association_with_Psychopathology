@@ -247,7 +247,7 @@ HBN_WORKERS=4 \
 - A4 regional features;
 - a Movie − Rest difference map.
 
-The maps were produced by the study's own PSC-SD writer and Stage 5 functions on synthetic BOLD inputs. They are not participant data and do not represent the cohort. HBN derivatives are not redistributed here because their redistribution terms are unclear. The sample README explains how authorized users can build the same files from their own data.
+The maps were produced by the study and Stage 5 functions on synthetic BOLD inputs. They are not participant data and do not represent the cohort. HBN derivatives are not redistributed here because their redistribution terms are unclear. The sample README explains how authorized users can build the same files from their own data.
 
 ## 9. Evaluation and analysis
 
