@@ -376,7 +376,18 @@ HBN_RUN_ID=1005 HBN_WORKERS=1 python -B "$ANALYSIS/stage_5_condition_information
 python -B "$ANALYSIS/stage_5_condition_information/scripts/atlas_orientation_correction.py" --synthetic-checks
 ```
 
-The baseline writes `performance_summary.tsv`, `paired_ordering_metrics.tsv` and reference artifacts under `stage_5_condition_information/results/condition_information_baseline_v01/1005/`. For historical correction, run the correction script from the authorized archive with `--output-dir` pointing to a new local directory. It writes `corrected_performance_summary.tsv`, `corrected_shuffle_control_comparison.tsv` and `corrected_primary_contrasts.tsv` for synthesis. For a historical benchmark, use the saved correction artifacts. [Stage 5 replay inputs](analysis/multiscale_information_preservation/stage_5_condition_information/README.md)
+The baseline writes `performance_summary.tsv`, `paired_ordering_metrics.tsv` and reference artifacts under `stage_5_condition_information/results/condition_information_baseline_v01/1005/`. For full correction, prepare the authorized archive with the original relative layout and the published correction driver. Run from the public checkout with the data and source layout described in the stage guide.
+
+```bash
+(
+  cd local/authorized-study-archive || exit 1
+  ROOT="$PWD" HBN_PROJECT_ROOT="$PWD" \
+    python -B "$ANALYSIS/stage_5_condition_information/scripts/atlas_orientation_correction.py" \
+    --output-dir "$PWD/local/corrected-condition"
+)
+```
+
+The correction writes `corrected_performance_summary.tsv`, `corrected_shuffle_control_comparison.tsv` and `corrected_primary_contrasts.tsv` for synthesis. For a historical benchmark, use the saved correction artifacts. [Stage 5 replay inputs](analysis/multiscale_information_preservation/stage_5_condition_information/README.md)
 
 ### Step 16 — Run multiscale condition discrimination
 
@@ -396,7 +407,12 @@ HBN_RUN_ID=1006 HBN_WORKERS=1 python -B "$ANALYSIS/stage_5_condition_information
 [Stage 2B](analysis/multiscale_information_preservation/stage_2_reliability/scripts/multiscale_reliability.py) uses the frozen 389-person roster, the original 60/449 rosters and subset indices, atlas, QC and production inputs, and the archived Stage 5A/5B selection and predictions. Exact replay uses the original Stage 5 source hashes. See [the replay instructions](analysis/multiscale_information_preservation/stage_2_reliability/README.md).
 
 ```bash
-python -B "$ANALYSIS/stage_2_reliability/scripts/multiscale_reliability.py" --help
+(
+  cd local/authorized-study-archive || exit 1
+  ROOT="$PWD" HBN_PROJECT_ROOT="$PWD" HBN_RUN_ID=1007 HBN_WORKERS=1 \
+    python -B "$ANALYSIS/stage_2_reliability/scripts/multiscale_reliability.py" \
+    --output-dir "$PWD/local/reliability-confirmation"
+)
 ```
 
 The historical driver writes `condition_specific_reliability.tsv`, `amplitude_retention.tsv`, `integration_ready_summary.tsv` and `completion.json` under `stage_2_reliability/results/multiscale_reliability_confirmation_v01/<run-id>/`. Stage 7 consumes these results. Stage 4 consolidation is part of the Stage 7 development driver in Step 20.
