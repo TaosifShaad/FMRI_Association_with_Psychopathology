@@ -75,6 +75,8 @@ Replace `desc-preproc_bold.nii.gz` with `desc-brain_mask.nii.gz` to get the mask
 
 Each BOLD file is about 0.7–1.05 GB, and the full set of pairs takes about 1.52 TiB. The externalizing scores and demographics come from the HBN phenotypic data, which HBN distributes separately under its own access terms.
 
+Clinical data used in the prediction experiments (target `externalizing_mcelroy_harmonized_all_samples`, with age and sex) are in [study-HBN_desc-participants.tsv](data/HBN_BIDS/study-HBN_desc-participants.tsv), an unmodified copy of the file from RBC [`HBN_BIDS`](https://github.com/ReproBrainChart/HBN_BIDS) at commit `053dfef3ec6179298ed3bbf39b54f8ec360df0d7` (Healthy Brain Network; Reproducible Brain Charts), redistributed under the dataset's CC BY-NC-SA licence for non-commercial use with attribution.
+
 **Licence and citation.** HBN data are distributed under CC BY 4.0, but some participants' data are under CC BY-NC-SA, which excludes commercial use. RBC's `HBN_BIDS` dataset declares CC BY-NC-SA. Follow the HBN and RBC terms and cite:
 
 - Alexander LM, et al. An open resource for transdiagnostic research in pediatric mental health and learning disorders. *Sci Data* 4, 170181 (2017). https://doi.org/10.1038/sdata.2017.181
