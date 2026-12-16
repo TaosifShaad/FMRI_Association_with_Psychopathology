@@ -181,9 +181,6 @@ def design_matrix(blocks, values):
 def candidates(config, method):
     if method == "m8":
         return list(product(config["separate_imaging"], config["separate_metadata"]))
-    if method == "catboost":
-        cb = config["catboost"]
-        return list(product(cb["depth"], cb["iterations"], cb["l2_leaf_reg"]))
     dimensions = [8] if method == "standardized" else config["components"]
     alphas = config["extended_alphas"] if method in {"dem7", "age"} else config["ridge_alphas"]
     return list(product(dimensions, alphas))
@@ -191,8 +188,12 @@ def candidates(config, method):
 
 def evaluate_candidates(matrix, metadata, y, train, held, spec, config, grid, outer=False):
     method = spec["method"]
-    fixed_width = method in {"standardized", "m8", "catboost"}
-    maximum = (64 if method == "catboost" or method == "age" else 8) if fixed_width or method == "age" else max(n for n, _ in grid)
+    if method == "age":
+        maximum = 64
+    elif method in {"standardized", "m8"}:
+        maximum = 8
+    else:
+        maximum = max(n for n, _ in grid)
     a, b = standardize(matrix[train], matrix[held])
     x, z, rank = project(a, b, maximum)
     if method in {"standardized", "m8"}:
@@ -209,22 +210,7 @@ def evaluate_candidates(matrix, metadata, y, train, held, spec, config, grid, ou
         m, mz = sex[train, None], sex[held, None]
     elif method in {"age", "m8"}:
         m, mz = metadata_design(metadata, spec["metadata"], train, held)
-    if method == "catboost":
-        from catboost import CatBoostRegressor, Pool
-        cb = config["catboost"]
-        if rank < 8:
-            return np.full((len(held), len(grid)), np.nan)
-        columns = [f"x{i}" for i in range(8)]
-        left = Pool(pd.DataFrame(x[:, :8], columns=columns), y[train])
-        right = Pool(pd.DataFrame(z[:, :8], columns=columns))
-        def predict(choice):
-            depth, iterations, l2 = choice
-            model = CatBoostRegressor(loss_function="RMSE", learning_rate=cb["learning_rate"],
-                                      depth=depth, iterations=iterations, l2_leaf_reg=l2,
-                                      random_seed=cb["random_seed"], thread_count=1,
-                                      allow_writing_files=False, verbose=False)
-            return model.fit(left).predict(right)
-    elif method == "m8":
+    if method == "m8":
         def predict(choice):
             a, b = np.sqrt(choice)
             return ridge_path(np.c_[x/a, m/b], np.c_[z/a, mz/b], y[train], [1.])[:, 0]
@@ -266,7 +252,10 @@ def file_sha(path):
 
 def check_replay(path, paths, configuration, roster, y, prediction, folds, selected, summary):
     reference = json.loads(path.read_text())
-    require(reference["configuration"] == configuration, "Historical scientific configuration differs")
+    replay_configuration = reference["configuration"]
+    # Older Ridge receipts included the unused settings for the exploratory tree model.
+    replay_configuration["settings"].pop("catboost", None)
+    require(replay_configuration == configuration, "Historical scientific configuration differs")
     require(reference["roster_sha256"] == roster_key(roster)
             and reference["input_sha256"] == {k: file_sha(p) for k, p in paths.items()},
             "Historical feature, cohort, target or fold identity differs")

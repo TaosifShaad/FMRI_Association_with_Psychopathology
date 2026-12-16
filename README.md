@@ -64,15 +64,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Create a separate environment for the CatBoost model, which targets NumPy 1.26.4. Use its Python executable for the exploratory CatBoost configuration.
-
-```bash
-python3.11 -m venv .venv-catboost
-.venv-catboost/bin/python -m pip install -r requirements-catboost.txt
-```
-
-The [main](requirements.txt) and [CatBoost](requirements-catboost.txt) requirements are separate. Atlas files are external inputs, supplied as NIfTI, XML or LUT files as described below. Slurm is optional for the standard Python entry points.
-
+Atlas files are external inputs, supplied as NIfTI, XML or LUT files as described below. Slurm is optional for the standard Python entry points.
 
 ## 4. Repository structure
 
@@ -87,7 +79,7 @@ The final study's two multiscale externalizing analyses are in [Analysis Stage 6
 
 ## 5. Sequential execution
 
-Run from the repository root with the main environment active, except for the CatBoost variant. The numbered steps cover upstream processing, representation branches, research analysis and clinical evaluation. The analysis replay blocks describe the published interfaces and their additional private prerequisites.
+Run from the repository root with the main environment active. The numbered steps cover upstream processing, representation branches, research analysis and clinical evaluation. The analysis replay blocks describe the published interfaces and their additional private prerequisites.
 
 ### Step 1 — Check out dataset metadata
 

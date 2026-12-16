@@ -174,6 +174,7 @@ conda-meta/
 
 # mypy
 .mypy_cache/
+.matplotlib/
 .dmypy.json
 dmypy.json
 
@@ -232,6 +233,7 @@ __marimo__/
 results/*
 !results/README.md
 checkpoints/
+checkpoint/
 outputs/
 *.nii
 *.nii.gz
@@ -244,6 +246,7 @@ participants.tsv
 processing_record.json
 
 # Credential and local environment files
+.venv-*/
 /fmri_env/
 .env.*
 !.env.example
@@ -252,6 +255,7 @@ secrets.json
 *.pem
 *.key
 .netrc
+.github-publish-token*
 .git-credentials
 
 # Temporary files and scheduler artifacts

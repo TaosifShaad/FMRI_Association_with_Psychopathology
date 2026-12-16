@@ -1,10 +1,9 @@
 # Retained psychopathology prediction
 
-The nine configurations in `config/retained.json` report exploratory
-development performance. The saved reference results are in
-`results/externalizing/` and `results/internalizing/` at their original
-numeric precision. The historical replay receipt passed for all nine.
-The publication checks did not refit any model.
+The eight runnable configurations in [the model registry](config/retained.json)
+report exploratory development performance. The saved [externalizing](results/externalizing/)
+and [internalizing](results/internalizing/) results retain their original numerical
+precision, including the aggregate for an earlier exploratory tree model.
 
 | Target | Retained features and model |
 | --- | --- |
@@ -16,7 +15,6 @@ The publication checks did not refit any model.
 | Internalizing | Signed regional gradient change + age, PCA/Ridge |
 | Internalizing | Absolute Movie-minus-Rest regional PSC-SD change, PCA/Ridge |
 | Internalizing | Positive-minus-whole-Rest and Negative-minus-whole-Rest features, concatenated for PCA/Ridge |
-| Internalizing | The same signed emotional change features, eight imaging PCs and CatBoost |
 
 ### Local inputs and ordinary execution
 
@@ -64,9 +62,7 @@ python -B prediction_models/scripts/evaluate_retained.py --model emotion_movie_s
 ```
 
 The output is an aggregate JSON summary plus selected hyperparameters by fold.
-The historical RGB ledger checked an alternate analysis roster and its archived
-provenance. None of these nine uses that roster. No RGB or ISC image inputs,
-archived reports or reference predictions are required for ordinary execution.
+Ordinary execution uses the authorized local features, folds and targets above.
 All imputation, scaling, PCA and metadata encoding use training data only.
 
 ### Historical replay
@@ -82,11 +78,15 @@ configuration), `roster_sha256`, `input_sha256` keyed by `features`,
 Use trusted archival hashes rather than hashes chosen after a refit.
 Reference TSV columns are `participant_id`, `outer_fold`, `observed`
 and `predicted`. Replay checks the documented identities, saved selection
-and out-of-fold predictions at absolute tolerance 1e-8.
+and out-of-fold predictions at absolute tolerance 1e-8. Older Ridge descriptors
+may include the unused tree-model settings, which are excluded from the configuration comparison.
 
 Syntax, imports and deterministic synthetic feature-schema and support checks
 were performed. Table compatibility does not establish participant-level
 numerical parity. The portable runner has not been used for an end-to-end
-historical replay. For CatBoost 1.2.7, use a separate compatible environment
-with NumPy 1.26.4 rather than assuming compatibility with the original
-NumPy 2 environment. The portable CatBoost environment was not tested.
+historical replay.
+
+The [archived CatBoost aggregate](results/internalizing/signed_emotional_change_catboost.json)
+records an earlier exploratory comparison. Its estimator and separate
+environment are available in repository history. The current evaluator runs
+the eight retained PCA–ridge configurations.
