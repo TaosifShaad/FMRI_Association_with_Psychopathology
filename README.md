@@ -89,6 +89,8 @@ Other inputs:
 | [EmoCodes](https://emocodes.org/datasets/) | *The Present* annotation CSVs at 10 Hz and 1.2 Hz, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | [FSL atlas data](https://fsl.fmrib.ox.ac.uk/fsl/docs/other/datasets.html), [Yeo-7](https://www.freesurfer.net/fswiki/CorticalParcellation_Yeo2011) | Anatomical regions, network seeds and alignment references |
 
+A synthetic example of every derived map is in [`sample_data/`](sample_data/README.md) (Section 8).
+
 ## 5. Data acquisition
 
 **Purpose.** Find participants with both Rest and MovieTP recordings and retrieve only the required derivative files.
@@ -230,6 +232,21 @@ HBN_WORKERS=4 \
 
 **Outputs.** `local/results/multiscale/` holds the representation inventory, fidelity and retention summaries, per-representation performance and the noninferiority comparisons. The temporal-subset confirmation and the locked benchmark reuse the representation selection.
 
+### Example on synthetic data
+
+![Synthetic example: Rest, Movie and Movie − Rest PSC-SD maps at G0, G4, G8, G12, A4, D4 and D8](sample_data/visualization/spatial_representations.png)
+
+[`sample_data/`](sample_data/README.md) holds every map along this path for one synthetic participant:
+
+- Rest and Movie PSC-SD maps;
+- Gaussian scales G2–G12;
+- fine and intermediate components;
+- the D4, D6 and D8 grids;
+- A4 regional features;
+- a Movie − Rest difference map.
+
+The maps were produced by the study's own PSC-SD writer and Stage 5 functions on synthetic BOLD inputs. They are not participant data and do not represent the cohort. HBN derivatives are not redistributed here because their redistribution terms are unclear. The sample README explains how authorized users can build the same files from their own data.
+
 ## 9. Evaluation and analysis
 
 **Purpose.** Verify map geometry, measure temporal-subset agreement and normalization robustness, and evaluate Rest–Movie discrimination in development and held-out participants.
@@ -351,6 +368,7 @@ The higher prediction error of D8 relative to G0m remained supported in every bo
 | [analysis/multiscale_information_preservation/](analysis/multiscale_information_preservation/README.md) | Analysis stages 1–7, shared modules, configurations and aggregate results |
 | [REPRODUCIBILITY.md](analysis/multiscale_information_preservation/REPRODUCIBILITY.md) | Authorized inputs and commands for exact reruns |
 | [figures/](figures/README.md) | Figures and their sources |
+| [sample_data/](sample_data/README.md) | Synthetic one-participant example of every map from PSC-SD to the D8 grid, with generator and figure scripts |
 
 ## 13. Limitations and reproducibility
 

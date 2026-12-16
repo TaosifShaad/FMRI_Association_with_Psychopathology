@@ -1,0 +1,292 @@
+{
+  "description": "Synthetic example. Not participant data and not representative of the HBN cohort.",
+  "seed": 20261215,
+  "subject_label": "sample-01",
+  "grid": {
+    "shape": [
+      91,
+      109,
+      91
+    ],
+    "affine": [
+      [
+        2.0,
+        0.0,
+        0.0,
+        -90.0
+      ],
+      [
+        0.0,
+        2.0,
+        0.0,
+        -126.0
+      ],
+      [
+        0.0,
+        0.0,
+        2.0,
+        -72.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "space": "MNI152NLin6Asym res-2 grid"
+  },
+  "frames": 250,
+  "tr_seconds": 0.8,
+  "policy": "config/preprocessing_motion_policy_v02.json",
+  "policy_sha256": "bc76b81c93dcdd4f1fa1a2e156c30f7bfd4cd2102196c091263bef3a1933a2ef",
+  "motion_qc": {
+    "rest": {
+      "n_contaminated": 4,
+      "rank": 31,
+      "residual_df": 212
+    },
+    "movie": {
+      "n_contaminated": 3,
+      "rank": 31,
+      "residual_df": 213
+    }
+  },
+  "shared_mask_voxels": 128839,
+  "common_support_voxels": 126317,
+  "recovery": {
+    "rest_pearson_vs_target": 0.9783114099902932,
+    "movie_pearson_vs_target": 0.9823192044323559,
+    "rest_median_ratio_to_target": 0.998514749635847,
+    "movie_median_ratio_to_target": 0.9983108142235011
+  },
+  "decomposition_max_abs_error": 0.0,
+  "a4_eligible_regions": 40,
+  "atlas": {
+    "source": "FSL HarvardOxford cort/sub maxprob-thr25-2mm, 48 + 15 labels, ordered as in cohort preparation",
+    "atlas_sha256": "c1e03c06895a6f70fa22fb45e5e18db53637c02343fe519083add2cbfb75de81"
+  },
+  "files": [
+    {
+      "path": "atlas/A4_regional_features.tsv",
+      "bytes": 4373,
+      "sha256": "6414596844839150d52f9bc1dcc2ce53fc8e62343f74ba1d624125538fff91a4"
+    },
+    {
+      "path": "components/movie_F.nii.gz",
+      "bytes": 502148,
+      "sha256": "794fa7c31ef03b2f6ba32b202be55fa5d2e8323a8d47aa3b6feb7e0f8b945734",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "components/movie_M.nii.gz",
+      "bytes": 503279,
+      "sha256": "9f6648226ac9bd08a5280bb6bcaa282a669e55c43089bb8663fbf39e9fa0d7a1",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "components/rest_F.nii.gz",
+      "bytes": 502317,
+      "sha256": "70761bc627ca2335f2a487bb4b640ffc16da928d6946f12ccf5576189ca97757",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "components/rest_M.nii.gz",
+      "bytes": 503462,
+      "sha256": "fd4458f406ed5f9a0a788a3f3e1db9a778fa274224c955a657d42c07c6bda4ae",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "difference/movie_minus_rest_G0.nii.gz",
+      "bytes": 494562,
+      "sha256": "411af4e7de818ddd365d5fe34c39712e60030b6e95d20396ea2308c464344571",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "downsampled/movie_D4.nii.gz",
+      "bytes": 61111,
+      "sha256": "a1ff66cd7c868d87a47ee1b15d79e7b86e5ce2c1b684fcbf6742ef159db2ab22",
+      "shape": "46x55x46",
+      "voxel_mm": "4x4x4",
+      "dtype": "float32"
+    },
+    {
+      "path": "downsampled/movie_D6.nii.gz",
+      "bytes": 18774,
+      "sha256": "f7bf6002acfe6b15daad437b2fa01c2b7bd05f8172ebd67cedbc5aa7ac6c10a1",
+      "shape": "31x37x31",
+      "voxel_mm": "6x6x6",
+      "dtype": "float32"
+    },
+    {
+      "path": "downsampled/movie_D8.nii.gz",
+      "bytes": 8106,
+      "sha256": "5999eaf937c95e06ac08adc01418290e1ecd3a8d07bc9813163c818292f53ef3",
+      "shape": "23x28x23",
+      "voxel_mm": "8x8x8",
+      "dtype": "float32"
+    },
+    {
+      "path": "downsampled/rest_D4.nii.gz",
+      "bytes": 60795,
+      "sha256": "b1b03c58dbe15fa77b812195d69bf3be3c75dc8a8565bb3d3f06cdfc4ceb9606",
+      "shape": "46x55x46",
+      "voxel_mm": "4x4x4",
+      "dtype": "float32"
+    },
+    {
+      "path": "downsampled/rest_D6.nii.gz",
+      "bytes": 18642,
+      "sha256": "bf6a03a45b12828ce450d468fd23aed5be185b6409c1978dafbfdb873aa7018d",
+      "shape": "31x37x31",
+      "voxel_mm": "6x6x6",
+      "dtype": "float32"
+    },
+    {
+      "path": "downsampled/rest_D8.nii.gz",
+      "bytes": 8054,
+      "sha256": "2dea310810b7b07138bef223aec25985732d4be693aa0ed706fce8287af12506",
+      "shape": "23x28x23",
+      "voxel_mm": "8x8x8",
+      "dtype": "float32"
+    },
+    {
+      "path": "gaussian/common_support.nii.gz",
+      "bytes": 17646,
+      "sha256": "f71dc3f35381bcd59e05a09b617776cb663884cbdb75ea47a1b5a33a305bb936",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "uint8"
+    },
+    {
+      "path": "gaussian/movie_G12.nii.gz",
+      "bytes": 465765,
+      "sha256": "e16b8cc5adf37a089aff930250dafe12a6254d5d1cdd1d8fa29c4bb25e206090",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "gaussian/movie_G2.nii.gz",
+      "bytes": 472293,
+      "sha256": "d35cf5a4e43aad63f3171e06dfb42bb5cdadba089e10ed313cb9729ac8fd004f",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "gaussian/movie_G4.nii.gz",
+      "bytes": 470229,
+      "sha256": "329f805792a55e680eb3034d895bb31cd09cf3e5997f0fc2a52a71542349af5a",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "gaussian/movie_G6.nii.gz",
+      "bytes": 470020,
+      "sha256": "16157cb57e4a785ac8413b7a11db913978cdb2bfba80741d4675da642223ac44",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "gaussian/movie_G8.nii.gz",
+      "bytes": 468914,
+      "sha256": "b4250d4ed9df26f2e4977de9426836576a93257d1eb0d26021a797c1a4936d63",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "gaussian/movie_G9.nii.gz",
+      "bytes": 468298,
+      "sha256": "19a72a7645658116bf4a86c077ee489a545f92ededb55c5ddcb3da995a8e1529",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "gaussian/rest_G12.nii.gz",
+      "bytes": 464854,
+      "sha256": "222165e685cebb5db0ee7a953cc84eaabe0c1a5afdd6740e6e520119f382d760",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "gaussian/rest_G2.nii.gz",
+      "bytes": 469788,
+      "sha256": "efa79ea7b39985f8c1e0abe56c92523c487207da78a3513995e3dab79e42b4fb",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "gaussian/rest_G4.nii.gz",
+      "bytes": 469032,
+      "sha256": "ab58e004403f014704019ffb73bd393afa956bb7ed140c82d6d7f7133a084dec",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "gaussian/rest_G6.nii.gz",
+      "bytes": 468027,
+      "sha256": "89c10c2872e17ce25ff1fbedfb2929843d55f5c45520089f1092d7e3247db3a4",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "gaussian/rest_G8.nii.gz",
+      "bytes": 466835,
+      "sha256": "9b55861bcc5da7d602288f56f6618094abb046e7054f4f0618d78fb9b742e80f",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "gaussian/rest_G9.nii.gz",
+      "bytes": 465837,
+      "sha256": "370d5a02b613ea9d6d4cda678accefadfc40db7ac4d3f60d6d9cfe62f2970f52",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "psc_sd/movie_psc_sd.nii.gz",
+      "bytes": 480115,
+      "sha256": "7dbc9af91d6f4578a16143e23cc8051fca4c44c79e90fcb07dffd987d594cb31",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "psc_sd/rest_psc_sd.nii.gz",
+      "bytes": 477880,
+      "sha256": "8ea00067e7cc8c505d47baef67be2625523f0235148bd1b3836fcea4f67d4ab7",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    },
+    {
+      "path": "psc_sd/shared_mask.nii.gz",
+      "bytes": 36919,
+      "sha256": "2e014079c1e0397576fb8adaca0adda3b8782d4523fa7b1c4b501888842042d1",
+      "shape": "91x109x91",
+      "voxel_mm": "2x2x2",
+      "dtype": "float32"
+    }
+  ]
+}

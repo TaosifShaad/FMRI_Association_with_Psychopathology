@@ -1,0 +1,64 @@
+region_index	region	region_voxels	voxels_in_shared_mask	eligible	rest_mean	rest_rms	movie_mean	movie_rms
+1	Frontal Pole	15397	1656	False				
+2	Insular Cortex	2341	2341	True	0.61393	0.632283	0.566144	0.587658
+3	Superior Frontal Gyrus	5080	2939	True	0.827941	0.836085	0.775296	0.784233
+4	Middle Frontal Gyrus	5316	2955	True	0.756056	0.766898	0.700426	0.712924
+5	Inferior Frontal Gyrus, pars triangularis	1103	166	False				
+6	Inferior Frontal Gyrus, pars opercularis	1384	776	True	0.644459	0.652765	0.588907	0.600197
+7	Precentral Gyrus	8573	4552	True	0.823772	0.837045	0.769673	0.784173
+8	Temporal Pole	4711	271	False				
+9	Superior Temporal Gyrus, anterior division	521	20	False				
+10	Superior Temporal Gyrus, posterior division	1830	486	False				
+11	Middle Temporal Gyrus, anterior division	848	0	False				
+12	Middle Temporal Gyrus, posterior division	2525	217	False				
+13	Middle Temporal Gyrus, temporooccipital part	2004	352	False				
+14	Inferior Temporal Gyrus, anterior division	647	0	False				
+15	Inferior Temporal Gyrus, posterior division	1942	17	False				
+16	Inferior Temporal Gyrus, temporooccipital part	1470	70	False				
+17	Postcentral Gyrus	6895	2597	False				
+18	Superior Parietal Lobule	2908	1174	False				
+19	Supramarginal Gyrus, anterior division	1742	392	False				
+20	Supramarginal Gyrus, posterior division	2259	584	False				
+21	Angular Gyrus	2409	824	False				
+22	Lateral Occipital Cortex, superior division	9779	3058	False				
+23	Lateral Occipital Cortex, inferior division	4089	314	False				
+24	Intracalcarine Cortex	1401	1399	True	0.697685	0.707601	0.748919	0.761591
+25	Frontal Medial Cortex	976	287	False				
+26	Juxtapositional Lobule Cortex (formerly Supplementary Motor Cortex)	1484	1333	True	0.965465	0.9723	0.909946	0.917356
+27	Subcallosal Cortex	1142	1127	True	0.549558	0.559611	0.499988	0.51581
+28	Paracingulate Gyrus	2944	2908	True	0.736214	0.753969	0.682073	0.700975
+29	Cingulate Gyrus, anterior division	2592	2592	True	0.749574	0.764363	0.695151	0.711237
+30	Cingulate Gyrus, posterior division	2412	2412	True	0.792314	0.801403	0.736762	0.747012
+31	Precuneous Cortex	5623	5233	True	0.792803	0.804414	0.768884	0.78316
+32	Cuneal Cortex	1227	1215	True	0.756625	0.764572	0.835494	0.846813
+33	Frontal Orbital Cortex	3148	1935	True	0.490758	0.505507	0.436538	0.454776
+34	Parahippocampal Gyrus, anterior division	1248	815	True	0.497982	0.509527	0.461145	0.472098
+35	Parahippocampal Gyrus, posterior division	710	710	True	0.584446	0.59706	0.53734	0.550784
+36	Lingual Gyrus	3381	3090	True	0.637984	0.646749	0.632783	0.64249
+37	Temporal Fusiform Cortex, anterior division	610	0	False				
+38	Temporal Fusiform Cortex, posterior division	1594	761	False				
+39	Temporal Occipital Fusiform Cortex	1469	974	True	0.557937	0.582163	0.495107	0.519785
+40	Occipital Fusiform Gyrus	1806	551	False				
+41	Frontal Operculum Cortex	687	656	True	0.581652	0.591966	0.536057	0.551455
+42	Central Opercular Cortex	1886	1684	True	0.683997	0.695055	0.628643	0.642279
+43	Parietal Operculum Cortex	1119	986	True	0.732304	0.745043	0.669127	0.684684
+44	Planum Polare	749	611	True	0.578959	0.589752	0.533036	0.544231
+45	Heschl's Gyrus (includes H1 and H2)	604	604	True	0.622637	0.632286	0.57045	0.580824
+46	Planum Temporale	952	644	True	0.66627	0.681379	0.604492	0.619278
+47	Supracalcarine Cortex	261	261	True	0.738304	0.744279	0.818539	0.828282
+48	Occipital Pole	5276	374	False				
+49	Left Thalamus	1321	1321	True	0.569065	0.582887	0.510711	0.527435
+50	Left Caudate	487	487	True	0.710473	0.718919	0.690603	0.69878
+51	Left Putamen	799	799	True	0.705545	0.711067	0.647662	0.655274
+52	Left Pallidum	267	267	True	0.664115	0.66966	0.616967	0.624144
+53	Brain-Stem	4890	2747	True	0.481387	0.495312	0.423037	0.439287
+54	Left Hippocampus	691	691	True	0.600131	0.611966	0.535393	0.546457
+55	Left Amygdala	306	306	True	0.624349	0.640606	0.56921	0.585208
+56	Left Accumbens	89	89	True	0.591014	0.595495	0.544691	0.550798
+57	Right Thalamus	1283	1283	True	0.633697	0.64183	0.574176	0.584632
+58	Right Caudate	511	511	True	0.678543	0.686282	0.629988	0.63941
+59	Right Putamen	796	796	True	0.747155	0.756213	0.681813	0.692147
+60	Right Pallidum	260	260	True	0.664052	0.67021	0.603355	0.611423
+61	Right Hippocampus	700	700	True	0.559964	0.574592	0.505654	0.519767
+62	Right Amygdala	366	366	True	0.619102	0.632574	0.575631	0.592332
+63	Right Accumbens	84	84	True	0.581838	0.590806	0.531895	0.539213

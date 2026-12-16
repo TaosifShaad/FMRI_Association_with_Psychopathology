@@ -237,6 +237,7 @@ checkpoint/
 outputs/
 *.nii
 *.nii.gz
+!/sample_data/**/*.nii.gz
 participants.tsv
 *participant_manifest*
 *participant_accounting*
