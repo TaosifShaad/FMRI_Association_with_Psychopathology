@@ -1,0 +1,496 @@
+representation	map	reference	measure	scope	n	median	q1	q3	mean
+D8	movie	G0m at D8 sampled coordinates	raw_rms_ratio	pooled	389	0.79853393	0.7776931	0.82078052	0.79720782
+D8	movie	G0m at D8 sampled coordinates	raw_rms_ratio	HBNsiteCBIC	153	0.8019228	0.78569089	0.82310487	0.80129527
+D8	movie	G0m at D8 sampled coordinates	raw_rms_ratio	HBNsiteRU	236	0.79585638	0.77400861	0.81817241	0.7945579
+D8	movie	G0m at D8 sampled coordinates	centered_rms_ratio	pooled	389	0.50197817	0.47350314	0.52818733	0.50063923
+D8	movie	G0m at D8 sampled coordinates	centered_rms_ratio	HBNsiteCBIC	153	0.48898478	0.46280209	0.51536268	0.48880152
+D8	movie	G0m at D8 sampled coordinates	centered_rms_ratio	HBNsiteRU	236	0.51176453	0.4826519	0.53484366	0.50831367
+D8	movie	G0m at D8 sampled coordinates	raw_rms_ratio_vs_G0	pooled	389	0.71970582	0.70743081	0.73282893	0.71987397
+D8	movie	G0m at D8 sampled coordinates	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.71827272	0.70707256	0.73074902	0.71939164
+D8	movie	G0m at D8 sampled coordinates	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.72087478	0.70764004	0.73403595	0.72018668
+D8	movie	G0m at D8 sampled coordinates	centered_rms_ratio_vs_G0	pooled	389	0.43152764	0.41259931	0.45583475	0.43405699
+D8	movie	G0m at D8 sampled coordinates	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.41670489	0.39959472	0.43219632	0.41876981
+D8	movie	G0m at D8 sampled coordinates	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.44422507	0.42296895	0.46318171	0.44396775
+D8	movie	G0m at D8 sampled coordinates	pearson	pooled	389	0.69480439	0.66834165	0.71580386	0.690571
+D8	movie	G0m at D8 sampled coordinates	pearson	HBNsiteCBIC	153	0.68312584	0.66158604	0.70685601	0.68138217
+D8	movie	G0m at D8 sampled coordinates	pearson	HBNsiteRU	236	0.70076858	0.67620798	0.72013731	0.69652816
+D8	movie	G0m at D8 sampled coordinates	spearman	pooled	389	0.73539468	0.71158304	0.75791551	0.73533217
+D8	movie	G0m at D8 sampled coordinates	spearman	HBNsiteCBIC	153	0.71017148	0.69191108	0.73125107	0.71282483
+D8	movie	G0m at D8 sampled coordinates	spearman	HBNsiteRU	236	0.75073669	0.73247187	0.76787233	0.74992379
+D8	movie	G0m at D8 sampled coordinates	nrmse	pooled	389	0.51984028	0.50144928	0.54286949	0.5232499
+D8	movie	G0m at D8 sampled coordinates	nrmse	HBNsiteCBIC	153	0.51945754	0.50275097	0.54023894	0.52205966
+D8	movie	G0m at D8 sampled coordinates	nrmse	HBNsiteRU	236	0.52059429	0.50082917	0.54481777	0.52402153
+D8	rest	G0m at D8 sampled coordinates	raw_rms_ratio	pooled	389	0.79905013	0.78058242	0.81998478	0.79927438
+D8	rest	G0m at D8 sampled coordinates	raw_rms_ratio	HBNsiteCBIC	153	0.79985246	0.78080954	0.82121252	0.79953787
+D8	rest	G0m at D8 sampled coordinates	raw_rms_ratio	HBNsiteRU	236	0.7989743	0.77913301	0.81886353	0.79910356
+D8	rest	G0m at D8 sampled coordinates	centered_rms_ratio	pooled	389	0.50786016	0.48208867	0.5337017	0.50871062
+D8	rest	G0m at D8 sampled coordinates	centered_rms_ratio	HBNsiteCBIC	153	0.49035248	0.47190827	0.51456857	0.49082105
+D8	rest	G0m at D8 sampled coordinates	centered_rms_ratio	HBNsiteRU	236	0.51816797	0.4938858	0.5455469	0.52030852
+D8	rest	G0m at D8 sampled coordinates	raw_rms_ratio_vs_G0	pooled	389	0.72036334	0.70738381	0.73083643	0.71892479
+D8	rest	G0m at D8 sampled coordinates	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.71869277	0.70678921	0.72800024	0.71728028
+D8	rest	G0m at D8 sampled coordinates	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.72294764	0.70767649	0.73250515	0.71999094
+D8	rest	G0m at D8 sampled coordinates	centered_rms_ratio_vs_G0	pooled	389	0.43713061	0.41712518	0.45901776	0.43869235
+D8	rest	G0m at D8 sampled coordinates	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.41973445	0.40571569	0.43528972	0.42069247
+D8	rest	G0m at D8 sampled coordinates	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.44899365	0.43287075	0.46935076	0.45036177
+D8	rest	G0m at D8 sampled coordinates	pearson	pooled	389	0.6976846	0.67569944	0.71732571	0.69438985
+D8	rest	G0m at D8 sampled coordinates	pearson	HBNsiteCBIC	153	0.68691093	0.66233221	0.70568976	0.68284874
+D8	rest	G0m at D8 sampled coordinates	pearson	HBNsiteRU	236	0.70173127	0.68399211	0.72314507	0.70187201
+D8	rest	G0m at D8 sampled coordinates	spearman	pooled	389	0.74333491	0.71835952	0.76605317	0.74183018
+D8	rest	G0m at D8 sampled coordinates	spearman	HBNsiteCBIC	153	0.71346245	0.69908776	0.73061643	0.71496115
+D8	rest	G0m at D8 sampled coordinates	spearman	HBNsiteRU	236	0.75734428	0.74105636	0.77732577	0.75924951
+D8	rest	G0m at D8 sampled coordinates	nrmse	pooled	389	0.52221782	0.50017614	0.54202474	0.52226409
+D8	rest	G0m at D8 sampled coordinates	nrmse	HBNsiteCBIC	153	0.52221782	0.50352828	0.54305491	0.52459288
+D8	rest	G0m at D8 sampled coordinates	nrmse	HBNsiteRU	236	0.5219475	0.49788855	0.54015605	0.52075433
+D8	signed	G0m at D8 sampled coordinates	raw_rms_ratio	pooled	389	0.23795719	0.18982253	0.29497725	0.24684093
+D8	signed	G0m at D8 sampled coordinates	raw_rms_ratio	HBNsiteCBIC	153	0.23758494	0.19818903	0.28636107	0.24815105
+D8	signed	G0m at D8 sampled coordinates	raw_rms_ratio	HBNsiteRU	236	0.23849779	0.18563254	0.30111217	0.24599158
+D8	signed	G0m at D8 sampled coordinates	centered_rms_ratio	pooled	389	0.21982698	0.17471943	0.27339107	0.2271427
+D8	signed	G0m at D8 sampled coordinates	centered_rms_ratio	HBNsiteCBIC	153	0.22072899	0.18088414	0.27063718	0.22952861
+D8	signed	G0m at D8 sampled coordinates	centered_rms_ratio	HBNsiteRU	236	0.21865649	0.17360974	0.27347089	0.2255959
+D8	signed	G0m at D8 sampled coordinates	raw_rms_ratio_vs_G0	pooled	389	0.19632982	0.16168355	0.25156635	0.2077249
+D8	signed	G0m at D8 sampled coordinates	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.19661115	0.16626671	0.24929109	0.20816832
+D8	signed	G0m at D8 sampled coordinates	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.19630905	0.15826041	0.25471616	0.20743743
+D8	signed	G0m at D8 sampled coordinates	centered_rms_ratio_vs_G0	pooled	389	0.1850284	0.14980161	0.22870252	0.19085364
+D8	signed	G0m at D8 sampled coordinates	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.18310222	0.15205398	0.22301951	0.19225851
+D8	signed	G0m at D8 sampled coordinates	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.18540736	0.14678094	0.23166621	0.18994285
+D8	signed	G0m at D8 sampled coordinates	pearson	pooled	389	0.35597037	0.29500231	0.42347959	0.36165541
+D8	signed	G0m at D8 sampled coordinates	pearson	HBNsiteCBIC	153	0.35906597	0.29874243	0.42572771	0.36580713
+D8	signed	G0m at D8 sampled coordinates	pearson	HBNsiteRU	236	0.35296006	0.29348106	0.42201552	0.35896383
+D8	signed	G0m at D8 sampled coordinates	spearman	pooled	389	0.32015202	0.26145663	0.39137513	0.33214411
+D8	signed	G0m at D8 sampled coordinates	spearman	HBNsiteCBIC	153	0.31976776	0.27335812	0.38936325	0.33756115
+D8	signed	G0m at D8 sampled coordinates	spearman	HBNsiteRU	236	0.32023295	0.25751907	0.39396801	0.32863222
+D8	signed	G0m at D8 sampled coordinates	nrmse	pooled	389	0.94039885	0.91107399	0.96083788	0.93183095
+D8	signed	G0m at D8 sampled coordinates	nrmse	HBNsiteCBIC	153	0.93932173	0.91214551	0.95982592	0.92992851
+D8	signed	G0m at D8 sampled coordinates	nrmse	HBNsiteRU	236	0.94236805	0.91025668	0.96167083	0.93306432
+F	movie	G0m (matched support C)	raw_rms_ratio	pooled	389	0.33440631	0.32340167	0.34454433	0.33356794
+F	movie	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	0.33739974	0.32678279	0.34698114	0.33637556
+F	movie	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	0.33261534	0.32246489	0.3418349	0.33174774
+F	movie	G0m (matched support C)	centered_rms_ratio	pooled	389	0.47203314	0.45674125	0.49001029	0.47260668
+F	movie	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	0.48449084	0.46521348	0.49800821	0.48240287
+F	movie	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	0.46537694	0.4516357	0.47940787	0.46625576
+F	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.30649874	0.29785209	0.31516124	0.3061628
+F	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.30791452	0.29916865	0.3173916	0.30776339
+F	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.30580679	0.29601512	0.31405247	0.30512513
+F	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.4207177	0.40824642	0.43291794	0.4202599
+F	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.42767971	0.41327577	0.43882171	0.42595502
+F	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.41787441	0.40501469	0.42794549	0.41656772
+F	movie	G0m (matched support C)	pearson	pooled	389	0.70784348	0.69480865	0.72482479	0.70867214
+F	movie	G0m (matched support C)	pearson	HBNsiteCBIC	153	0.71954174	0.70421686	0.72985157	0.71674043
+F	movie	G0m (matched support C)	pearson	HBNsiteRU	236	0.70261464	0.69177374	0.7147271	0.70344142
+F	movie	G0m (matched support C)	spearman	pooled	389	0.26638117	0.24526364	0.29102618	0.26815165
+F	movie	G0m (matched support C)	spearman	HBNsiteCBIC	153	0.28967682	0.26960074	0.30728257	0.28877676
+F	movie	G0m (matched support C)	spearman	HBNsiteRU	236	0.25449569	0.2318405	0.27268474	0.25478028
+F	movie	G0m (matched support C)	nrmse	pooled	389	0.88333923	0.87739809	0.88948905	0.88364218
+F	movie	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0.88298526	0.87652601	0.88865126	0.88357235
+F	movie	G0m (matched support C)	nrmse	HBNsiteRU	236	0.88353511	0.87765029	0.8896922	0.88368745
+F	rest	G0m (matched support C)	raw_rms_ratio	pooled	389	0.33657068	0.32675996	0.34505772	0.33568863
+F	rest	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	0.33990107	0.32980195	0.34714033	0.33830327
+F	rest	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	0.33385964	0.32523031	0.34318815	0.33399354
+F	rest	G0m (matched support C)	centered_rms_ratio	pooled	389	0.4721697	0.45726537	0.48656822	0.47212217
+F	rest	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	0.48239202	0.46934065	0.49477061	0.48192079
+F	rest	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	0.46498096	0.45165593	0.48089048	0.46576967
+F	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.30902905	0.30124015	0.31717119	0.30865975
+F	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.31165809	0.30340423	0.31741655	0.3097831
+F	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.30706789	0.30064661	0.31641327	0.30793148
+F	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.42121742	0.41095987	0.43358747	0.42127795
+F	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.42690451	0.41708568	0.43633261	0.42641397
+F	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.4176451	0.40750932	0.42942802	0.41794825
+F	rest	G0m (matched support C)	pearson	pooled	389	0.70856048	0.69204257	0.72112534	0.70682105
+F	rest	G0m (matched support C)	pearson	HBNsiteCBIC	153	0.71615293	0.7055584	0.72635257	0.71552816
+F	rest	G0m (matched support C)	pearson	HBNsiteRU	236	0.70134796	0.68633892	0.71377914	0.70117619
+F	rest	G0m (matched support C)	spearman	pooled	389	0.26483737	0.24253923	0.28544261	0.26524292
+F	rest	G0m (matched support C)	spearman	HBNsiteCBIC	153	0.28544261	0.26761333	0.31087967	0.28779964
+F	rest	G0m (matched support C)	spearman	HBNsiteRU	236	0.25203713	0.23206837	0.26923287	0.25061929
+F	rest	G0m (matched support C)	nrmse	pooled	389	0.88305472	0.87660307	0.88806828	0.88240544
+F	rest	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0.88223685	0.87680126	0.88702139	0.88240922
+F	rest	G0m (matched support C)	nrmse	HBNsiteRU	236	0.88414214	0.8762155	0.88878333	0.88240298
+F	signed	G0m (matched support C)	raw_rms_ratio	pooled	389	0.74621988	0.71064321	0.77327648	0.73601338
+F	signed	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	0.74621988	0.71704471	0.77327648	0.73672979
+F	signed	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	0.74578785	0.70968472	0.77258014	0.73554893
+F	signed	G0m (matched support C)	centered_rms_ratio	pooled	389	0.75034618	0.71802834	0.77589417	0.74016642
+F	signed	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	0.75034618	0.72143845	0.77589417	0.74079199
+F	signed	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	0.74997637	0.71664712	0.77539205	0.73976085
+F	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.65237089	0.62031574	0.68081865	0.64671995
+F	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.64687921	0.61775862	0.67505998	0.64237303
+F	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.65665176	0.6220113	0.68392034	0.64953808
+F	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.65514118	0.62478912	0.68203655	0.65015218
+F	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.64974692	0.62144563	0.67564859	0.64568068
+F	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.65943438	0.6286183	0.68567544	0.65305107
+F	signed	G0m (matched support C)	pearson	pooled	389	0.9118401	0.88814139	0.93260919	0.9058479
+F	signed	G0m (matched support C)	pearson	HBNsiteCBIC	153	0.91090839	0.88845696	0.9301074	0.90434584
+F	signed	G0m (matched support C)	pearson	HBNsiteRU	236	0.91323996	0.88687306	0.93387208	0.90682169
+F	signed	G0m (matched support C)	spearman	pooled	389	0.74195844	0.68566103	0.79042937	0.73031614
+F	signed	G0m (matched support C)	spearman	HBNsiteCBIC	153	0.73672987	0.68650579	0.78064053	0.72568807
+F	signed	G0m (matched support C)	spearman	HBNsiteRU	236	0.74535968	0.68523471	0.7973801	0.73331654
+F	signed	G0m (matched support C)	nrmse	pooled	389	0.44857866	0.39874784	0.50625303	0.45704807
+F	signed	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0.45132054	0.40126639	0.50093925	0.45820773
+F	signed	G0m (matched support C)	nrmse	HBNsiteRU	236	0.44783941	0.39768005	0.5080924	0.45629625
+G0	movie	G0m (own supports)	raw_rms_ratio	pooled	389	1.0887433	1.081279	1.0967311	1.0893984
+G0	movie	G0m (own supports)	raw_rms_ratio	HBNsiteCBIC	153	1.0931276	1.0854958	1.1002741	1.0928458
+G0	movie	G0m (own supports)	raw_rms_ratio	HBNsiteRU	236	1.0869092	1.0794965	1.0944757	1.0871634
+G0	movie	G0m (own supports)	centered_rms_ratio	pooled	389	1.1240474	1.1107488	1.1356633	1.1243266
+G0	movie	G0m (own supports)	centered_rms_ratio	HBNsiteCBIC	153	1.1314458	1.1188388	1.1450477	1.1323112
+G0	movie	G0m (own supports)	centered_rms_ratio	HBNsiteRU	236	1.1191718	1.1072028	1.1311587	1.1191502
+G0	movie	G0m (own supports)	raw_rms_ratio_vs_G0	pooled	389	1	1	1	1
+G0	movie	G0m (own supports)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	1	1	1	1
+G0	movie	G0m (own supports)	raw_rms_ratio_vs_G0	HBNsiteRU	236	1	1	1	1
+G0	movie	G0m (own supports)	centered_rms_ratio_vs_G0	pooled	389	1	1	1	1
+G0	movie	G0m (own supports)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	1	1	1	1
+G0	movie	G0m (own supports)	centered_rms_ratio_vs_G0	HBNsiteRU	236	1	1	1	1
+G0	rest	G0m (own supports)	raw_rms_ratio	pooled	389	1.0869032	1.0801472	1.0937728	1.0875543
+G0	rest	G0m (own supports)	raw_rms_ratio	HBNsiteCBIC	153	1.0912357	1.0848598	1.097067	1.0920642
+G0	rest	G0m (own supports)	raw_rms_ratio	HBNsiteRU	236	1.0840975	1.0777773	1.0909068	1.0846305
+G0	rest	G0m (own supports)	centered_rms_ratio	pooled	389	1.1191141	1.1082096	1.1325357	1.1205697
+G0	rest	G0m (own supports)	centered_rms_ratio	HBNsiteCBIC	153	1.1288511	1.1164874	1.1415784	1.1300588
+G0	rest	G0m (own supports)	centered_rms_ratio	HBNsiteRU	236	1.1143925	1.1028912	1.1258807	1.1144179
+G0	rest	G0m (own supports)	raw_rms_ratio_vs_G0	pooled	389	1	1	1	1
+G0	rest	G0m (own supports)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	1	1	1	1
+G0	rest	G0m (own supports)	raw_rms_ratio_vs_G0	HBNsiteRU	236	1	1	1	1
+G0	rest	G0m (own supports)	centered_rms_ratio_vs_G0	pooled	389	1	1	1	1
+G0	rest	G0m (own supports)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	1	1	1	1
+G0	rest	G0m (own supports)	centered_rms_ratio_vs_G0	HBNsiteRU	236	1	1	1	1
+G0	signed	G0m (own supports)	raw_rms_ratio	pooled	389	1.1368323	1.1222791	1.1506528	1.1382253
+G0	signed	G0m (own supports)	raw_rms_ratio	HBNsiteCBIC	153	1.1430861	1.1303811	1.1644536	1.1468257
+G0	signed	G0m (own supports)	raw_rms_ratio	HBNsiteRU	236	1.1333002	1.1164696	1.1445143	1.1326497
+G0	signed	G0m (own supports)	centered_rms_ratio	pooled	389	1.1373315	1.1224966	1.1505967	1.1386406
+G0	signed	G0m (own supports)	centered_rms_ratio	HBNsiteCBIC	153	1.1433516	1.1308549	1.1648301	1.1473084
+G0	signed	G0m (own supports)	centered_rms_ratio	HBNsiteRU	236	1.1337391	1.1168339	1.14485	1.1330212
+G0	signed	G0m (own supports)	raw_rms_ratio_vs_G0	pooled	389	1	1	1	1
+G0	signed	G0m (own supports)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	1	1	1	1
+G0	signed	G0m (own supports)	raw_rms_ratio_vs_G0	HBNsiteRU	236	1	1	1	1
+G0	signed	G0m (own supports)	centered_rms_ratio_vs_G0	pooled	389	1	1	1	1
+G0	signed	G0m (own supports)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	1	1	1	1
+G0	signed	G0m (own supports)	centered_rms_ratio_vs_G0	HBNsiteRU	236	1	1	1	1
+G0m	movie	G0m (matched support C)	raw_rms_ratio	pooled	389	1	1	1	1
+G0m	movie	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	1	1	1	1
+G0m	movie	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	1	1	1	1
+G0m	movie	G0m (matched support C)	centered_rms_ratio	pooled	389	1	1	1	1
+G0m	movie	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	1	1	1	1
+G0m	movie	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	1	1	1	1
+G0m	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.91849078	0.91180122	0.92483097	0.91804494
+G0m	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.91480628	0.90886451	0.92123845	0.91514163
+G0m	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.92004013	0.91367952	0.92635864	0.91992717
+G0m	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.88964286	0.88054321	0.90029739	0.88969849
+G0m	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.88382537	0.87332734	0.8937841	0.88340272
+G0m	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.89351914	0.88405737	0.90317849	0.89378006
+G0m	movie	G0m (matched support C)	pearson	pooled	389	1	1	1	1
+G0m	movie	G0m (matched support C)	pearson	HBNsiteCBIC	153	1	1	1	1
+G0m	movie	G0m (matched support C)	pearson	HBNsiteRU	236	1	1	1	1
+G0m	movie	G0m (matched support C)	spearman	pooled	389	1	1	1	1
+G0m	movie	G0m (matched support C)	spearman	HBNsiteCBIC	153	1	1	1	1
+G0m	movie	G0m (matched support C)	spearman	HBNsiteRU	236	1	1	1	1
+G0m	movie	G0m (matched support C)	nrmse	pooled	389	0	0	0	0
+G0m	movie	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0	0	0	0
+G0m	movie	G0m (matched support C)	nrmse	HBNsiteRU	236	0	0	0	0
+G0m	rest	G0m (matched support C)	raw_rms_ratio	pooled	389	1	1	1	1
+G0m	rest	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	1	1	1	1
+G0m	rest	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	1	1	1	1
+G0m	rest	G0m (matched support C)	centered_rms_ratio	pooled	389	1	1	1	1
+G0m	rest	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	1	1	1	1
+G0m	rest	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	1	1	1	1
+G0m	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.92004524	0.91427439	0.92579985	0.9195942
+G0m	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.916394	0.91152137	0.92177819	0.91578684
+G0m	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.9224294	0.91666939	0.9278369	0.92206252
+G0m	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.89358471	0.88298666	0.90235651	0.89267729
+G0m	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.88585803	0.87598629	0.89566654	0.88517945
+G0m	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.89737628	0.88819547	0.90670829	0.89753818
+G0m	rest	G0m (matched support C)	pearson	pooled	389	1	1	1	1
+G0m	rest	G0m (matched support C)	pearson	HBNsiteCBIC	153	1	1	1	1
+G0m	rest	G0m (matched support C)	pearson	HBNsiteRU	236	1	1	1	1
+G0m	rest	G0m (matched support C)	spearman	pooled	389	1	1	1	1
+G0m	rest	G0m (matched support C)	spearman	HBNsiteCBIC	153	1	1	1	1
+G0m	rest	G0m (matched support C)	spearman	HBNsiteRU	236	1	1	1	1
+G0m	rest	G0m (matched support C)	nrmse	pooled	389	0	0	0	0
+G0m	rest	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0	0	0	0
+G0m	rest	G0m (matched support C)	nrmse	HBNsiteRU	236	0	0	0	0
+G0m	signed	G0m (matched support C)	raw_rms_ratio	pooled	389	1	1	1	1
+G0m	signed	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	1	1	1	1
+G0m	signed	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	1	1	1	1
+G0m	signed	G0m (matched support C)	centered_rms_ratio	pooled	389	1	1	1	1
+G0m	signed	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	1	1	1	1
+G0m	signed	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	1	1	1	1
+G0m	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.87964102	0.86907207	0.89104412	0.87894687
+G0m	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.8748248	0.85887143	0.88466327	0.87239567
+G0m	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.88238884	0.87376895	0.89569821	0.88319404
+G0m	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.87925145	0.8691145	0.89087156	0.87862666
+G0m	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.87462197	0.85859248	0.88431436	0.87202439
+G0m	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.88204042	0.87351379	0.89538901	0.88290695
+G0m	signed	G0m (matched support C)	pearson	pooled	389	1	1	1	1
+G0m	signed	G0m (matched support C)	pearson	HBNsiteCBIC	153	1	1	1	1
+G0m	signed	G0m (matched support C)	pearson	HBNsiteRU	236	1	1	1	1
+G0m	signed	G0m (matched support C)	spearman	pooled	389	1	1	1	1
+G0m	signed	G0m (matched support C)	spearman	HBNsiteCBIC	153	1	1	1	1
+G0m	signed	G0m (matched support C)	spearman	HBNsiteRU	236	1	1	1	1
+G0m	signed	G0m (matched support C)	nrmse	pooled	389	0	0	0	0
+G0m	signed	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0	0	0	0
+G0m	signed	G0m (matched support C)	nrmse	HBNsiteRU	236	0	0	0	0
+G12	movie	G0m (matched support C)	raw_rms_ratio	pooled	389	0.7837316	0.77240009	0.79531773	0.78375306
+G12	movie	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	0.7868461	0.77464843	0.79542461	0.78591066
+G12	movie	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	0.782763	0.77097351	0.79444684	0.78235428
+G12	movie	G0m (matched support C)	centered_rms_ratio	pooled	389	0.48710684	0.46542135	0.50828187	0.48770229
+G12	movie	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	0.47168481	0.45406424	0.48870261	0.47417582
+G12	movie	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	0.49788736	0.47619058	0.5143552	0.49647158
+G12	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.72015365	0.70690456	0.73230769	0.7195577
+G12	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.71854816	0.70662117	0.73046172	0.71925631
+G12	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.72181281	0.7072835	0.73311308	0.71975309
+G12	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.43321342	0.41152479	0.45555753	0.43418092
+G12	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.41605427	0.40035042	0.43370248	0.41912399
+G12	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.44454085	0.42334825	0.46257073	0.44394241
+G12	movie	G0m (matched support C)	pearson	pooled	389	0.68667938	0.66902638	0.70085278	0.68553962
+G12	movie	G0m (matched support C)	pearson	HBNsiteCBIC	153	0.67486199	0.66221112	0.69198728	0.67649684
+G12	movie	G0m (matched support C)	pearson	HBNsiteRU	236	0.69288296	0.6787526	0.70468563	0.6914021
+G12	movie	G0m (matched support C)	spearman	pooled	389	0.73950678	0.71593552	0.76064955	0.73868763
+G12	movie	G0m (matched support C)	spearman	HBNsiteCBIC	153	0.71694979	0.69953969	0.73484493	0.71778036
+G12	movie	G0m (matched support C)	spearman	HBNsiteRU	236	0.75005222	0.73485745	0.77226359	0.75224192
+G12	movie	G0m (matched support C)	nrmse	pooled	389	0.53392678	0.52041917	0.54465496	0.53223097
+G12	movie	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0.53395035	0.52074611	0.54512378	0.53226619
+G12	movie	G0m (matched support C)	nrmse	HBNsiteRU	236	0.53387356	0.52014995	0.54426523	0.53220814
+G12	rest	G0m (matched support C)	raw_rms_ratio	pooled	389	0.78288219	0.77007821	0.79294971	0.78134995
+G12	rest	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	0.78420132	0.77212361	0.79516195	0.78311904
+G12	rest	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	0.78181794	0.7686789	0.79279473	0.78020304
+G12	rest	G0m (matched support C)	centered_rms_ratio	pooled	389	0.48991437	0.46977227	0.51139556	0.49111619
+G12	rest	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	0.47414669	0.4577432	0.49078066	0.47544691
+G12	rest	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	0.50203431	0.48243462	0.51968339	0.50127467
+G12	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.72066719	0.70705903	0.73099404	0.71853821
+G12	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.71843554	0.70705903	0.72758984	0.71716621
+G12	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.72206532	0.70710251	0.73390124	0.71942769
+G12	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.43800653	0.41805534	0.45994386	0.43863863
+G12	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.42056193	0.40389576	0.4377862	0.42105248
+G12	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.44919964	0.43201378	0.46853904	0.45003982
+G12	rest	G0m (matched support C)	pearson	pooled	389	0.68621253	0.6711803	0.70264452	0.68663397
+G12	rest	G0m (matched support C)	pearson	HBNsiteCBIC	153	0.67822033	0.66538958	0.68891678	0.67735724
+G12	rest	G0m (matched support C)	pearson	HBNsiteRU	236	0.69337716	0.67918926	0.70640336	0.69264813
+G12	rest	G0m (matched support C)	spearman	pooled	389	0.74584385	0.72487515	0.76755641	0.745043
+G12	rest	G0m (matched support C)	spearman	HBNsiteCBIC	153	0.71951641	0.70208716	0.73564218	0.72008646
+G12	rest	G0m (matched support C)	spearman	HBNsiteRU	236	0.76012717	0.7453833	0.77897622	0.76122245
+G12	rest	G0m (matched support C)	nrmse	pooled	389	0.53296035	0.52409098	0.54709371	0.535127
+G12	rest	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0.53524446	0.52588442	0.54535116	0.53541073
+G12	rest	G0m (matched support C)	nrmse	HBNsiteRU	236	0.53187661	0.5226611	0.5478978	0.53494306
+G12	signed	G0m (matched support C)	raw_rms_ratio	pooled	389	0.2247083	0.18323968	0.28586062	0.2356525
+G12	signed	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	0.22438489	0.19130019	0.27949488	0.23775851
+G12	signed	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	0.22532281	0.1800202	0.28657119	0.23428716
+G12	signed	G0m (matched support C)	centered_rms_ratio	pooled	389	0.21109888	0.1694327	0.25970586	0.21665054
+G12	signed	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	0.21397343	0.17328396	0.2558096	0.21977611
+G12	signed	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	0.20992697	0.16583471	0.26307806	0.21462423
+G12	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.19634142	0.16225673	0.24964894	0.20729234
+G12	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.19594176	0.16478706	0.24646086	0.20785458
+G12	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.19724449	0.15839608	0.25304258	0.20692783
+G12	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.18485301	0.14831019	0.22801039	0.19048901
+G12	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.18542612	0.15163108	0.22492446	0.19202626
+G12	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.18352751	0.14640413	0.23344154	0.1894924
+G12	signed	G0m (matched support C)	pearson	pooled	389	0.34660696	0.28723001	0.40247981	0.35307866
+G12	signed	G0m (matched support C)	pearson	HBNsiteCBIC	153	0.34987929	0.29470022	0.39899894	0.35569181
+G12	signed	G0m (matched support C)	pearson	HBNsiteRU	236	0.34228353	0.28505098	0.40463755	0.35138454
+G12	signed	G0m (matched support C)	spearman	pooled	389	0.31979778	0.26675572	0.39486106	0.33433176
+G12	signed	G0m (matched support C)	spearman	HBNsiteCBIC	153	0.31833231	0.27442077	0.39807165	0.33892938
+G12	signed	G0m (matched support C)	spearman	HBNsiteRU	236	0.32147119	0.261839	0.39349982	0.3313511
+G12	signed	G0m (matched support C)	nrmse	pooled	389	0.94508617	0.91799418	0.9617941	0.93631764
+G12	signed	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0.94448639	0.92115372	0.96024906	0.93508402
+G12	signed	G0m (matched support C)	nrmse	HBNsiteRU	236	0.94542962	0.91542492	0.96345688	0.93711741
+G4	movie	G0m (matched support C)	raw_rms_ratio	pooled	389	0.88333923	0.87739809	0.88948905	0.88364218
+G4	movie	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	0.88298526	0.87652601	0.88865126	0.88357235
+G4	movie	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	0.88353511	0.87765029	0.8896922	0.88368745
+G4	movie	G0m (matched support C)	centered_rms_ratio	pooled	389	0.74464809	0.72881522	0.75707647	0.74331231
+G4	movie	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	0.73311895	0.72251334	0.74949629	0.73496967
+G4	movie	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	0.75045089	0.73797823	0.75961374	0.74872089
+G4	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.8117852	0.80180277	0.82022715	0.8112557
+G4	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.80763973	0.79855834	0.81772567	0.80862787
+G4	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.81335007	0.80403003	0.82173548	0.81295934
+G4	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.6622188	0.64425887	0.67951263	0.6615194
+G4	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.65112293	0.63103238	0.66562876	0.64945998
+G4	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.66970133	0.65691276	0.68555883	0.66933759
+G4	movie	G0m (matched support C)	pearson	pooled	389	0.89409311	0.88571049	0.90147828	0.89360202
+G4	movie	G0m (matched support C)	pearson	HBNsiteCBIC	153	0.88864386	0.88109759	0.89762363	0.88899048
+G4	movie	G0m (matched support C)	pearson	HBNsiteRU	236	0.89699306	0.89008725	0.90439505	0.8965917
+G4	movie	G0m (matched support C)	spearman	pooled	389	0.91432582	0.90691977	0.92046079	0.91396029
+G4	movie	G0m (matched support C)	spearman	HBNsiteCBIC	153	0.90679562	0.90128825	0.91145587	0.90641199
+G4	movie	G0m (matched support C)	spearman	HBNsiteRU	236	0.91844564	0.91373532	0.92424575	0.91885389
+G4	movie	G0m (matched support C)	nrmse	pooled	389	0.33440631	0.32340167	0.34454433	0.33356794
+G4	movie	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0.33739974	0.32678279	0.34698114	0.33637556
+G4	movie	G0m (matched support C)	nrmse	HBNsiteRU	236	0.33261534	0.32246489	0.3418349	0.33174774
+G4	rest	G0m (matched support C)	raw_rms_ratio	pooled	389	0.88305472	0.87660307	0.88806828	0.88240544
+G4	rest	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	0.88223685	0.87680126	0.88702139	0.88240922
+G4	rest	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	0.88414214	0.8762155	0.88878333	0.88240298
+G4	rest	G0m (matched support C)	centered_rms_ratio	pooled	389	0.74462633	0.73250755	0.75845494	0.74479127
+G4	rest	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	0.73626527	0.7245707	0.74639726	0.73617879
+G4	rest	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	0.75062233	0.73830249	0.76390989	0.75037479
+G4	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.81228037	0.80303356	0.81921778	0.81147028
+G4	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.80841696	0.80045697	0.81509129	0.80810882
+G4	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.81477516	0.80640888	0.82183583	0.81364953
+G4	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.66496043	0.64845123	0.68241667	0.66501706
+G4	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.6526422	0.63537566	0.66579428	0.65180949
+G4	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.67446914	0.65886475	0.68665891	0.67357959
+G4	rest	G0m (matched support C)	pearson	pooled	389	0.89386606	0.88691587	0.90049743	0.89372538
+G4	rest	G0m (matched support C)	pearson	HBNsiteCBIC	153	0.88931002	0.88308638	0.89499935	0.88922184
+G4	rest	G0m (matched support C)	pearson	HBNsiteRU	236	0.89693546	0.89004152	0.90333055	0.89664505
+G4	rest	G0m (matched support C)	spearman	pooled	389	0.91632175	0.90809393	0.92290656	0.91571879
+G4	rest	G0m (matched support C)	spearman	HBNsiteCBIC	153	0.90649026	0.90183982	0.91189482	0.90671325
+G4	rest	G0m (matched support C)	spearman	HBNsiteRU	236	0.92126336	0.91667726	0.92608721	0.92155712
+G4	rest	G0m (matched support C)	nrmse	pooled	389	0.33657068	0.32675996	0.34505772	0.33568863
+G4	rest	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0.33990107	0.32980195	0.34714033	0.33830327
+G4	rest	G0m (matched support C)	nrmse	HBNsiteRU	236	0.33385964	0.32523031	0.34318815	0.33399354
+G4	signed	G0m (matched support C)	raw_rms_ratio	pooled	389	0.44857866	0.39874784	0.50625303	0.45704807
+G4	signed	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	0.45132054	0.40126639	0.50093925	0.45820773
+G4	signed	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	0.44783941	0.39768005	0.5080924	0.45629625
+G4	signed	G0m (matched support C)	centered_rms_ratio	pooled	389	0.44129443	0.39414427	0.48998451	0.44818807
+G4	signed	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	0.44356482	0.39767506	0.48883939	0.44973294
+G4	signed	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	0.43920488	0.39173979	0.49140992	0.44718652
+G4	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.39148283	0.35076317	0.44485089	0.40193576
+G4	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.39225944	0.34989893	0.43797129	0.40018822
+G4	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.3914781	0.35252881	0.44776786	0.40306869
+G4	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.38596181	0.34518591	0.43166635	0.393981
+G4	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.38596181	0.34330979	0.42621718	0.3925843
+G4	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.38572193	0.34597282	0.43579795	0.39488648
+G4	signed	G0m (matched support C)	pearson	pooled	389	0.71882388	0.70242341	0.74314711	0.72640649
+G4	signed	G0m (matched support C)	pearson	HBNsiteCBIC	153	0.71682079	0.70166966	0.73843711	0.72417555
+G4	signed	G0m (matched support C)	pearson	HBNsiteRU	236	0.72023905	0.70336743	0.74479647	0.72785282
+G4	signed	G0m (matched support C)	spearman	pooled	389	0.6531807	0.6331139	0.68591523	0.66403613
+G4	signed	G0m (matched support C)	spearman	HBNsiteCBIC	153	0.65739145	0.63446172	0.6858081	0.66756064
+G4	signed	G0m (matched support C)	spearman	HBNsiteRU	236	0.65200327	0.63145696	0.68607333	0.66175117
+G4	signed	G0m (matched support C)	nrmse	pooled	389	0.74621988	0.71064321	0.77327648	0.73601338
+G4	signed	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0.74621988	0.71704471	0.77327648	0.73672979
+G4	signed	G0m (matched support C)	nrmse	HBNsiteRU	236	0.74578785	0.70968472	0.77258014	0.73554893
+G8	movie	G0m (matched support C)	raw_rms_ratio	pooled	389	0.81766115	0.80836179	0.82703035	0.81781124
+G8	movie	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	0.81835803	0.8096225	0.8273125	0.81890483
+G8	movie	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	0.81682466	0.8077382	0.82695641	0.81710226
+G8	movie	G0m (matched support C)	centered_rms_ratio	pooled	389	0.58367694	0.56085761	0.5995482	0.58159232
+G8	movie	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	0.56736245	0.55214736	0.58589809	0.56966963
+G8	movie	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	0.58996216	0.57341514	0.60528392	0.58932187
+G8	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.75096237	0.74000786	0.76163165	0.75082796
+G8	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.74852917	0.73861552	0.76045627	0.74945503
+G8	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.75422513	0.74172985	0.76247318	0.75171804
+G8	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.51949892	0.49590767	0.53848891	0.51770764
+G8	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.50194796	0.4844563	0.52136302	0.50348915
+G8	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.52643366	0.50991864	0.54571784	0.52692556
+G8	movie	G0m (matched support C)	pearson	pooled	389	0.76953798	0.75564182	0.78172079	0.76835093
+G8	movie	G0m (matched support C)	pearson	HBNsiteCBIC	153	0.75906794	0.74701314	0.7734389	0.76048955
+G8	movie	G0m (matched support C)	pearson	HBNsiteRU	236	0.77458404	0.76354348	0.78534325	0.7734475
+G8	movie	G0m (matched support C)	spearman	pooled	389	0.80381956	0.7876108	0.82030519	0.80395051
+G8	movie	G0m (matched support C)	spearman	HBNsiteCBIC	153	0.78686846	0.77578655	0.79975716	0.78771556
+G8	movie	G0m (matched support C)	spearman	HBNsiteRU	236	0.81335807	0.80192991	0.82761414	0.81447571
+G8	movie	G0m (matched support C)	nrmse	pooled	389	0.47102929	0.45944465	0.48300004	0.47014231
+G8	movie	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0.47274713	0.46147836	0.48436292	0.47148882
+G8	movie	G0m (matched support C)	nrmse	HBNsiteRU	236	0.4703924	0.45878916	0.48148337	0.46926936
+G8	rest	G0m (matched support C)	raw_rms_ratio	pooled	389	0.81757446	0.80651933	0.82528194	0.81582458
+G8	rest	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	0.81771028	0.8076588	0.8251328	0.81668498
+G8	rest	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	0.81737036	0.80568044	0.82554602	0.81526679
+G8	rest	G0m (matched support C)	centered_rms_ratio	pooled	389	0.58305358	0.56586628	0.60341671	0.58419529
+G8	rest	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	0.57082293	0.55612147	0.58336657	0.57090598
+G8	rest	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	0.59314568	0.57605551	0.61114024	0.59281081
+G8	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.75216808	0.74059623	0.76098327	0.75024596
+G8	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.74958507	0.73833965	0.7571346	0.747915
+G8	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.75467979	0.74119267	0.76253668	0.75175713
+G8	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.52151841	0.50207719	0.54157995	0.52172102
+G8	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.50585363	0.48922992	0.52144084	0.50556031
+G8	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.53148375	0.51278822	0.55035487	0.53219809
+G8	rest	G0m (matched support C)	pearson	pooled	389	0.76927399	0.75710145	0.78222102	0.76915854
+G8	rest	G0m (matched support C)	pearson	HBNsiteCBIC	153	0.76068151	0.75000187	0.77181608	0.76135165
+G8	rest	G0m (matched support C)	pearson	HBNsiteRU	236	0.77470461	0.76145666	0.7851992	0.77421978
+G8	rest	G0m (matched support C)	spearman	pooled	389	0.8097256	0.79151272	0.82540904	0.80853153
+G8	rest	G0m (matched support C)	spearman	HBNsiteCBIC	153	0.78817878	0.7780766	0.79980393	0.78914096
+G8	rest	G0m (matched support C)	spearman	HBNsiteRU	236	0.82095083	0.80974296	0.8326437	0.82110254
+G8	rest	G0m (matched support C)	nrmse	pooled	389	0.47288006	0.46142218	0.48380186	0.47271701
+G8	rest	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0.475414	0.46574334	0.48454473	0.47409037
+G8	rest	G0m (matched support C)	nrmse	HBNsiteRU	236	0.47068686	0.45986133	0.48308971	0.47182665
+G8	signed	G0m (matched support C)	raw_rms_ratio	pooled	389	0.28455068	0.23661209	0.3502499	0.29577449
+G8	signed	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	0.28795568	0.24288477	0.34351778	0.2981415
+G8	signed	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	0.28280255	0.2328861	0.35307289	0.29423995
+G8	signed	G0m (matched support C)	centered_rms_ratio	pooled	389	0.27555529	0.22534832	0.32795962	0.2807464
+G8	signed	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	0.27799971	0.23080167	0.32395658	0.28387409
+G8	signed	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	0.27454503	0.22131974	0.33108436	0.2787187
+G8	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.24970316	0.2096681	0.30579047	0.26016751
+G8	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.24970316	0.21166424	0.30141614	0.26057144
+G8	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.24901394	0.2061113	0.3094909	0.25990564
+G8	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.24004487	0.19815886	0.28745552	0.24683886
+G8	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.24115086	0.2019331	0.28106498	0.24796441
+G8	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.2399855	0.19717116	0.29289715	0.24610915
+G8	signed	G0m (matched support C)	pearson	pooled	389	0.44342166	0.39171372	0.49698341	0.45173506
+G8	signed	G0m (matched support C)	pearson	HBNsiteCBIC	153	0.44346785	0.39712079	0.49240174	0.45251079
+G8	signed	G0m (matched support C)	pearson	HBNsiteRU	236	0.44017253	0.39094562	0.49845676	0.45123215
+G8	signed	G0m (matched support C)	spearman	pooled	389	0.39379045	0.34142664	0.46645908	0.4086468
+G8	signed	G0m (matched support C)	spearman	HBNsiteCBIC	153	0.39379045	0.34997496	0.46697841	0.41361371
+G8	signed	G0m (matched support C)	spearman	HBNsiteRU	236	0.39347093	0.33891551	0.4637836	0.40542673
+G8	signed	G0m (matched support C)	nrmse	pooled	389	0.9083918	0.87607578	0.93291165	0.89928776
+G8	signed	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0.90794698	0.87727497	0.93127332	0.89827528
+G8	signed	G0m (matched support C)	nrmse	HBNsiteRU	236	0.90947963	0.8750511	0.93333562	0.89994416
+M	movie	G0m (matched support C)	raw_rms_ratio	pooled	389	0.18799011	0.18342994	0.19264479	0.18801815
+M	movie	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	0.1871001	0.18257169	0.19162366	0.18719046
+M	movie	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	0.18859566	0.18383949	0.19329627	0.18855475
+M	movie	G0m (matched support C)	centered_rms_ratio	pooled	389	0.26662206	0.26206733	0.27087125	0.26615486
+M	movie	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	0.26857514	0.26538417	0.27248733	0.26822903
+M	movie	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	0.26507347	0.26091194	0.26971859	0.26481016
+M	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.17241634	0.16852254	0.17716985	0.1725904
+M	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.17134989	0.16741416	0.17467748	0.1712863
+M	movie	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.17358433	0.16917961	0.17809056	0.17343586
+M	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.23686229	0.23358193	0.24035912	0.23674573
+M	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.23696361	0.2339754	0.24040991	0.23690976
+M	movie	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.23684662	0.23304863	0.24020091	0.23663938
+M	movie	G0m (matched support C)	pearson	pooled	389	0.81701911	0.80554926	0.82529637	0.81501703
+M	movie	G0m (matched support C)	pearson	HBNsiteCBIC	153	0.82215456	0.81193675	0.82914959	0.81919816
+M	movie	G0m (matched support C)	pearson	HBNsiteRU	236	0.8134131	0.80273969	0.82251125	0.81230639
+M	movie	G0m (matched support C)	spearman	pooled	389	0.46876647	0.43973391	0.49751556	0.46801383
+M	movie	G0m (matched support C)	spearman	HBNsiteCBIC	153	0.49871456	0.47622866	0.5159957	0.49776616
+M	movie	G0m (matched support C)	spearman	HBNsiteRU	236	0.45065912	0.42688593	0.47144531	0.44872525
+M	movie	G0m (matched support C)	nrmse	pooled	389	0.90236766	0.89697409	0.90713442	0.90200736
+M	movie	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0.90353965	0.89830478	0.90794921	0.90323206
+M	movie	G0m (matched support C)	nrmse	HBNsiteRU	236	0.90120457	0.89635112	0.90694065	0.90121339
+M	rest	G0m (matched support C)	raw_rms_ratio	pooled	389	0.18864353	0.18425124	0.19397197	0.18903498
+M	rest	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	0.18803566	0.18401659	0.19339418	0.18850245
+M	rest	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	0.18892346	0.18449926	0.19453085	0.18938021
+M	rest	G0m (matched support C)	centered_rms_ratio	pooled	389	0.26591365	0.26186308	0.27016653	0.26565013
+M	rest	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	0.26872488	0.2647088	0.27269635	0.26831311
+M	rest	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	0.26398516	0.25957285	0.26829492	0.26392371
+M	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.17340198	0.16933645	0.17797388	0.1738243
+M	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.17198502	0.16876006	0.17702827	0.17262243
+M	rest	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.17410547	0.16995297	0.17903475	0.17460347
+M	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.23695593	0.23358666	0.24076855	0.23709067
+M	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.23710191	0.23421416	0.24100909	0.23746238
+M	rest	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.23668895	0.23333515	0.24056208	0.23684968
+M	rest	G0m (matched support C)	pearson	pooled	389	0.81434853	0.80343684	0.82246073	0.81288234
+M	rest	G0m (matched support C)	pearson	HBNsiteCBIC	153	0.82006986	0.81204601	0.82814162	0.81875444
+M	rest	G0m (matched support C)	pearson	HBNsiteRU	236	0.80972878	0.80042905	0.8193447	0.80907542
+M	rest	G0m (matched support C)	spearman	pooled	389	0.45582723	0.42808661	0.48939846	0.45779417
+M	rest	G0m (matched support C)	spearman	HBNsiteCBIC	153	0.49570619	0.46968668	0.51215194	0.49299428
+M	rest	G0m (matched support C)	spearman	HBNsiteRU	236	0.43811492	0.414488	0.45484185	0.43497376
+M	rest	G0m (matched support C)	nrmse	pooled	389	0.90155162	0.8958796	0.90649396	0.90107132
+M	rest	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0.90220977	0.89633481	0.90760187	0.90199173
+M	rest	G0m (matched support C)	nrmse	HBNsiteRU	236	0.90097513	0.8948599	0.90597745	0.90047461
+M	signed	G0m (matched support C)	raw_rms_ratio	pooled	389	0.24644424	0.23968929	0.25423164	0.24737607
+M	signed	G0m (matched support C)	raw_rms_ratio	HBNsiteCBIC	153	0.24552905	0.23968929	0.25371021	0.24621361
+M	signed	G0m (matched support C)	raw_rms_ratio	HBNsiteRU	236	0.24677476	0.23982447	0.2545524	0.24812969
+M	signed	G0m (matched support C)	centered_rms_ratio	pooled	389	0.2474447	0.24124881	0.25673696	0.24883191
+M	signed	G0m (matched support C)	centered_rms_ratio	HBNsiteCBIC	153	0.2469854	0.24073363	0.25517234	0.2476217
+M	signed	G0m (matched support C)	centered_rms_ratio	HBNsiteRU	236	0.24895652	0.2416662	0.25696169	0.24961649
+M	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	pooled	389	0.21629287	0.20997264	0.22395359	0.21746044
+M	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteCBIC	153	0.21507796	0.20687227	0.2214904	0.21481285
+M	signed	G0m (matched support C)	raw_rms_ratio_vs_G0	HBNsiteRU	236	0.21743449	0.21182582	0.22504118	0.21917688
+M	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	pooled	389	0.21733965	0.21097658	0.22575406	0.21866449
+M	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteCBIC	153	0.21582871	0.20754243	0.22246187	0.21596151
+M	signed	G0m (matched support C)	centered_rms_ratio_vs_G0	HBNsiteRU	236	0.21912047	0.21284135	0.22683455	0.22041684
+M	signed	G0m (matched support C)	pearson	pooled	389	0.78407379	0.77331489	0.79728969	0.78514278
+M	signed	G0m (matched support C)	pearson	HBNsiteCBIC	153	0.7813498	0.7707992	0.79292439	0.78173457
+M	signed	G0m (matched support C)	pearson	HBNsiteRU	236	0.78555085	0.77492053	0.79856035	0.78735235
+M	signed	G0m (matched support C)	spearman	pooled	389	0.59326059	0.57078724	0.6126072	0.58762919
+M	signed	G0m (matched support C)	spearman	HBNsiteCBIC	153	0.59480745	0.57376554	0.61301749	0.58936461
+M	signed	G0m (matched support C)	spearman	HBNsiteRU	236	0.59205721	0.56743499	0.61195465	0.58650411
+M	signed	G0m (matched support C)	nrmse	pooled	389	0.82228163	0.81423941	0.82953811	0.82111336
+M	signed	G0m (matched support C)	nrmse	HBNsiteCBIC	153	0.82296484	0.81514719	0.83001118	0.82275046
+M	signed	G0m (matched support C)	nrmse	HBNsiteRU	236	0.82172509	0.81322433	0.82913275	0.82005201
+G0	rest	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	1	1	1	1
+G0	movie	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	1	1	1	1
+G0	signed	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	1	1	1	1
+G4	rest	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	0.98379657	0.97780457	0.988192	0.98285585
+G4	movie	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	0.98436159	0.98004746	0.9885912	0.9839243
+G4	signed	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	0.46945244	0.42083258	0.5316888	0.4799321
+G8	rest	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	0.99386961	0.98359558	1.0014675	0.99195971
+G8	movie	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	0.99360001	0.98682204	1.0013401	0.99315962
+G8	signed	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	0.31821653	0.26457965	0.39773603	0.3337181
+G12	rest	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	1.0101719	0.99883862	1.020457	1.0082657
+G12	movie	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	1.0096188	1.0006372	1.0193347	1.009358
+G12	signed	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	0.27079153	0.21485755	0.34924744	0.28754244
+F	rest	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	0.21382367	0.19902553	0.22599686	0.21178135
+F	movie	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	0.209054	0.19379312	0.22314178	0.2083592
+F	signed	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	0.75598539	0.722995	0.77847069	0.74507066
+M	rest	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	0.15121405	0.14267786	0.16001973	0.15082286
+M	movie	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	0.14963081	0.13926073	0.15832103	0.14851606
+M	signed	G0m (regional RMS, same regions)	regional_rms_ratio_median	pooled	389	0.26504522	0.25806825	0.27281993	0.26586559

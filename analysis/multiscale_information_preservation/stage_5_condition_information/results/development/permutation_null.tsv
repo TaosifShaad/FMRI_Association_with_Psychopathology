@@ -1,0 +1,3 @@
+statistic	version	observed	n_permutations	null_mean	null_sd	null_q95	null_max	n_null_ge_observed	p_value	p_resolution	pipeline
+paired_ordering_accuracy	corrected	0.9398663697104677	200	0.4969153674832962	0.028052195281135697	0.5412026726057907	0.5679287305122495	0	0.004975124378109453	0.004975124378109453	corrected A4 regional mean/RMS, train-median imputation, train standardization, L2 logistic C=1, frozen outer folds, refit per permutation, seed SEED+99
+auroc	corrected	0.8259780457438207	200	0.4970927227543514	0.01574549338005136	0.5234592090317012	0.5400568449561263	0	0.004975124378109453	0.004975124378109453	corrected A4 regional mean/RMS, train-median imputation, train standardization, L2 logistic C=1, frozen outer folds, refit per permutation, seed SEED+99

@@ -36,7 +36,7 @@ STAGE = HERE.parents[1]
 PROJECT = STAGE.parent
 EXPERIMENT = "condition_information_baseline_v01"
 SMOKE = int(os.getenv("SMOKE", "0"))  # >0: per-site participant cap for the bounded pipeline smoke test
-RESULTS = STAGE / "results" / (EXPERIMENT + ("_smoke" if SMOKE else ""))
+RESULTS = HERE.parents[4] / "local/results" / ("condition_development" + ("_smoke" if SMOKE else ""))
 
 COHORT = PROJECT / "config/development_cohort_449.tsv"
 FOLDS = PROJECT / "config/development_folds_449.tsv"
@@ -1625,9 +1625,3 @@ if __name__ == "__main__":
     except Exception:
         traceback.print_exc()
         sys.exit(1)
-
-# ---------------------------------------------------------------------------------------------------------------
-# Submission (copy-paste):
-#   # bounded smoke test (20 participants per site, reduced bootstrap/permutations; separate _smoke directory)
-#   # full Stage 5A investigation
-#   # resume after interruption (completed model fits are reused; add ALLOW_IMPL_CHANGE=1 for report-only fixes)

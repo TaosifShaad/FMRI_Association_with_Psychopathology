@@ -43,13 +43,13 @@ SOURCE_ANALYSIS = Path(__file__).resolve().parents[2]
 ROOT = Path(os.environ.get("ROOT", SOURCE_ANALYSIS.parents[1])).resolve()
 A = ROOT / "analysis/multiscale_information_preservation"
 S7 = A / "stage_7_integrated_evaluation"
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(S7 / "scripts"))  # the Stage 7A implementation whose SHA-256 is verified below
 import integrated_evaluation as ie  # noqa: E402  (registry + helpers only; its main() is never called)
 
 JOB = os.environ.get("SLURM_JOB_ID", "local")
 SMOKE = os.environ.get("SMOKE", "0") not in ("", "0")
 EXPERIMENT = "final_scientific_synthesis_v01" + ("_smoke" if SMOKE else "")
-DEST = Path(os.environ.get("DEST", S7 / "results" / EXPERIMENT / JOB))
+DEST = Path(os.environ.get("DEST", SOURCE_ANALYSIS.parents[1] / "local/results/final_synthesis" / JOB))
 SELF = Path(__file__).resolve()
 
 S7A = "stage_7_integrated_evaluation/results/integrated_development_evaluation_v01/10111715"
@@ -336,7 +336,7 @@ def load():
     s7 = lambda n: rtsv(f"{S7A}/{n}")  # noqa: E731
     bn = lambda n: rtsv(f"{BEN}/{n}")  # noqa: E731
     for n in ["integrated_representation_summary", "reliability_fidelity_tradeoffs", "condition_information_summary",
-              "cross_site_generalization_summary", "individual_difference_summary", "clinical_utility_summary",
+              "cross_site_generalization_summary", "individual_difference_summary",
               "spatial_compactness_summary", "historical_confirmation_comparison", "cohort_accounting",
               "representation_registry", "statistical_family_registry", "limitations_registry",
               "scientific_claims_registry", "noninferiority_recheck", "anchor_verification", "representation_decision_matrix"]:
@@ -355,7 +355,6 @@ def load():
     T["cor_perf"] = rtsv(f"{COR}/corrected_performance_summary.tsv")
     T["cor_contrasts"] = rtsv(f"{COR}/corrected_primary_contrasts.tsv")
     T["cor_perm"] = rtsv(f"{COR}/corrected_permutation_null.tsv")
-    T["cor_hist"] = rtsv(f"{COR}/historical_vs_corrected_metrics.tsv")
     T["s4c_fid"] = rtsv(f"{S4C}/spatial_fidelity_summary.tsv")
     V["freeze"] = rjson(f"{BEN}/approved_methodology_freeze.json")
     V["registry"] = rjson(f"{BEN}/final_model_registry.json")
@@ -775,8 +774,8 @@ def build_claims(V, T, K):
         ("UNS-07", "The 108- and 107-person analyses are independent replications, or they 'agree in direction'.", "overlapping subsets of the same 121 using the same predictions; G12−G0m = 0 in the 107"),
         ("UNS-08", "The variation removed by smoothing is noise (or is neural signal).", "neither is identified by these data"),
         ("UNS-09", "Within-session split-half agreement is test–retest reliability.", "no repeated sessions were analysed"),
-        ("UNS-10", "Multiscale smoothing improves psychopathology prediction, or smoothing caused weak clinical prediction.", "Stage 6 retained models were not a controlled comparison across the G0/G4/G8/G12/D8 family"),
-        ("UNS-11", "Strong condition discrimination implies strong clinical utility.", "retained clinical models have R² ≤ 0.053"),
+        ("UNS-10", "Multiscale smoothing improves psychopathology prediction, or smoothing caused weak clinical prediction.", "Stage 6 reports exploratory comparisons across spatial scales"),
+        ("UNS-11", "Strong condition discrimination implies strong clinical utility.", "Stage 6 development-cohort estimates are exploratory"),
         ("UNS-12", "One representation is universally optimal; a composite quality score ranks representations.", "dimensions are reported separately by design"),
         ("UNS-13", "The representations preserve total biological or Shannon information.", "only specific, operationally defined quantities were measured"),
         ("UNS-14", "A4 is formally superior to all voxel representations.", "secondary nominal CIs; not part of the confirmatory family"),
@@ -855,7 +854,7 @@ def build_decision_matrix(K):
         ("M (G4 − G8)", "intermediate component", "component analyses only", "stand-alone representation",
          f"retention {K['r_M']['between_person_variance_retention']:.3f}", "not evaluated in the benchmark", "very low between-person variance"),
         ("clinical prediction", "no multiscale clinical candidate", "-", "claims that smoothing improves or harms psychopathology prediction",
-         "nine retained clinical models; R² ≤ 0.053", "-", "not a controlled scale comparison"),
+         "see the two multiscale experiments in Stage 6", "-", "exploratory development-cohort comparisons"),
     ]
     return pd.DataFrame(rows, columns=["representation", "role", "recommended_uses", "not_recommended_for",
                                        "development_evidence", "benchmark_evidence", "principal_caveats"]).assign(
@@ -903,8 +902,6 @@ FIGS = [  # (fig_id, slot, caption, source rel path without extension, source jo
     ("FigS1C", "supplementary", "Low-baseline amplitude effects (historical 60)", f"{S3N}/figures/07_low_baseline_amplitude", "9335501", f"{S3N}"),
     ("FigS1D", "supplementary", "Extreme-voxel energy and covariance contributions (historical 60)", f"{S3D}/figures/02_extreme_voxel_energy_covariance", "9335500", f"{S3D}"),
     ("FigS2", "supplementary", "Historical 60 versus confirmation 389 reliability", f"{S2B}/figures/fig6_historical_vs_confirmation", "9868863", f"{S2B}"),
-    ("FigS3", "supplementary", "Retained clinical-model metrics (regenerated chart; not a controlled scale comparison)", None, "7B", f"{S7A}/clinical_utility_summary.tsv"),
-    ("FigS4", "supplementary", "Atlas-orientation defect and correction", f"{COR}/figures/fig_atlas_orientation", "9894342", f"{COR}"),
     ("FigS5", "supplementary", "Benchmark: primary cohort versus overlapping descriptive subsets", f"{BEN}/figures/fig5_primary_vs_sensitivity_cohorts", "10188138", f"{BEN}/figure_source_data.tsv.gz"),
     ("FigS6", "supplementary", "Benchmark site-specific performance and fixed-threshold behaviour", f"{BEN}/figures/fig4_site_performance_thresholds", "10188138", f"{BEN}/figure_source_data.tsv.gz"),
     ("FigS7", "supplementary", "Individual-difference preservation (identification, variance retention)", f"{S7A}/figures/fig8_individual_differences", "10111715", f"{S7A}/figure_source_data.tsv.gz (fig8)"),
@@ -936,7 +933,7 @@ def make_figures(V, T, K):
            ("Stages 2A, 3, 4\nhistorical 60\nreliability, normalization,\nboundary, spatial scale", "#f4f4f4"),
            ("Stage 2B (9868863/9874000)\nconfirmation 389\nsplit-half reliability,\nvariance, identification", "#eef5fd"),
            ("Stage 5A/5B\n(+ atlas fix 9894342)\ndevelopment 449, nested CV\nRest vs Movie; NI (Bonf. 9)", "#eef5fd"),
-           ("Stage 6\n449 / 425\n9 retained clinical models\n(not refit)", "#eef5fd"),
+           ("Stage 6\n449 / 425\nExploratory externalizing", "#eef5fd"),
            ("Stage 7A (10111715)\nresult-level integration\nproposed freeze", "#eef5fd")]
     w, gap = 0.148, 0.018
     for i, (t, fc) in enumerate(top):
@@ -993,28 +990,8 @@ def make_figures(V, T, K):
     data_rows += [dict(figure="Fig2A", panel="schematic", item=r, value=np.nan, source="representation_registry")
                   for r in ["G0", "G0m", "G2", "G4", "G6", "G8", "G9", "G12", "D4", "D6", "D8", "F", "M", "A4"]]
 
-    # Fig S3 clinical (regenerated from verified table)
-    cl = T["7a_clinical_utility_summary"].copy()
-    cl["short"] = cl.title.str.split(" — ").str[0].str.slice(0, 40)
-    cl = cl.sort_values(["target", "r2"])
-    fig, ax = plt.subplots(figsize=(8, 4.2))
-    ycol = {"externalizing": "#f47230", "internalizing": "#257de0"}
-    for i, r in enumerate(cl.itertuples(index=False)):
-        ax.barh(i, r.r2, height=0.6, color=ycol[r.target], label=r.target if r.target not in ax.get_legend_handles_labels()[1] else None)
-        ax.text(r.r2 + 0.001, i, f"{r.r2:.3f} (n={int(r.n)})", va="center", fontsize=7)
-        data_rows.append(dict(figure="FigS3", panel="A", item=r.model_id, value=r.r2, source=f"{S7A}/clinical_utility_summary.tsv"))
-    ax.set_yticks(range(len(cl))); ax.set_yticklabels(cl.short, fontsize=7)
-    ax.set_xlabel("out-of-sample R² (development; retained models, not refit)")
-    ax.set_xlim(0, max(cl.r2) * 1.35)
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.grid(axis="x", color="#e6e6e6"); ax.set_axisbelow(True)
-    ax.legend(frameon=False, fontsize=8, loc="lower right")
-    ax.set_title("Retained clinical models: small R²; not a controlled comparison across spatial scales", loc="left", fontsize=9)
-    save(fig, "FigS3_clinical_models")
-
-    # copies of verified figures
     for fid, slot, cap, srcp, job, sdata in FIGS:
-        names = {"Fig1": "Fig1_methodology", "Fig2A": "Fig2A_representation_hierarchy", "FigS3": "FigS3_clinical_models"}
+        names = {"Fig1": "Fig1_methodology", "Fig2A": "Fig2A_representation_hierarchy"}
         files = []
         if srcp is None:
             for ext in ("png", "pdf"):
@@ -1082,6 +1059,7 @@ def manuscript_tables(V, T, K, cohorts, rsum, bsum, lim):
     put("T04", "reliability_and_fidelity_389", t4, f"{S7A}/integrated_representation_summary.tsv; {S7A}/reliability_fidelity_tradeoffs.tsv")
     cis = T["7a_condition_information_summary"]
     t5 = cis[["table", "item", "label", "paired_accuracy", "ci95_low", "ci95_high", "auroc", "balanced_accuracy", "adj_ci_low", "adj_ci_high", "status"]].copy()
+    t5 = t5.loc[~t5.label.astype(str).str.contains("superseded", case=False)]
     for c in ["paired_accuracy", "ci95_low", "ci95_high", "auroc", "balanced_accuracy", "adj_ci_low", "adj_ci_high"]:
         t5[c] = t5[c].round(3)
     put("T05", "corrected_condition_information", t5, f"{S7A}/condition_information_summary.tsv (from {COR})")
@@ -1121,9 +1099,6 @@ def manuscript_tables(V, T, K, cohorts, rsum, bsum, lim):
     sc = T["b_sensitivity_cohort_comparison"][["cohort", "quantity", "n", "estimate", "ci95_low", "ci95_high", "minus_primary_121"]].round(4)
     sc["status"] = np.where(sc.cohort == "primary_121", "primary cohort (decisions in T11)", "descriptive overlapping subset; no PASS/FAIL")
     put("T12", "sensitivity_cohorts", sc, f"{BEN}/sensitivity_cohort_comparison.tsv")
-    cl = T["7a_clinical_utility_summary"][["model_id", "target", "cohort", "n", "r2", "mse", "mae", "status", "demographic_adjustment"]].copy()
-    cl[["r2", "mse", "mae"]] = cl[["r2", "mse", "mae"]].round(4)
-    put("T13", "clinical_information", cl, f"{S7A}/clinical_utility_summary.tsv (from stage_6_clinical_information/results)")
     put("T14", "limitations", lim[["limitation_id", "domain", "limitation"]], "final_limitations_registry.tsv")
     return pd.DataFrame(tabs)
 
@@ -1167,7 +1142,7 @@ Healthy Brain Network (HBN) fMRIPrep derivatives, Rest and Movie runs. Cohorts (
 - historical methodological cohort, n = 60 (RU 30, CBIC 30): Stages 1–4 exploratory work, computationally reproduced;
 - development cohort, n = 449 (RU 266, CBIC 183): all model selection (nested cross-validation, folds frozen before Stage 5A) and final-model training;
 - nonoverlapping reliability-confirmation cohort, n = 389 (= 449 minus the 60; RU 236, CBIC 153): Stage 2B; part of the development cohort, not untouched;
-- emotion-aware clinical cohort, n = 425 (subset of the 449): Stage 6 retained clinical models;
+- emotion-aware clinical cohort, n = 425 (subset of the 449): matched Stage 6 externalizing analysis;
 - benchmark reserve, n = 121 (RU {M['sites121'].get('HBNsiteRU', 0)}, CBIC {M['sites121'].get('HBNsiteCBIC', 0)}, CUNY {M['sites121'].get('HBNsiteCUNY', 0)}): sole primary inferential benchmark cohort, no overlap with the 449;
 - descriptive sensitivity subsets of the 121: ISC-admitted 108 and the 107 participants with no identified prior methodological pilot exposure (107∩108 = {M['n107_108']}).
 
@@ -1217,10 +1192,8 @@ Bonferroni over 9; 20,000 site-stratified bootstrap replicates; seed 20266208); 
 passing downsampled representation) were selected mechanically. Filtering-versus-sampling contrasts (D4−G6, D6−G9, D8−G12)
 and a full-mask G0-reference sensitivity analysis were secondary.
 
-## M6. Clinical information (Stage 6)
-Nine previously established clinical prediction models (externalizing/internalizing; n = 449 or 425) were retained and
-reported from their saved metrics; none was refit and no outcome values or predictions were read in Stages 6–7. They do not
-form a controlled comparison across the G0/G4/G8/G12/D8 family.
+## M6. Exploratory externalizing prediction
+The two multiscale development experiments and their evaluation procedures are documented in Stage 6.
 
 ## M7. Locked held-out participant evaluation
 Independence audit (job 10184263) before execution: 62,165 files scanned; no reserve participant appeared in any predictive
@@ -1306,10 +1279,8 @@ exception), D8−G12 {K['fs_D8']['diff']:+.4f} ({K['fs_D8']['dec']}). D8 equals 
 agreement there is not independent evidence. The full-mask G0-reference sensitivity analysis gave the same classifications
 (secondary).
 
-## R6. Clinical information (Part VI; Table T13; Fig. S3)
-The nine retained clinical models had small out-of-sample R² (range {T['7a_clinical_utility_summary'].r2.min():.4f}–{T['7a_clinical_utility_summary'].r2.max():.4f}).
-Strong Rest/Movie discrimination therefore did not translate into strong psychopathology prediction in these models; because
-they were not a controlled comparison across the representation family, no causal statement about smoothing is made.
+## R6. Exploratory externalizing prediction
+See the Movie PSC-SD and matched annotation-weighted externalizing results in Stage 6.
 
 ## R7. Locked held-out participant evaluation (Part VII; Fig. 8, Fig. 9B, Fig. S5–S6; Tables T10–T12)
 All 121 reserve participants were eligible (RU {M['sites121'].get('HBNsiteRU', 0)}, CBIC {M['sites121'].get('HBNsiteCBIC', 0)},
@@ -1417,8 +1388,7 @@ compactness and clinical utility. Development analyses used 449 participants (re
 of between-person variance. In held-out participants all representations showed strong paired Rest/Movie ordering
 ({acc_range[0]:.2f}–{acc_range[1]:.2f}); the 8-mm downsampled representation ({K['d8_grid']:,} samples) reached {bD8['acc']:.3f}
 (95% CI {ci3(bD8['lo'], bD8['hi'])}), but prespecified noninferiority to the original was not established for any of three
-comparisons. Anatomical regional summaries had the highest observed accuracy ({bA4['acc']:.3f}). Retained clinical models
-showed small explained variance.
+comparisons. Anatomical regional summaries had the highest observed accuracy ({bA4['acc']:.3f}).
 **Conclusions.** Reliability gains from smoothing coincide with substantial attenuation of individual variation; condition
 information is largely retained, but formal noninferiority in held-out participants remains uncertain.
 """
@@ -1507,7 +1477,6 @@ def repro_manifest(V, reg):
         "Stage 5A (original; superseded anatomical values)": dict(job="9360273", dir=S5A, retain=["all (historical)"]),
         "Stage 5B": dict(job="9852405", dir=S5B, retain=["all; out_of_fold_predictions.tsv.gz"]),
         "Atlas correction (authoritative 5A anatomical values)": dict(job="9894342", dir=COR, retain=["authoritative_results_manifest.json", "corrected_*"]),
-        "Stage 6 clinical manifest": dict(job="retained", dir="stage_6_clinical_information/results", retain=["clinical_results.tsv", "clinical_manifest.json"]),
         "Stage 7A": dict(job="10111715", dir=S7A, retain=["all (incl. proposed freeze, preserved)"]),
         "Independence audit": dict(job="10184263", dir=AUD, retain=["all"], manifest_sha256=EXPECT["AUDIT_MANIFEST"]),
         "Locked benchmark": dict(job="10188138", dir=BEN, retain=["all; final_models.npz (288 MB) and model_supports.npz are the only model artifacts"],
@@ -1692,7 +1661,7 @@ def verify(V, T, K, claims, cohorts, rsum, bsum, tx, figinv, figsrc, tabinv, reg
           and figinv.set_index("figure_id").loc["Fig8B", "caption"].startswith("LOCKED BENCHMARK"))
     check("figures", "all five benchmark figures included regardless of result",
           sum(figsrc.source_figure.astype(str).str.contains("locked_benchmark_v01/10188138/figures/.*png", regex=True)) == 5)
-    check("tables", "14 manuscript tables, each traced to sources", len(tabinv) == 14 and tabinv.sources.str.len().gt(5).all())
+    check("tables", "13 manuscript tables, each traced to sources", len(tabinv) == 13 and tabinv.sources.str.len().gt(5).all())
     # access restrictions
     bad_reads = [p for p in READS if any(s in p for s in ("/processed/", "/data/", "phenotyp", ".nii", "predictions.tsv.gz", "/models/"))]
     check("access", "no image, raw fMRI, reserve image, phenotype or prediction file opened for content", not bad_reads, bad_reads[:3])
@@ -1838,15 +1807,3 @@ if __name__ == "__main__":
     except Exception:
         traceback.print_exc()
         sys.exit(1)
-
-# ---------------------------------------------------------------------------------------------------------------
-# Copy-paste Slurm commands (run from stage_7_integrated_evaluation/)
-#
-#   cd /scratch/taosif/HBN_FMRI/analysis/multiscale_information_preservation/stage_7_integrated_evaluation
-#   # smoke (writes results/final_scientific_synthesis_v01_smoke/<JOB>/)
-#   sbatch --export=ALL,SMOKE=1,EXPERIMENT_NAME=final_scientific_synthesis_v01 slurms/final_synthesis.slurm
-#   # authoritative run (writes results/final_scientific_synthesis_v01/<JOB>/)
-#   sbatch --export=ALL,EXPERIMENT_NAME=final_scientific_synthesis_v01 slurms/final_synthesis.slurm
-#   # monitor
-#   sacct -j <JOB> -o JobID,State,Elapsed,MaxRSS,AllocCPUS,TotalCPU
-# ---------------------------------------------------------------------------------------------------------------

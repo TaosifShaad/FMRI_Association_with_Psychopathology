@@ -40,12 +40,12 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
 T0 = time.time()
-ROOT = Path(os.environ.get("ROOT", "/scratch/taosif/HBN_FMRI"))
+ROOT = Path(os.environ.get("ROOT", Path(__file__).resolve().parents[4])).resolve()
 A = ROOT / "analysis/multiscale_information_preservation"
 JOB = os.environ.get("SLURM_JOB_ID", "local")
 SMOKE = os.environ.get("SMOKE", "0") not in ("", "0")
-DEST7 = Path(os.environ.get("DEST7", A / "stage_7_integrated_evaluation/results/integrated_development_evaluation_v01" / JOB))
-DEST4 = Path(os.environ.get("DEST4", A / "stage_4_spatial_information/results/spatial_information_consolidation_v01" / JOB))
+DEST7 = Path(os.environ.get("DEST7", Path(__file__).resolve().parents[4] / "local/results/development_integration" / JOB))
+DEST4 = Path(os.environ.get("DEST4", Path(__file__).resolve().parents[4] / "local/results/spatial_information" / JOB))
 N_BOOT_CHECK = 2000 if SMOKE else 20000
 SEED_CHECK = 7202612  # independent verification stream (deliberately NOT the Stage 5B seed)
 MARGIN = 0.03
@@ -65,7 +65,6 @@ S3D = "stage_3_normalization/results/reconfiguration_diagnostics_v01/9335500"
 S3N = "stage_3_normalization/results/normalization_robustness_v01/9335501"
 S2A = "stage_2_reliability/results/reconfiguration_feasibility_v01/9335499"
 S1 = "stage_1_representation_audit/results/audit_9335499"
-S6 = "stage_6_clinical_information/results"
 ISC_PLAN = ROOT / "scripts/preprocessing/stage_3/ISC/results/isc_production_exp/7793951/frozen/plan.json"
 SPLIT = ROOT / "metadata/stage4_predictive_benchmark_v01.json"
 EMO = ROOT / "processed/emotion_aware/w2_rms_v01"
@@ -205,19 +204,12 @@ SRC = {
                     f"{COR}/corrected_shuffle_control_comparison.tsv", "shuffle strata", "authoritative", C449, "-"),
     "COR_HYPER": ("5A/5B correction", "atlas_orientation_correction_v01", "9894342",
                   f"{COR}/corrected_selected_hyperparameters.tsv", "corrected hyperparameters", "authoritative", C449, "-"),
-    "COR_HIST": ("5A/5B correction", "atlas_orientation_correction_v01", "9894342", f"{COR}/historical_vs_corrected_metrics.tsv",
-                 "original vs corrected values (correction table only)", "authoritative", C449, "-"),
     "COR_OOF": ("5A/5B correction", "atlas_orientation_correction_v01", "9894342",
                 f"{COR}/corrected_out_of_fold_predictions.tsv.gz", "corrected 5A logits (recalculation)", "authoritative",
                 C449, "-"),
     "COR_XPRED": ("5A/5B correction", "atlas_orientation_correction_v01", "9894342",
                   f"{COR}/corrected_cross_site_predictions.tsv.gz", "corrected 5A cross-site logits", "authoritative",
                   C449, "-"),
-    "S6_RESULTS": ("6", "clinical_information", "retained", f"{S6}/clinical_results.tsv",
-                   "9 retained clinical model metrics (no outcomes/predictions read)", "authoritative", "449 / 425",
-                   "not a controlled scale comparison"),
-    "S6_MANIFEST": ("6", "clinical_information", "retained", f"{S6}/clinical_manifest.json", "clinical manifest",
-                    "authoritative", "449 / 425", "-"),
     "FIG_S5B_EXAMPLES": ("5B", "multiscale_condition_information_v01", "9852405", f"{S5B}/figures/fig6_examples.png",
                          "existing representation illustration (referenced, not copied)", "authoritative", C449, "-"),
 }
@@ -513,10 +505,9 @@ def main():
     ccon = ccon.sort_values(["contrast", "primary"], ascending=[True, False]).reset_index(drop=True)
     cx = rd("COR_XSITE")
     creg = rd("COR_REGFID")
-    cperm = rd("COR_PERM")
-    cshuf = rd("COR_SHUFFLE")
+    cperm = rd("COR_PERM").query("version == 'corrected'")
+    cshuf = rd("COR_SHUFFLE").query("version == 'corrected'")
     chyp = rd("COR_HYPER")
-    chist = rd("COR_HIST")
     rj("COR_COMPLETION")
     rj("S5A_COMPLETION")
     rt("S5A_ADDENDUM")
@@ -530,8 +521,6 @@ def main():
     s3nc = rd("S3N_CONTRASTS")
     s2a = rj("S2A_DECISION")
     rj("S1_COMPLETION")
-    clin = rd("S6_RESULTS")
-    cman = rj("S6_MANIFEST")
 
     # ---------------- 4. recalculation from saved predictions ----------------
     log("recalculating paired ordering accuracy from saved predictions")
@@ -942,15 +931,6 @@ def main():
     indiv = pd.DataFrame(idr_rows)
     indiv["caveat"] = "identification at ceiling; stable participant patterns may be non-neural; not evidence of clinically relevant traits"
 
-    # ---------------- 11. clinical ----------------
-    clin_t = clin[["model_id", "title", "target", "representation", "cohort", "n", "model", "r2", "mse", "mae", "status", "limitations"]].copy()
-    clin_t["demographic_adjustment"] = clin_t.apply(lambda r: "yes" if re.search(r"DEM|sex|age|BMI|handedness", f"{r.model} {r.title}", re.I) else "no", axis=1)
-    clin_t["family"] = clin_t.apply(lambda r: "CatBoost" if "catboost" in str(r.model_id).lower() else "Ridge (as recorded)", axis=1)
-    clin_t["refit_here"] = "no"
-    clin_t["outcomes_or_predictions_read_here"] = "no"
-    clin_t["interpretation"] = "retained models; not a controlled spatial-scale comparison; condition information does not establish clinical utility"
-    check("Stage 6: 9 retained clinical models reported", len(clin_t) == 9, len(clin_t))
-
     # ---------------- 12. Stage 4 consolidation tables ----------------
     log("Stage 4 consolidation tables")
     sc = []
@@ -1125,7 +1105,7 @@ def main():
              recommended_role="anatomical reference", principal_caveat="C3 (A5 vs A4) inconclusive"),
         dict(use_case="original reference", representation="G0 / G0m", reliability=f"within signed {I.loc['G0m','within_signed_agreement']:.3f}; across {I.loc['G0m','across_voxel_signed_agreement']:.3f}",
              spatial_fidelity="reference (1.0 by definition)", condition_information=f"449 G0 {I.loc['G0','paired_accuracy_449']:.3f}, G0m {I.loc['G0m','paired_accuracy_449']:.3f}",
-             individual_differences="full between-person variance (reference)", compactness="none", clinical_utility="indirect (Stage 6 PSC-SD models use related maps)",
+             individual_differences="full between-person variance (reference)", compactness="none", clinical_utility="reported separately in Stage 6",
              recommended_role="reference; G0m is the matched-support primary reference", principal_caveat="boundary/low-baseline voxels carry disproportionate disagreement"),
         dict(use_case="fine-scale complementary", representation="F", reliability=f"within signed {I.loc['F','within_signed_agreement']:.3f}; across {I.loc['F','across_voxel_signed_agreement']:.3f}",
              spatial_fidelity=f"corrected regional signed {creg_val('F','movie_minus_rest')[0]:.3f}", condition_information=f"449 {I.loc['F','paired_accuracy_449']:.3f} (F - G0m {comp[comp.component_a=='F'].paired_ordering_accuracy_difference.iloc[0]:+.3f})" if (comp.component_a == 'F').any() else "see component table",
@@ -1134,7 +1114,7 @@ def main():
              principal_caveat="reproducible but less reliable; may contain non-neural structure"),
         dict(use_case="new multiscale clinical candidate", representation="none", reliability="-", spatial_fidelity="-", condition_information="-",
              individual_differences="-", compactness="-", clinical_utility="not established", recommended_role="no new multiscale clinical candidate has been established",
-             principal_caveat="no controlled clinical scale comparison exists"),
+             principal_caveat="see exploratory Stage 6 scale comparisons"),
     ]
     dmat = pd.DataFrame(dm)
 
@@ -1167,7 +1147,7 @@ def main():
          "G12/D8 RU→CBIC -0.027, CBIC→RU +0.053 (descriptive)", "no formal cross-site noninferiority; asymmetric; threshold portability limited"),
         (12, "Participant identity is preserved across representations.", "descriptively supported", "Stage 2B identification",
          f"accuracy {min(I.identification_accuracy):.3f}-{max(I.identification_accuracy):.3f}", "ceiling; not evidence of clinically relevant traits"),
-        (13, "Multiscale representations improve psychopathology prediction.", "unsupported", "Stage 6 retained models", "no controlled scale comparison exists",
+        (13, "Multiscale representations improve psychopathology prediction.", "unsupported", "Stage 6 multiscale externalizing experiments", "no representation improved on G0m; see Stage 6",
          "condition information does not establish clinical utility"),
         (14, "D8 will retain its development-cohort noninferiority in an independent cohort.", "requires benchmark", "PROPOSED benchmark", "-", "reserve untouched for model evaluation"),
     ]
@@ -1187,9 +1167,9 @@ def main():
         ("cross-site", "Only two sites; asymmetric transfer; fixed-threshold metrics are not portable; no formal cross-site noninferiority."),
         ("individual differences", "Identification at ceiling; stable patterns may reflect anatomy, vasculature or motion rather than neural traits."),
         ("boundary", "Boundary and low-baseline voxels contribute disproportionate disagreement; boundary-associated information is not necessarily neural."),
-        ("atlas", "Stage 5A/5B anatomical results were corrected (C-order atlas, job 9894342); superseded values appear only in the correction table."),
+        ("atlas", "Stage 5A/5B regional analyses use atlas labels aligned to the voxel array."),
         ("cohort", "The 60 historical participants informed design choices; the 389 is nonoverlapping but part of the development cohort, not untouched."),
-        ("clinical", "Stage 6 retained models are not a controlled spatial-scale comparison; small R²; not refit here."),
+        ("clinical", "Exploratory externalizing models are reported separately in Stage 6."),
         ("benchmark", "Reserve images were preprocessed and integrity-checked earlier and ISC maps were computed for 108 reserve participants; the reserve is untouched for model evaluation but not pristine at the preprocessing level."),
         ("statistics", "No new confirmatory tests were performed in Stage 7A; derived fold changes and juxtapositions are descriptive."),
     ]
@@ -1240,7 +1220,7 @@ def main():
     stages = [("Stage 1-4\nhistorical 60\nrepresentation audit,\nreliability, normalization,\nspatial scale", 0.01),
               ("Stage 2B\nconfirmation 389\nsplit-half reliability,\nvariance, identification", 0.21),
               ("Stage 5A/5B (+ 9894342)\ndevelopment 449\nnested-CV Rest vs Movie,\nNI vs G0m, cross-site", 0.41),
-              ("Stage 6\n449 / 425\n9 retained clinical\nmodels (not refit)", 0.61),
+              ("Stage 6\n449 / 425\nExploratory externalizing", 0.61),
               ("Stage 7A\nresult-level integration\n6 separate dimensions;\nno composite score", 0.81)]
     for t, x in stages:
         box(ax, x, 0.45, 0.18, 0.42, t)
@@ -1487,7 +1467,7 @@ def main():
         "atlas": "atlas.npy rows are C-order flat indices; use shared/atlas_indexing.atlas_rows(atlas, 'F') for Fortran-flattened images",
         "classifier": "L2 logistic (lbfgs); voxel: PCA k=64, C=10 fixed; A4: see benchmark protocol (decision required)",
         "cohorts": {"development_449_sha256": roster_sha(s449), "reserve_121_sha256": roster_sha(reserve), "isc_108_sha256": roster_sha(isc)},
-        "authoritative_sources": {k: SRC[k][3] for k in ["S2B_INTEGRATION", "S5B_NI", "COR_MANIFEST", "S6_RESULTS"]},
+        "authoritative_sources": {k: SRC[k][3] for k in ["S2B_INTEGRATION", "S5B_NI", "COR_MANIFEST"]},
         "methodological_evolution": [
             "Stages 1-4 used the 60-person historical cohort with N1/N3b/N4a normalization diagnostics; production PSC-SD maps were retained (normalization outcome C).",
             "Stage 2B moved reliability to the 389 confirmation cohort using frozen Stage 5B supports; resume 9874000 fixed tie handling and G0 vs G0m bookkeeping.",
@@ -1530,11 +1510,10 @@ def main():
     outs7 = {"authoritative_source_registry.tsv": registry, "cohort_accounting.tsv": cohort_df, "representation_registry.tsv": repreg,
              "integrated_representation_summary.tsv": isumm, "integrated_endpoint_long_format.tsv": lfmt,
              "reliability_fidelity_tradeoffs.tsv": tr, "condition_information_summary.tsv": cond, "spatial_compactness_summary.tsv": compact,
-             "cross_site_generalization_summary.tsv": xsite, "individual_difference_summary.tsv": indiv, "clinical_utility_summary.tsv": clin_t,
+             "cross_site_generalization_summary.tsv": xsite, "individual_difference_summary.tsv": indiv,
              "representation_decision_matrix.tsv": dmat, "scientific_claims_registry.tsv": claims_df, "limitations_registry.tsv": lims_df,
              "statistical_family_registry.tsv": fams, "historical_confirmation_comparison.tsv": hc,
              "anchor_verification.tsv": anc, "independent_recalculation.tsv": recalc, "noninferiority_recheck.tsv": nich,
-             "superseded_values_correction_table.tsv": chist.assign(label="SUPERSEDED VALUES — correction table only (job 9894342)"),
              "benchmark_precision_scenarios.tsv": scen, "figure_source_data.tsv.gz": figsrc}
     for k, v in outs7.items():
         write_tsv(v, DEST7, k)
@@ -1543,10 +1522,10 @@ def main():
              "source_registry.tsv": registry[registry.source_id.isin(STAGE4_IDS)]}
     for k, v in outs4.items():
         write_tsv(v, DEST4, k)
-    # superseded-value scan: no current table (other than the correction table) may contain an "original" atlas value column
-    bad = [k for k, v in {**outs7, **outs4}.items() if k != "superseded_values_correction_table.tsv" and isinstance(v, pd.DataFrame)
+    # superseded-value scan: no current table may contain an "original" atlas value column
+    bad = [k for k, v in {**outs7, **outs4}.items() if isinstance(v, pd.DataFrame)
            and any(re.search(r"_original_|regional_mean_pearson_median$|A5A_", str(c)) for c in v.columns)]
-    bad += [k for k, v in outs7.items() if k not in ("superseded_values_correction_table.tsv", "authoritative_source_registry.tsv")
+    bad += [k for k, v in outs7.items() if k != "authoritative_source_registry.tsv"
             and isinstance(v, pd.DataFrame) and v.astype(str).apply(lambda s: s.str.startswith("A5A_")).any().any()]
     check("no superseded anatomical value columns/rows in current tables or figures", not bad, bad)
     check("integrated summary covers the 8 Stage 2B representations", list(isumm.representation) == REPS8, "")
@@ -1576,7 +1555,7 @@ def main():
           "6. Cross-site: A4 transfers in both directions; Stage 5B asymmetric; descriptive only → Fig. 7.",
           "7. Individual differences: identification at ceiling; variance retention falls with scale → Fig. 8.",
           "8. Fidelity and components: F + M + B = G0m exactly; components non-orthogonal → Fig. 9.",
-          "9. Clinical: nine retained models reported; not a controlled scale comparison → clinical_utility_summary.tsv.", "",
+          "9. Exploratory externalizing prediction is reported separately in Stage 6.", "",
           "## Wording constraints", "- No 'first' claims; no claim that removed variation is noise or neural; split-half is not test–retest; noninferiority is not equivalence.", "",
           "## Discussion points", "- Reliability is not sufficient: gains coincide with ~4-fold between-person variance loss.",
           "- Compact D8 preserves Rest–Movie ordering in development data; independent confirmation requires the proposed benchmark.", ""]
@@ -1639,16 +1618,13 @@ def main():
           "A4 transfers well in both directions. Stage 5B transfer is asymmetric; G12/D8 narrowly satisfy the descriptive criterion. Fixed-threshold portability is limited. No formal cross-site noninferiority claim is made.", "",
           "## 8. Individual differences",
           "Identification is at ceiling for all representations and is not evidence of clinically relevant traits; stable participant patterns may be non-neural.", "",
-          "## 9. Clinical utility",
-          md_table(clin_t[["model_id", "target", "representation", "cohort", "n", "r2", "mse", "mae", "demographic_adjustment"]], 4), "",
-          "Not a controlled scale comparison. Strong condition information does not establish clinical utility. Models were not refit; outcomes and predictions were not read.", "",
+          "## 9. Externalizing prediction", "See the two multiscale experiments in Stage 6.", "",
           "## 10. Decision matrix", md_table(dmat[["use_case", "representation", "recommended_role", "principal_caveat"]]), "",
           "## 11. Claims registry", md_table(claims_df[["claim_id", "claim", "classification"]]), "",
           "## 12. Anchors", md_table(anc, 4), "",
-          "## 13. Correction table (superseded values; not used elsewhere)", md_table(chist[["configuration", "metric", "original", "corrected", "conclusion_changes"]], 3), "",
-          "## 14. Proposed benchmark and freeze", f"See benchmark_protocol_proposed.md/.json and methodology_freeze_proposed.json — {PROPOSED}.", "",
-          "## 15. Limitations", *[f"- {r.limitation}" for r in lims_df.itertuples()], "",
-          "## 16. Verification"]
+          "## 13. Proposed benchmark and freeze", f"See benchmark_protocol_proposed.md/.json and methodology_freeze_proposed.json — {PROPOSED}.", "",
+          "## 14. Limitations", *[f"- {r.limitation}" for r in lims_df.itertuples()], "",
+          "## 15. Verification"]
     vdf = pd.DataFrame(verif)
     r7 += [f"{(vdf.status == 'PASS').sum()}/{len(vdf)} checks PASS; FAIL = {(vdf.status == 'FAIL').sum()}."]
     r7 += [f"- FAIL {r.check}: {r.detail}" for r in vdf[vdf.status == "FAIL"].itertuples()]
@@ -1658,7 +1634,7 @@ def main():
     expected7 = ["report.md", "config.json", "authoritative_source_registry.tsv", "cohort_accounting.tsv", "representation_registry.tsv",
                  "integrated_representation_summary.tsv", "integrated_endpoint_long_format.tsv", "reliability_fidelity_tradeoffs.tsv",
                  "condition_information_summary.tsv", "spatial_compactness_summary.tsv", "cross_site_generalization_summary.tsv",
-                 "individual_difference_summary.tsv", "clinical_utility_summary.tsv", "representation_decision_matrix.tsv",
+                 "individual_difference_summary.tsv", "representation_decision_matrix.tsv",
                  "scientific_claims_registry.tsv", "limitations_registry.tsv", "statistical_family_registry.tsv",
                  "historical_confirmation_comparison.tsv", "benchmark_protocol_proposed.md", "benchmark_protocol_proposed.json",
                  "methodology_freeze_proposed.json", "manuscript_evidence_outline.md", "figure_source_data.tsv.gz"]
@@ -1698,12 +1674,3 @@ if __name__ == "__main__":
     except Exception:
         traceback.print_exc()
         sys.exit(1)
-
-# ---------------------------------------------------------------------------------------------------------------
-# Submission (copy-paste):
-#   cd /scratch/taosif/HBN_FMRI/analysis/multiscale_information_preservation/stage_7_integrated_evaluation
-#   # source-validation smoke run (2,000 re-check bootstrap replicates; separate *_smoke directories)
-#   sbatch --export=ALL,EXPERIMENT_NAME=integrated_development_evaluation_v01,SMOKE=1 --time=00:30:00 \
-#          slurms/integrated_evaluation.slurm
-#   # full Stage 7A + Stage 4 consolidation (2 CPUs, 12 GB, 1 h)
-#   sbatch --export=ALL,EXPERIMENT_NAME=integrated_development_evaluation_v01 slurms/integrated_evaluation.slurm

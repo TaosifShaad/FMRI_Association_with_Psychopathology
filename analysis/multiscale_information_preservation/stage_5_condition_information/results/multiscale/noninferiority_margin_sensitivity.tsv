@@ -1,0 +1,10 @@
+representation	adjusted_lower_bound	margin_0.01	margin_0.02	margin_0.03	margin_0.05	minimum_margin_boundary	note
+G2	-0.008908685968819552	PASS	PASS	PASS	PASS	0.008908685968819552	strict: a margin exactly equal to the boundary does not pass
+G4	-0.011135857461024523	NOT ESTABLISHED	PASS	PASS	PASS	0.011135857461024523	strict: a margin exactly equal to the boundary does not pass
+G6	-0.0019920811680276835	PASS	PASS	PASS	PASS	0.0019920811680276835	strict: a margin exactly equal to the boundary does not pass
+G8	0.0022271714922049712	PASS	PASS	PASS	PASS	0.0	strict: a margin exactly equal to the boundary does not pass
+G9	0.006681514476614692	PASS	PASS	PASS	PASS	0.0	strict: a margin exactly equal to the boundary does not pass
+G12	0.0022271714922049712	PASS	PASS	PASS	PASS	0.0	strict: a margin exactly equal to the boundary does not pass
+D4	-0.006681514476614692	PASS	PASS	PASS	PASS	0.006681514476614692	strict: a margin exactly equal to the boundary does not pass
+D6	-0.008908685968819663	PASS	PASS	PASS	PASS	0.008908685968819663	strict: a margin exactly equal to the boundary does not pass
+D8	0.00222717149220486	PASS	PASS	PASS	PASS	0.0	strict: a margin exactly equal to the boundary does not pass

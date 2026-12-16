@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 FIGURES = Path(__file__).resolve().parent
 TABLE = FIGURES.parent / (
     "analysis/multiscale_information_preservation/stage_7_integrated_evaluation/"
-    "results/final_scientific_synthesis_v01/10193801/tables/T04_reliability_and_fidelity_389.tsv"
+    "results/reliability_and_fidelity_389.tsv"
 )
 
 

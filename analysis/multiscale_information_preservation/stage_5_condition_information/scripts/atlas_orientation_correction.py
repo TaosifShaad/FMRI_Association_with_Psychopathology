@@ -54,7 +54,7 @@ import atlas_indexing as ai  # noqa: E402  (shared corrected atlas indexing)
 ROOT = ci.ROOT
 EXPERIMENT = "atlas_orientation_correction_v01"
 SMOKE = ci.SMOKE
-RESULTS = STAGE / "results" / (EXPERIMENT + ("_smoke" if SMOKE else ""))
+RESULTS = HERE.parents[4] / "local/results" / ("development" + ("_smoke" if SMOKE else ""))
 R5A_JOB, R5B_JOB, R2B_JOB, R2B_RESUME = "9360273", "9852405", "9868863", "9874000"
 R5A = STAGE / "results/condition_information_baseline_v01" / R5A_JOB
 R5B = STAGE / "results/multiscale_condition_information_v01" / R5B_JOB
@@ -1744,15 +1744,3 @@ if __name__ == "__main__":
     except Exception:
         traceback.print_exc()
         sys.exit(1)
-
-# ---------------------------------------------------------------------------------------------------------------
-# Submission (copy-paste):
-#   cd /scratch/taosif/HBN_FMRI/analysis/multiscale_information_preservation/stage_5_condition_information
-#   # bounded smoke test (10 participants per site, 200 bootstrap / 10 permutations; separate _smoke directory)
-#   sbatch --export=ALL,EXPERIMENT_NAME=atlas_orientation_correction_v01,SMOKE=10 --time=00:30:00 --mem=16G \
-#          slurms/atlas_orientation_correction.slurm
-#   # full correction (4 CPUs, 24 GB, 2 h)
-#   sbatch --export=ALL,EXPERIMENT_NAME=atlas_orientation_correction_v01 slurms/atlas_orientation_correction.slurm
-#   # resume after interruption (consolidated checkpoints are reused)
-#   sbatch --export=ALL,EXPERIMENT_NAME=atlas_orientation_correction_v01,RESUME_JOB=<JOBID> \
-#          slurms/atlas_orientation_correction.slurm

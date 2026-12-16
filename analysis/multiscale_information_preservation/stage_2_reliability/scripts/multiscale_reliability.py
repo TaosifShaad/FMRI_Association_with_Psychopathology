@@ -55,7 +55,7 @@ S2 = feas.S2
 ROOT = ci.ROOT
 EXPERIMENT = "multiscale_reliability_confirmation_v01"
 SMOKE = int(os.getenv("SMOKE2B", "0"))       # >0: participants per site for the bounded smoke test
-RESULTS = STAGE / "results" / (EXPERIMENT + ("_smoke" if SMOKE else ""))
+RESULTS = HERE.parents[4] / "local/results" / ("reliability_confirmation" + ("_smoke" if SMOKE else ""))
 S5B_JOB = "9852405"
 S5B = PROJECT / "stage_5_condition_information/results/multiscale_condition_information_v01" / S5B_JOB
 S5A = PROJECT / "stage_5_condition_information/results/condition_information_baseline_v01/9360273"
@@ -2132,8 +2132,3 @@ def write_report(dest, job, config, selection, coh, s5b, esum, el, hrep, rel, vo
 
 if __name__ == "__main__":
     main()
-
-# ============================================================================ Slurm submission (copy-paste)
-# Smoke test (5 participants per site; writes results/multiscale_reliability_confirmation_v01_smoke/<JOBID>/):
-# Full run:
-# Resume after a reporting failure (no raw-data reprocessing):

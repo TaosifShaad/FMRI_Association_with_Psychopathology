@@ -39,7 +39,7 @@ import reconfiguration_feasibility as feas  # noqa: E402  (Stage 2A; exact smoot
 ROOT = ci.ROOT
 EXPERIMENT = "multiscale_condition_information_v01"
 SMOKE = ci.SMOKE
-RESULTS = STAGE / "results" / (EXPERIMENT + ("_smoke" if SMOKE else ""))
+RESULTS = HERE.parents[4] / "local/results" / ("multiscale" + ("_smoke" if SMOKE else ""))
 REF_JOB = "9359324" if SMOKE else "9360273"
 REF_DIR = Path(os.getenv("HBN_STAGE5A_RESULT", str(STAGE / "results" / ("condition_information_baseline_v01" + ("_smoke" if SMOKE else "")) / REF_JOB)))
 STAGE5A_PROTECTED = [STAGE / "scripts/condition_information.py", *(
@@ -1435,9 +1435,3 @@ if __name__ == "__main__":
     except Exception:
         traceback.print_exc()
         sys.exit(1)
-
-# ---------------------------------------------------------------------------------------------------------------
-# Submission (copy-paste):
-#   # smoke test (Stage 5A smoke roster: 20 participants per site; reduced bootstrap)
-#   # full Stage 5B
-#   # resume (completed fits reused; ALLOW_IMPL_CHANGE=1 for report-only fixes)
