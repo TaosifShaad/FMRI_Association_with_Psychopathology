@@ -1,0 +1,71 @@
+{
+  "experiment": "multiscale_exp",
+  "title": "Multiscale clinical information preservation — externalizing prediction from Movie PSC-SD",
+  "status": "Analysis plan fixed before execution (2026-12-12); post-Stage-7B exploratory development-cohort extension, not confirmatory clinical validation",
+  "cohort": {
+    "name": "development_449",
+    "n": 449,
+    "sites": {"HBNsiteRU": 266, "HBNsiteCBIC": 183},
+    "roster_sha256": "d86a97db2db0324355a2df68dd704cf525d548c43cb903dc3e9b9942ed7ec800",
+    "reserve_access": "none (no reserve outcomes, images, features or benchmark subset lists are opened)"
+  },
+  "outcome": {
+    "name": "externalizing",
+    "column": "externalizing_mcelroy_harmonized_all_samples",
+    "source": "models/cnn_isc/config/development_manifest.json (historical development adapter; parsed with a hook that discards every non-externalizing target key)"
+  },
+  "input": {
+    "condition": "Movie PSC-SD only (processed/variability_sd/sub-*/movie_sd.nii.gz with shared_mask.nii.gz)",
+    "rationale": "development-informed choice: Movie PSC-SD gave the strongest retained imaging-only externalizing result (K_O2, R2 0.0315) in the previous clinical investigation"
+  },
+  "representations": ["G0", "G0m", "G4", "G8", "G12", "D8"],
+  "support_scales_mm": {"G2": 2.0, "G4": 4.0, "G6": 6.0, "G8": 8.0, "G9": 9.0, "G12": 12.0},
+  "d8": {"stride": 4, "prefilter": "G12", "origin_voxel": [0, 0, 0], "shape": [23, 28, 23]},
+  "anatomical_family": {
+    "features": "63 Harvard-Oxford regions, region-major [mean, RMS] (126 columns), historical K_O2 ordering",
+    "native_min_support_voxels": 1,
+    "d8_region_eligibility": {"min_valid_points": 3, "min_lattice_coverage": 0.5},
+    "preprocessing": "training median imputation (keep_empty_features) + StandardScaler",
+    "pca": "sklearn PCA full SVD, unwhitened, fixed 8 components",
+    "score_standardization": "training mean/SD of PCA scores (StandardScaler)"
+  },
+  "voxel_family": {
+    "implementation": "Stage 5A condition_information.voxel_pca + std_scores (imported unmodified)",
+    "training_eligibility": 0.95,
+    "components": 64,
+    "imputation": "training voxel mean; centering by training mean; deterministic eigh PCA (unwhitened scores)"
+  },
+  "ridge_alphas": [0.01, 0.1, 1, 10, 100, 1000],
+  "alpha_selection": "pooled inner-validation squared error over the 4 frozen inner folds; earliest alpha on exact ties; refit on outer training",
+  "demographics": {
+    "variables": ["age", "sex (Male=1, Female=0)"],
+    "baselines": ["training_mean", "age", "sex", "age_sex"],
+    "fusion": "imaging PCA scores (standardized) + training-standardized age and sex, additive Ridge, same alpha grid and selection",
+    "interactions": "none"
+  },
+  "primary_endpoint": {
+    "contrast": "anatomical imaging-only G12 minus G0m",
+    "statistic": "mean paired participant squared-error difference (delta MSE); negative favours G12",
+    "bootstrap": {"replicates": 20000, "scheme": "site-stratified participant resampling", "seed": 20261212, "ci": "two-sided 95% percentile (linear)"},
+    "margin": "none; CI including 0 = difference not established (not equivalence)"
+  },
+  "secondary_contrasts": {
+    "anatomical": [["G0m", "G0"], ["G4", "G0m"], ["G8", "G0m"], ["D8", "G0m"], ["D8", "G12"]],
+    "voxel": [["G0m", "G0"], ["G4", "G0m"], ["G8", "G0m"], ["G12", "G0m"], ["D8", "G0m"], ["D8", "G12"]],
+    "intervals": "nominal 95%; Bonferroni-adjusted intervals reported separately within each family (m = 5 anatomical, m = 6 voxel)",
+    "d8_vs_g12_decomposition": "anatomical: G12 features masked to the participant-specific D8-eligible regional cells (G12|D8-availability, diagnostic model). D8 - G12 = [D8 - G12|D8avail] (sampling) + [G12|D8avail - G12] (regional availability); nominal intervals, diagnostic only"
+  },
+  "incremental_utility": "imaging+age+sex fusion minus age+sex baseline (delta MSE, nominal 95% CI), per family and representation",
+  "interpretation_rule": {
+    "A": "smoothing improves externalizing prediction: primary CI entirely below 0",
+    "B": "smoothing reduces externalizing prediction: primary CI entirely above 0",
+    "C": "a clear difference is not established: primary CI includes 0",
+    "trade_off": "a task-dependent trade-off is supported only under outcome B (G12 worse for externalizing while Stage 7B shows G12 higher reliability/condition discrimination); outcomes A and C do not demonstrate a trade-off"
+  },
+  "reproduction_tolerance": {
+    "features_max_abs": 1e-12,
+    "predictions_max_abs": 1e-8,
+    "metrics_max_abs": 1e-10
+  },
+  "smoke": "SMOKE=k keeps the first k participants per site (sorted IDs) for image processing and modelling; bootstrap 500 replicates; the historical file-feature reproduction always runs on all 449"
+}
