@@ -1,0 +1,24 @@
+strategy	config	boundary_raw_ratio	boundary_nd_ratio	boundary_share_sq	low_baseline_share_sq	h4_boundary_share_sq	share_sq_boundary	share_sq_low_baseline
+chronological	N1	48.149	1.32867	0.793015	0.635613	0.762158		
+chronological	N2	15.777	0.612531	0.556373	0.350475	0.525241		
+chronological	N3a	25.7814	0.949564	0.674114	0.479833	0.654284		
+chronological	N3b	16.5493	0.877375	0.570543	0.317239	0.548488		
+chronological	N3c	10.1671	0.892301	0.440891	0.145867	0.419515		
+chronological	N4a	93.3073	1.32484	0.879749	0.749661	0.852847		
+chronological	N4b	62.5638	1.34846	0.830172	0.680012	0.801892		
+chronological	N4c	17.0711	0.887845	0.576335	0.303932	0.55169		
+distributed	N1	15.6122	0.563771	0.554051	0.386789	0.522226		
+distributed	N2	14.4604	0.537296	0.537885	0.361292	0.50244		
+distributed	N3a	15.2555	0.556294	0.54992	0.382502	0.516648		
+distributed	N3b	12.8042	0.640147	0.506923	0.30895	0.473564		
+distributed	N3c	9.04023	0.75095	0.416245	0.171201	0.38269		
+distributed	N4a	30.9502	0.895676	0.71133	0.50406	0.681415		
+distributed	N4b	16.381	0.586778	0.563603	0.401693	0.535047		
+distributed	N4c	13.2993	0.670047	0.515016	0.306688	0.480297		
+full_recording (production D)	N0						0.68855	0.459097
+full_recording (production D)	N3a						0.68855	0.459097
+full_recording (production D)	N3b						0.625313	0.316707
+full_recording (production D)	N3c						0.496197	0.102519
+full_recording (production D)	N4a						0.7262	0.508524
+full_recording (production D)	N4b						0.691907	0.46682
+full_recording (production D)	N4c						0.621428	0.303811

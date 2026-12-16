@@ -1,6 +1,6 @@
 # Stage 5B aggregate results
 
-Saved job 9852405 completed with 74/74 checks passing.
+These are the historical development-phase results, using the original Stage 5A reference. The [final synthesis table](../../stage_7_integrated_evaluation/results/final_scientific_synthesis_v01/10193801/tables/T06_multiscale_development.tsv) collates the multiscale development endpoints.
 
 - G0 reproduces Stage 5A A5 (max |Δlogit| 5e-10) and A9 (5e-10).
 - Support: the Stage 2 Gaussian keeps voxels only where kernel mass ≥ 0.5, so same-grid representations use the per-participant common support. G0m (the original image on that support) is the primary reference.

@@ -9,8 +9,8 @@ Stage 2 module and checksum evidence, supplied through
 `HBN_HISTORICAL_STAGE2` and `HBN_PROJECT_ROOT`.
 
 Stage 2B completed on the nonoverlapping 389 development participants,
-with 68/68 saved verification checks. See the
-[aggregate summary](results/stage_2b.json). This is within-session split-half
+with prespecified comparisons and bootstrap intervals. See the
+[aggregate summary](results/stage_2b.json) and [original contrast table](results/multiscale_reliability_confirmation_v01/9868863/primary_reliability_contrasts.tsv). This is within-session split-half
 reliability, not test–retest reliability or an independent holdout. It uses
 the Stage 5B selection artifacts, alternating 12-frame temporal blocks and
 independent subset nuisance fits. The final reporting resume corrected
@@ -34,3 +34,16 @@ ROOT="$PWD" HBN_RUN_ID=1007 HBN_WORKERS=1 \
 ```
 
 The source hash, reference report hash and frozen cohort checks remain active. The initial 60-person consolidation can read the authorized retained-model bundle through `HBN_RETAINED_RESULTS` if it has been stored outside its original location. Published retained-model results are separately available in [prediction_models](../../../prediction_models/).
+
+## Methodological feasibility replay
+
+The [feasibility driver](scripts/reconfiguration_feasibility.py) requires the original cohort and atlas, motion and timing evidence, production maps and the exact local Stage 2 preprocessing module. Use distinct run identifiers for fresh runs.
+
+```bash
+export ANALYSIS=analysis/multiscale_information_preservation
+export HBN_PROJECT_ROOT="$PWD/local/authorized-study-archive"
+export HBN_HISTORICAL_STAGE2="$HBN_PROJECT_ROOT/scripts/preprocessing/stage_2/scripts/stage_2.py"
+HBN_RUN_ID=1001 HBN_WORKERS=1 python -B "$ANALYSIS/stage_2_reliability/scripts/reconfiguration_feasibility.py"
+```
+
+The driver writes `production_reproduction.tsv` and `temporal_subset_manifest.tsv.gz` under `results/reconfiguration_feasibility_v01/1001/`. Supply the completed run directory to Stage 3 as `STAGE2_RESULT`.

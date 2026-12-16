@@ -1,50 +1,42 @@
-# Stage 5A aggregate results
+# Stage 5A condition discrimination
 
-### Key results (paired condition-ordering accuracy, nested CV, 95% CI)
+These are the final atlas-aligned results for 449 development participants. Paired ordering tests whether a participant's Movie score exceeds their Rest score. The intervals resample participants within site and are conditional on the fitted models. [Full corrected performance table](atlas_orientation_correction_v01/9894342/corrected_performance_summary.tsv)
 
-| Configuration | Paired ordering accuracy [95% CI] |
-|---|---|
-| A1 technical | 0.682 [0.639, 0.722] |
-| A2 mask control | 0.500 (exact) |
-| A3a statistics | 0.710 |
-| A3b statistics + histogram | 0.697 |
-| A4 regional | 0.886 [0.855, 0.915] |
-| A5 voxel PCA | 0.902 [0.873, 0.929] |
-| A6 shuffled (mean of 3 seeds) | 0.624 |
-| A7 | 0.742 |
-| A8 | 0.898 |
-| A9 | 0.844 |
-| A10a ReHo | 0.969 |
-| A10b seed-FC | 0.993 |
+| Configuration | Paired ordering accuracy | 95% CI |
+| --- | ---: | --- |
+| A0 · Chance | 0.500 | Theoretical reference |
+| A1 · Technical features | 0.682 | [0.639, 0.722] |
+| A2 · Mask control | 0.500 | [0.500, 0.500] |
+| A3a · Global intensity statistics | 0.710 | [0.666, 0.751] |
+| A3b · Global statistics and histogram | 0.697 | [0.653, 0.737] |
+| A4 · Aligned anatomical mean and RMS | 0.940 | [0.918, 0.962] |
+| A10a · ReHo | 0.969 | [0.951, 0.984] |
+| A10b · Six-network seed connectivity | 0.993 | [0.984, 1.000] |
+| A5 · Intact voxel PCA | 0.902 | [0.873, 0.929] |
+| A7 · Technical and global | 0.742 | [0.702, 0.782] |
+| A8 · Technical, global and anatomical | 0.935 | [0.911, 0.958] |
+| A9 · Technical, global and voxel | 0.844 | [0.808, 0.878] |
+| A6s1 · Within-region shuffle, seed 1 | 0.724 | [0.682, 0.764] |
+| A6s2 · Within-region shuffle, seed 2 | 0.722 | [0.679, 0.762] |
+| A6s3 · Within-region shuffle, seed 3 | 0.728 | [0.686, 0.768] |
 
-Contrasts (Δ paired ordering accuracy, Bonferroni-adjusted CI):
+## Primary comparisons
 
-| Contrast | Δ [adjusted CI] |
-|---|---|
-| C1 (A5 − A0) | +0.402 [0.362, 0.438] |
-| C2 (A4 − A3b) | +0.189 [0.127, 0.254] |
-| C3 (A5 − A4) | +0.016 [−0.029, 0.060]; ranking loss worse by 0.159 |
-| C4 (A5 − A6) | +0.278 [0.210, 0.344] |
-| C5 (A8 − A7) | +0.156 [0.102, 0.209] |
-| C6 (A9 − A7) | +0.102 [0.055, 0.151] |
+The intervals are Bonferroni-adjusted across the six primary paired-ordering contrasts. [Full corrected contrasts](atlas_orientation_correction_v01/9894342/corrected_primary_contrasts.tsv)
 
-Screening outcomes:
-- A (incremental spatial information) and B (coarse anatomy sufficient) are supported.
-- F (mixed) is flagged for C3 only.
-- C (global intensity dominates), D (technical dominates) and E (weak condition information) are not supported.
+| Contrast | Difference | Adjusted 95% CI |
+| --- | ---: | --- |
+| C1 · A5 − A0 | +0.402 | [0.362, 0.438] |
+| C2 · A4 − A3b | +0.243 | [0.183, 0.303] |
+| C3 · A5 − A4 | -0.038 | [-0.078, 0.004] |
+| C4 · A5 − A6 | +0.177 | [0.120, 0.233] |
+| C5 · A8 − A7 | +0.194 | [0.142, 0.249] |
+| C6 · A9 − A7 | +0.102 | [0.055, 0.151] |
 
-Caveats:
-- Scan order and scanner protocol are unavailable, so possible condition/scan-order confounding cannot be excluded.
-- The bootstrap is conditional on the fitted models.
+Aligned anatomical features improved paired ordering relative to global statistics and added information to the technical-plus-global model. Within-region shuffling reduced accuracy relative to intact voxel PCA. The adjusted A5–A4 interval includes zero. The study specified no equivalence margin for this comparison, so the original anatomical sufficiency flag should be read as a screening label.
 
-### Independent audit addendum (2026-12-09)
+The [cross-site table](atlas_orientation_correction_v01/9894342/corrected_cross_site_metrics.tsv) reports paired ordering and balanced accuracy at the fixed threshold separately. Session order and scanner protocol remain possible confounders.
 
-`results/condition_information_baseline_v01/9360273/independent_audit_addendum.md` (SHA-256 0cd2fcbd52d697e37b0f0b509b03cb02a94860244a4c105a956968913977769b) documents:
-- the A10 source-table audit (job 9487472; all checks PASS, no discrepancy);
-- cross-site threshold portability versus within-participant ordering portability;
-- that the C3 result does not establish equivalence or anatomical sufficiency;
-- the 10 A1 technical features;
-- the classifier-fit accounting (4,060 retained, 4,340 executed).
+## Historical provenance
 
-The saved Stage 5A run closed with verification PASS.
-
+The pre-correction report gave A4 = 0.886, mean A6 ≈ 0.624 and A8 = 0.898. The atlas array-order correction supersedes those estimates and their corresponding contrasts. A5 remains 0.902. [Historical-to-corrected comparison](atlas_orientation_correction_v01/9894342/historical_vs_corrected_metrics.tsv) · [Summary of the original audit](stage_5a_audit_summary.md)

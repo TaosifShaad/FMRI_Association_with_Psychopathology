@@ -1,0 +1,97 @@
+{
+  "supported": [
+    "C"
+  ],
+  "rules": {
+    "production_unaffected": "median participant fraction of production voxels with full-recording baseline < 10% of the Stage 2 positive median (either condition) <= 1% AND median full-recording signed-change Pearson vs N0 >= 0.95 for N3b and N4a",
+    "A": "production_unaffected AND no deployable candidate passes all simulation criteria c1-c5",
+    "B": "NOT production_unaffected AND at least one deployable candidate passes c1-c5",
+    "C": "H4 distributed within-participant Spearman < 0.7 (original) AND reproducible (H4 within Spearman >= 0.4 or across-participant H4 voxel Spearman >= 0.3) AND simulation smoothing harms (S7 full-recording RMSE at 4 mm > unsmoothed, or fine-scale recovery drops by > 0.1)",
+    "D": "some predefined simple representation (original/N3b/N4a/N4b, FWHM 0-8 mm) reaches distributed within Spearman >= 0.8 AND across-participant voxel Spearman >= 0.7 with simulated S7 RMSE at that FWHM <= unsmoothed",
+    "E": "a candidate improves real-data reliability (Bonferroni CI > 0) while failing simulation accuracy c1 or c2, or none of A-D supported"
+  },
+  "evidence": {
+    "production_frac_below_10pct_median": 0.008706817773965892,
+    "production_unaffected": false,
+    "full_recording_pearson_vs_N0": {
+      "N0": 1.0,
+      "N3a": 1.0,
+      "N3b": 0.9403351335470851,
+      "N3c": 0.7368836784987893,
+      "N4a": 0.9608021341005385,
+      "N4b": 0.9974503694982598,
+      "N4c": 0.9276918010524628
+    },
+    "simulation_candidates_passing_all": [],
+    "simulation_criteria": {
+      "N3a": {
+        "criterion_c1": false,
+        "criterion_c2": true,
+        "criterion_c3": true,
+        "criterion_c4": true,
+        "criterion_c5": true
+      },
+      "N3b": {
+        "criterion_c1": false,
+        "criterion_c2": true,
+        "criterion_c3": true,
+        "criterion_c4": true,
+        "criterion_c5": true
+      },
+      "N3c": {
+        "criterion_c1": false,
+        "criterion_c2": false,
+        "criterion_c3": false,
+        "criterion_c4": true,
+        "criterion_c5": true
+      },
+      "N4a": {
+        "criterion_c1": false,
+        "criterion_c2": true,
+        "criterion_c3": true,
+        "criterion_c4": true,
+        "criterion_c5": true
+      },
+      "N4b": {
+        "criterion_c1": false,
+        "criterion_c2": true,
+        "criterion_c3": true,
+        "criterion_c4": true,
+        "criterion_c5": true
+      },
+      "N4c": {
+        "criterion_c1": false,
+        "criterion_c2": true,
+        "criterion_c3": true,
+        "criterion_c4": true,
+        "criterion_c5": true
+      }
+    },
+    "h4_within_spearman_original": 0.5913043379327794,
+    "h4_across_participant_original": 0.464962489580439,
+    "sim_S7_N0_rmse_by_fwhm": {
+      "0.0": 0.1492931790801221,
+      "2.0": 0.1594695707622599,
+      "4.0": 0.3249929857337751,
+      "6.0": 0.4178577317492818,
+      "8.0": 0.4657494579698598
+    },
+    "sim_S7_N0_fine_recovery_by_fwhm": {
+      "0.0": 0.9077959246427737,
+      "2.0": 0.902529398709855,
+      "4.0": 0.6976823786008665,
+      "6.0": 0.3277875966109822,
+      "8.0": 0.15062810066981375
+    },
+    "smoothing_harms_in_simulation": true,
+    "D_hits": [],
+    "reliability_improving_contrasts": [],
+    "reliability_up_accuracy_not": []
+  },
+  "previous": {
+    "regional_feasibility": "Category C (job 9128063, preserved)",
+    "fine_grained_diagnostics": "Category A with unresolved Category B evidence (job 9236822, reporting resumed as 9238483; preserved)"
+  },
+  "promotion": "none",
+  "production_maps_regenerated": false
+}
