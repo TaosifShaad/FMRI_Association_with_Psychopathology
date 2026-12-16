@@ -31,6 +31,6 @@ done
 ```
 
 Keep maps, metadata, anatomical features, control features and worklists local.
-Historical production job 8855623 established the original availability
+Historical production established the original availability
 counts. Archived trace equality and end-to-end numerical parity for this
 runner remain unverified.

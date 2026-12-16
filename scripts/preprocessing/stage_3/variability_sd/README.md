@@ -11,7 +11,7 @@ sum-of-squares estimator. Outputs are three float32 NIfTI files
 checks run identities, geometry and map integrity. No cleaned 4D files are
 written.
 
-Production array 4522398 yielded 627 accepted historical pairs. The original
+Historical production yielded 627 accepted historical pairs. The original
 combined production implementation resides in the historical research tree.
 The standalone writer passed lightweight checks. Full participant-level
 numerical parity has not been verified.
