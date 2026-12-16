@@ -1,115 +1,14 @@
-# Beyond Reliability: Multiscale Information Preservation in Functional Brain Images
+# Multiscale Spatial Processing of BOLD Variability Maps
 
-Does spatial processing that improves the reliability of compact 3D fMRI representations also preserve information about experimental condition and individual differences? This workflow transforms paired 4D Rest and MovieTP recordings into 3D maps of residual percent-signal-change standard deviation (PSC-SD).
+This Healthy Brain Network study asks how much information survives spatial smoothing, downsampling and decomposition of 3D BOLD variability maps. Paired Rest and MovieTP fMRI recordings yield maps of the standard deviation of residual percent signal change (PSC-SD). The workflow measures temporal-subset agreement, spatial fidelity, condition discrimination and retention of participant differences. Externalizing prediction is an exploratory development-cohort endpoint.
 
-Gaussian smoothing, anti-aliased spatial downsampling and spatial decomposition test different ways to retain information at coarser scales. Regional homogeneity and seed connectivity provide comparison baselines. Prediction of psychopathology scores is a secondary, exploratory application.
+## 1. Research workflow
 
-## Contents
+![Workflow from acquisition to the final development and locked benchmark evaluations](figures/research_workflow.png)
 
-1. [Research objectives](#1-research-objectives)
-2. [Workflow](#2-workflow)
-3. [Repository structure](#3-repository-structure)
-4. [Software installation](#4-software-installation)
-5. [Dataset preparation](#5-dataset-preparation)
-6. [Sequential execution](#6-sequential-execution)
-7. [Research results](#7-research-results)
-8. [HPC execution](#8-hpc-execution)
-9. [Known limitations](#9-known-limitations)
-10. [References and external resources](#10-references-and-external-resources)
+[PSC-SD generation diagram](figures/psc_sd_generation.png) · [Spatial representation hierarchy](figures/multiscale_representations.png)
 
-## 1. Research objectives
-
-1. Measure the reliability of compact functional representations under independent temporal subsets.
-2. Characterize normalization effects and signal validity, including low baselines and mask boundaries.
-3. Compare Gaussian smoothing, downsampling and scale-specific components.
-4. Evaluate preservation of information that distinguishes Rest from MovieTP.
-5. Evaluate preservation of participant differences, including individual identification and amplitude or variance retention.
-6. Explore prediction of harmonized internalizing and externalizing scores.
-
-Reliability asks how consistently a measurement is recovered. Information preservation asks what signal survives spatial processing. Predictive performance asks how a fitted model generalizes to held-out participants. Biological accuracy requires separate evidence.
-
-## 2. Workflow
-
-```mermaid
-flowchart TD
-  H["Healthy Brain Network"] --> A["Inventory and selective acquisition"]
-  A --> Q["Motion QC and paired eligibility"]
-  Q --> P["Stage 2 preprocessing"]
-  P --> S["Stage 3 PSC-SD maps"]
-  S --> C["Cohort preparation and atlas"]
-  P --> R["ReHo and seed connectivity"]
-  P --> E["Emotion-aware representations"]
-  C --> R
-  C --> E
-  S --> E
-  S --> M["Primary multiscale analyses"]
-  C --> M
-  R --> M
-  S --> Y["Exploratory clinical prediction"]
-  E --> Y
-  M -.-> I["Integrated evaluation protocol"]
-  Y -.-> I
-```
-
-## 3. Repository structure
-
-```text
-README.md
-.gitignore
-requirements.txt
-requirements-catboost.txt
-config/
-  preprocessing_motion_policy_v02.json
-scripts/
-  data_acquisition/scripts/
-  qc/scripts/
-  cohort_preparation/scripts/
-  preprocessing/
-    stage_2/scripts/
-    stage_3/
-      variability_sd/scripts/
-      connectivity/scripts/
-      emotion_aware/scripts/
-prediction_models/
-  config/
-  scripts/
-  results/{externalizing,internalizing}/
-analysis/multiscale_information_preservation/
-  config/
-  shared/
-  stage_1_representation_audit/results/
-  stage_2_reliability/{scripts,results}/
-  stage_3_normalization/scripts/
-  stage_4_spatial_information/
-  stage_5_condition_information/{scripts,results}/
-  stage_6_clinical_information/
-  stage_7_integrated_evaluation/
-```
-
-[Scripts](scripts/) prepare inputs and generate representations. [Prediction models](prediction_models/) contain the retained model registry, evaluator and aggregate metrics. [Permanent analysis](analysis/multiscale_information_preservation/) contains the stage sources, protocol and selected aggregate evidence. Braces group sibling directories.
-
-## 4. Software installation
-
-Use Python 3.11 and a POSIX environment. Install Git and Git-annex through your system package manager. The Python requirements include DataLad. The full dependency set is a portable version target based on the Fir environment. Clean-environment installation and participant-level execution have not been verified.
-
-```bash
-git clone https://github.com/TaosifShaad/FMRI_Association_with_Psychopathology.git
-cd FMRI_Association_with_Psychopathology
-python3.11 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-```
-
-Create a separate environment for the CatBoost model, which targets NumPy 1.26.4. Use its Python executable for the CatBoost invocation in Step 19.
-
-```bash
-python3.11 -m venv .venv-catboost
-.venv-catboost/bin/python -m pip install -r requirements-catboost.txt
-```
-
-The [main](requirements.txt) and [CatBoost](requirements-catboost.txt) requirements are separate. Atlas files are external inputs, supplied as NIfTI, XML or LUT files as described below. Slurm is optional for the standard Python entry points.
-
-## 5. Dataset preparation
+## 2. Dataset source, access and formats
 
 Request authorized clinical and phenotype access through the [HBN data portal](https://data.healthybrainnetwork.org/) and complete its data use process. Follow the data providers' conditions for other inputs. The workflow uses paired Rest and MovieTP, TR **0.8 s**, with **fMRIPrep 25.0.0**, **MNI152NLin6Asym**, **2 mm** functional derivatives. Each condition needs a preprocessed BOLD NIfTI, matching brain-mask NIfTI and confounds TSV.
 
@@ -151,9 +50,42 @@ local/
 | Cohort and timing evidence | Original split with development IDs/sites and ordered folds; accepted plan with `plan.cohort` and shared-mask hashes; matching frozen ISC settings and raw event/sidecar evidence. The frozen configuration pins the original split, accepted plan and Stage 2 manifest by hash. |
 | FSL and Yeo atlases | [Harvard–Oxford](https://fsl.fmrib.ox.ac.uk/fsl/docs/other/datasets.html) cortical and subcortical `maxprob-thr25-2mm` maps with XML labels. [Yeo-7](https://www.freesurfer.net/fswiki/CorticalParcellation_Yeo2011) needs the official tight cortical mask, LUT and conformed FSL reference. Use the versions expected by the source hashes. |
 | Emotion codes | [EmoCodes](https://emocodes.org/datasets/) *The Present* 1.2 Hz and 10 Hz CSVs. Use the original license and attribution. |
-| Clinical inputs | Development-only target and demographic TSVs, original 449/425 rosters and ordered nested folds. See [Step 19](#step-19--evaluate-retained-clinical-models). |
+| Clinical inputs | Development-only target and demographic TSVs, original 449/425 rosters and ordered nested folds. See [Stage 6](analysis/multiscale_information_preservation/stage_6_clinical_information/README.md). |
 
-## 6. Sequential execution
+## 3. Installation and software dependencies
+
+Use Python 3.11 and a POSIX environment. Install Git and Git-annex through your system package manager. The Python requirements include DataLad. The full dependency set is a portable version target based on the Fir environment. Clean-environment installation and participant-level execution have not been verified.
+
+```bash
+git clone https://github.com/TaosifShaad/FMRI_Association_with_Psychopathology.git
+cd FMRI_Association_with_Psychopathology
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+Create a separate environment for the CatBoost model, which targets NumPy 1.26.4. Use its Python executable for the exploratory CatBoost configuration.
+
+```bash
+python3.11 -m venv .venv-catboost
+.venv-catboost/bin/python -m pip install -r requirements-catboost.txt
+```
+
+The [main](requirements.txt) and [CatBoost](requirements-catboost.txt) requirements are separate. Atlas files are external inputs, supplied as NIfTI, XML or LUT files as described below. Slurm is optional for the standard Python entry points.
+
+
+## 4. Repository structure
+
+| Path | Contents |
+| --- | --- |
+| [scripts/](scripts/) | Acquisition, QC, cohort/atlas preparation and representation generation |
+| [analysis/multiscale_information_preservation/](analysis/multiscale_information_preservation/README.md) | Stages 1–7, study drivers and aggregate results |
+| [prediction_models/](prediction_models/README.md) | Earlier exploratory externalizing and internalizing models and their aggregate results |
+| [figures/](figures/README.md) | Selected figures and plotting provenance |
+
+The final study's two multiscale externalizing analyses are in [Analysis Stage 6](analysis/multiscale_information_preservation/stage_6_clinical_information/README.md).
+
+## 5. Sequential execution
 
 Run from the repository root with the main environment active, except for the CatBoost variant. The numbered steps cover upstream processing, representation branches, research analysis and clinical evaluation. The analysis replay blocks describe the published interfaces and their additional private prerequisites.
 
@@ -379,7 +311,7 @@ for mode in produce final; do
 done
 ```
 
-**Outputs and next step.** Production defaults to 24 shards. Optionally pass one `--shard` index from 0 to 23 to `produce`. After all shards, `final` writes anatomy and control tables. The anatomy table includes Rest and Movie PSC-SD, whole-Rest/whole-Movie RMS and supported stimulus-weighted representations. Supply it to Step 19.
+**Outputs and next step.** Production defaults to 24 shards. Optionally pass one `--shard` index from 0 to 23 to `produce`. After all shards, `final` writes anatomy and control tables. The anatomy table includes Rest and Movie PSC-SD, whole-Rest/whole-Movie RMS and supported stimulus-weighted representations. The archived anatomy table is one of the local reference inputs for Step 19 and the retained clinical models.
 
 ```text
 local/emotion/
@@ -425,43 +357,10 @@ HBN_RUN_ID=1003 python -B "$ANALYSIS/stage_3_normalization/scripts/normalization
 
 **Outputs and next step.** The diagnostics directory contains `diagnostic_decision.json`, `spatial_scale_reliability.tsv`, `report.md` and `completion.json`. The corresponding robustness directory is `stage_3_normalization/results/normalization_robustness_v01/1003/` under the analysis root. It contains `normalization_decision.json`, `simulation_accuracy.tsv`, `report.md` and `completion.json`. The shared consolidation uses both.
 
-### Step 15 — Consolidate Stages 1 and 4, with the Stage 6 inventory
 
-**Purpose.** Audit representation geometry and numerical reproduction (Stage 1), collate spatial results (Stage 4), and inventory archived clinical results (Stage 6). **Script.** [reproduction_consolidation.py](analysis/multiscale_information_preservation/shared/reproduction_consolidation.py). Stages 1, 4 and 6 have no separate executables.
+### Step 15 — Reproduce the condition baseline and apply the atlas correction
 
-**Inputs.** The driver reads the three result directories by ID, the frozen methodological roster and temporal subset manifest in the analysis `config/`, original production inputs, and the legacy `models/retained_validation_results/` bundle relative to the project checkout. Stage 6 runs as part of the driver and does not read the public `prediction_models/` layout. Supply the authorized legacy bundle and create the analysis `reports/` directory first. To compare with old exploratory results as well, set `HISTORICAL_COMPARISON=1` and point `HBN_HISTORICAL_RESULTS` to the original comparison results. That comparison is optional.
-
-```bash
-mkdir -p "$ANALYSIS/reports"
-STAGE2_JOB=1001 DIAG_JOB=1002 NORM_JOB=1003 HBN_RUN_ID=1004 \
-  python -B "$ANALYSIS/shared/reproduction_consolidation.py"
-```
-
-**Outputs and next step.** Under the analysis root, the driver writes:
-
-```text
-stage_1_representation_audit/results/audit_1001/
-  representation_inventory.tsv
-  geometry_verification.tsv
-  report.md
-stage_4_spatial_information/results/consolidated_1001_1002_1003/
-  scale_reliability_stage2_gaussian.tsv
-  fine_scale_components.tsv
-  report.md
-stage_6_clinical_information/results/
-  clinical_results.tsv
-  clinical_manifest.json
-```
-
-Stage 1 reuses the reproduction evidence rather than recomputing PSC-SD. [Stage 4](analysis/multiscale_information_preservation/stage_4_spatial_information/README.md) is partial. The independent condition-information branch can proceed using its own frozen inputs without these consolidated outputs.
-
-### Step 16 — Run Stage 5A condition discrimination and A10 source audit
-
-**Purpose.** Compare technical, nonspatial, regional, voxel and connectivity baselines on paired Rest/Movie data. **Scripts.** [condition_information.py](analysis/multiscale_information_preservation/stage_5_condition_information/scripts/condition_information.py) and [a10_source_audit.py](analysis/multiscale_information_preservation/stage_5_condition_information/scripts/a10_source_audit.py).
-
-**Inputs.** Under the analysis `config/`, supply the authorized development cohort/fold TSVs, methodological and confirmation rosters and the published cohort metadata. Use the original split and full ISC admission plan for the reserve-disjointness check. The development-only plan from Step 10 does not carry the reserve membership the driver checks. Use exact fold TSV bytes for the historical checksum gate. The original QC CSV and motion policy are required. Place the original policy at `metadata/preprocessing_motion_policy_v02.json` under `HBN_PROJECT_ROOT`; this driver does not have a CLI override for that path.
-
-**Run after preparing the authorized local artifacts.**
+Use [condition_information.py](analysis/multiscale_information_preservation/stage_5_condition_information/scripts/condition_information.py) with the Stage 5A development cohort/folds, authorization evidence, atlas, PSC-SD and connectivity inputs. Use [atlas_orientation_correction.py](analysis/multiscale_information_preservation/stage_5_condition_information/scripts/atlas_orientation_correction.py) for the authoritative anatomical, shuffle and associated comparison results. The correction reuses original Stage 5A/5B and Stage 2B runs and protected source artifacts. Its synthetic checks require no study data.
 
 ```bash
 export ANALYSIS=analysis/multiscale_information_preservation
@@ -469,113 +368,87 @@ export HBN_PROJECT_ROOT="$PWD/local/historical"
 export HBN_SPLIT="$PWD/local/original_split.json"
 export HBN_ISC_PLAN="$PWD/local/original_isc_plan.json"
 export HBN_ATLAS="$PWD/local/frozen/atlas.npy"
+export HBN_ATLAS_PLAN="$PWD/local/frozen/plan.json"
 export HBN_QC="$PWD/local/historical/metadata/fmri_motion_qc_stage2_v01.csv"
 export HBN_PROD="$PWD/local/psc_sd"
 export HBN_CONNECTIVITY_RESULT="$PWD/local/connectivity"
-HBN_RUN_ID=1005 HBN_WORKERS=1 \
-  python -B "$ANALYSIS/stage_5_condition_information/scripts/condition_information.py"
-STAGE5A_RESULT="$PWD/$ANALYSIS/stage_5_condition_information/results/condition_information_baseline_v01/1005"
-python -B "$ANALYSIS/stage_5_condition_information/scripts/a10_source_audit.py" \
-  --source local/connectivity/anatomical_features.tsv \
-  --atlas-plan local/frozen/plan.json --stage5a-result "$STAGE5A_RESULT"
+HBN_RUN_ID=1005 HBN_WORKERS=1 python -B "$ANALYSIS/stage_5_condition_information/scripts/condition_information.py"
+python -B "$ANALYSIS/stage_5_condition_information/scripts/atlas_orientation_correction.py" --synthetic-checks
 ```
 
-**Outputs and next step.** Stage 5A writes `performance_summary.tsv`, `paired_ordering_metrics.tsv`, `report.md`, private prediction/fold TSVs and checkpoints under `$STAGE5A_RESULT`. The A10 audit reads a trusted local `checkpoint/compact_features.npz` and prints its comparisons. It does not write an addendum. For resume, the driver accepts `--resume RUN_ID` and optional `--allow-impl-change` for report-only fixes against compatible checkpoints. Stage 5B consumes a complete Stage 5A reference bundle.
+The baseline writes `performance_summary.tsv`, `paired_ordering_metrics.tsv` and reference artifacts under `stage_5_condition_information/results/condition_information_baseline_v01/1005/`. For historical correction, run the correction script from the authorized archive with `--output-dir` pointing to a new local directory. It writes `corrected_performance_summary.tsv`, `corrected_shuffle_control_comparison.tsv` and `corrected_primary_contrasts.tsv` for synthesis. For a historical benchmark, use the saved correction artifacts. [Stage 5 replay inputs](analysis/multiscale_information_preservation/stage_5_condition_information/README.md)
 
-### Step 17 — Run Stage 5B multiscale condition analysis
+### Step 16 — Run multiscale condition discrimination
 
-**Purpose.** Compare same-grid Gaussian smoothing, anti-aliased downsampling and spatial-scale components against G0 and matched-support G0m. **Script.** [multiscale_condition_information.py](analysis/multiscale_information_preservation/stage_5_condition_information/scripts/multiscale_condition_information.py).
-
-**Inputs and settings.** Retain Step 16's environment and the same development cohort. Point `HBN_STAGE5A_RESULT` to a complete, authorized reference bundle. The source checks `report.md`, `independent_audit_addendum.md`, `config.json`, out-of-fold and cross-site prediction TSVs, the participant roster and fold manifest, selected hyperparameters, matched quality sensitivity and `checkpoint/pca_info.json`. These are required by this driver even for a new Stage 5B run. A newly generated Stage 5A directory alone lacks the audit addendum. Exact regeneration of the complete historical reference bundle is unverified. The primary noninferiority margin against G0m is 0.03, with multiplicity adjustment.
+Use Step 15's environment and the complete authorized Stage 5A reference bundle. The [Stage 5B driver](analysis/multiscale_information_preservation/stage_5_condition_information/scripts/multiscale_condition_information.py) requires `report.md`, `independent_audit_addendum.md`, `config.json`, saved out-of-fold and cross-site predictions, roster, fold manifest, selected hyperparameters, matched quality sensitivity and `checkpoint/pca_info.json`. The development noninferiority margin is 0.03 with adjusted comparisons.
 
 ```bash
 export HBN_STAGE5A_RESULT="$PWD/local/verified_stage5a_bundle"
 export HBN_TEMP_DIR="$PWD/local/work"
 mkdir -p "$HBN_TEMP_DIR"
-HBN_RUN_ID=1006 HBN_WORKERS=1 \
-  python -B "$ANALYSIS/stage_5_condition_information/scripts/multiscale_condition_information.py"
+HBN_RUN_ID=1006 HBN_WORKERS=1 python -B "$ANALYSIS/stage_5_condition_information/scripts/multiscale_condition_information.py"
 ```
 
-**Outputs and next step.** Under `stage_5_condition_information/results/multiscale_condition_information_v01/1006/`, use `candidate_selection.json`, `primary_noninferiority.tsv`, `image_fidelity_summary.tsv`, `change_amplitude_retention.tsv`, `completion.json` and `report.md`. The driver accepts `--resume RUN_ID` and `--allow-impl-change` with compatible checkpoints. Stage 2B consumes the frozen Stage 5B selection and evidence.
+`stage_5_condition_information/results/multiscale_condition_information_v01/1006/` receives `candidate_selection.json`, `primary_noninferiority.tsv`, fidelity/retention summaries and completion evidence. The frozen Stage 5B outputs feed agreement confirmation and integration.
 
-### Step 18 — Locate the Stage 2B reliability confirmation
+### Step 17 — Confirm agreement and consolidate information preservation
 
-**Purpose.** Confirm split-half reliability for selected multiscale representations on the nonoverlapping 389 development participants. **Script.** [multiscale_reliability.py](analysis/multiscale_information_preservation/stage_2_reliability/scripts/multiscale_reliability.py).
-
-**Inputs and execution boundary.** The driver reads the original fixed-layout Stage 5A and 5B results and predictions, frozen 389/449/60 rosters, original subset indices, atlas, QC and production inputs. The public file imports the adapted public Stage 5B source but checks it against the original implementation SHA-256. That check blocks the public checkout even if the saved selection is provided. Use the original verified environment for historical replay. The published interface can be inspected safely with:
+[Stage 2B](analysis/multiscale_information_preservation/stage_2_reliability/scripts/multiscale_reliability.py) uses the frozen 389-person roster, the original 60/449 rosters and subset indices, atlas, QC and production inputs, and the archived Stage 5A/5B selection and predictions. Exact replay uses the original Stage 5 source hashes. See [the replay instructions](analysis/multiscale_information_preservation/stage_2_reliability/README.md).
 
 ```bash
-python -B analysis/multiscale_information_preservation/stage_2_reliability/scripts/multiscale_reliability.py --help
+python -B "$ANALYSIS/stage_2_reliability/scripts/multiscale_reliability.py" --help
 ```
 
-**Outputs and next step.** The driver uses `HBN_RUN_ID` (default `local`) and accepts `--resume RUN_ID` and `--allow-impl-change`. Its normal output root is `stage_2_reliability/results/multiscale_reliability_confirmation_v01/<run-id>/` under the analysis root, with `condition_specific_reliability.tsv`, `amplitude_retention.tsv`, `integration_ready_summary.tsv` and `completion.json`. Use the [reviewed Stage 2B results](analysis/multiscale_information_preservation/stage_2_reliability/results/stage_2b.json) for interpretation. The saved run passed 68 of 68 recorded checks.
+The historical driver writes `condition_specific_reliability.tsv`, `amplitude_retention.tsv`, `integration_ready_summary.tsv` and `completion.json` under `stage_2_reliability/results/multiscale_reliability_confirmation_v01/<run-id>/`. Stage 7 consumes these results. Stage 4 consolidation is part of the Stage 7 development driver in Step 20.
 
-### Step 19 — Evaluate retained clinical models
+### Step 18 — Locked held-out condition evaluation
 
-**Purpose.** Generate the required local feature blocks and evaluate a retained configuration with the original ordered nested folds. **Scripts.** [spatial_gradients.py](prediction_models/scripts/spatial_gradients.py) and [evaluate_retained.py](prediction_models/scripts/evaluate_retained.py).
-
-**Inputs and settings.** For PSC-SD and emotion models, use Step 12's anatomy TSV or an authorized equivalent with the same feature definitions, 63-region order and support. The repository has no separate PSC-SD-only parcel-table CLI. The TSV columns are `participant_id`, `representation`, `parcel_index`, `parcel`, `voxel_count`, `spatial_mean` and `spatial_rms`. Empty parcels use missing statistics. The gradient extractor substitutes `gradient_mean` and `gradient_rms`; it uses centered differences in PSC/mm and common voxel support. For clinical evaluation, supply the selected harmonized McElroy target column, applicable demographic fields, the development cohort JSON with `development` and `emotion_broad` when needed, and the ordered `folds` JSON with five outer and four inner partitions. See the [clinical input guide](prediction_models/README.md) and [registry](prediction_models/config/retained.json).
+[The locked driver](analysis/multiscale_information_preservation/stage_5_condition_information/scripts/locked_benchmark.py) uses the frozen development and benchmark rosters, audit and approved methodology, exact historical Stage 5 source, and PSC-SD maps. The archived execution trained on 449 and evaluated the frozen models on 121, with descriptive 108- and 107-person sensitivity subsets. The historical command below requires authorization for the reserve images and a complete replay tree. Inspecting the aggregate results requires neither.
 
 ```bash
-read -r -p 'Local gradient participant ID: ' SUBJECT
-python -B prediction_models/scripts/spatial_gradients.py \
-  --participant "$SUBJECT" --rest "local/psc_sd/$SUBJECT/rest_sd.nii.gz" \
-  --movie "local/psc_sd/$SUBJECT/movie_sd.nii.gz" \
-  --mask "local/psc_sd/$SUBJECT/shared_mask.nii.gz" \
-  --atlas local/frozen/atlas.npy --atlas-plan local/frozen/plan.json \
-  > "local/gradient-$SUBJECT.tsv"
+ROOT="$PWD/local/authorized-study-archive" DEST="$PWD/local/locked-replay"   python -B "$ANALYSIS/stage_5_condition_information/scripts/locked_benchmark.py"
 ```
 
-Collect gradient rows for the full authorized model roster in a local TSV with a single header. Use that TSV with a gradient configuration, or use the anatomy table as in the example below.
+The output directory contains `benchmark_performance_summary.tsv`, `primary_noninferiority.tsv`, `nested108_sensitivity.tsv`, `nested107_sensitivity.tsv` and `spatial_compactness_summary.tsv`, which feed final synthesis. The margin is 0.03 and the three primary contrasts are multiplicity adjusted.
+
+### Step 19 — Evaluate externalizing at multiple spatial scales
+
+[Initial analysis](analysis/multiscale_information_preservation/stage_6_clinical_information/scripts/multiscale_externalizing.py) uses Movie PSC-SD, the 449 development roster, frozen folds and authorized clinical/demographic inputs, plus the historical retained K_O2 and synthesis references. [Extended analysis](analysis/multiscale_information_preservation/stage_6_clinical_information/scripts/multiscale_emotion.py) uses the matched 425 and additionally requires the Positive and Negative RMS maps, W2 verification files, original retained E9 and Stage 5B references, and the archived initial-clinical report. Both use five outer and four inner folds. Their PCA and Ridge parameter settings are described separately in [Stage 6](analysis/multiscale_information_preservation/stage_6_clinical_information/README.md).
 
 ```bash
-python -B prediction_models/scripts/evaluate_retained.py \
-  --model emotion_movie_sex --features local/emotion/anatomical_features.tsv \
-  --targets local/targets.tsv --metadata local/demographics.tsv \
-  --cohort local/clinical_cohort.json --folds local/clinical_folds.json \
-  --atlas-plan local/frozen/plan.json
+ROOT="$PWD/local/authorized-study-archive" HBN_PROJECT_ROOT="$PWD/local/authorized-study-archive" DEST="$PWD/local/initial-clinical"   python -B "$ANALYSIS/stage_6_clinical_information/scripts/multiscale_externalizing.py"
+ROOT="$PWD/local/authorized-study-archive" HBN_PROJECT_ROOT="$PWD/local/authorized-study-archive" DEST="$PWD/local/emotion-clinical"   python -B "$ANALYSIS/stage_6_clinical_information/scripts/multiscale_emotion.py"
 ```
 
-| Model key | Target | n | Input and estimator |
-| --- | --- | ---: | --- |
-| `emotion_movie_sex` | Externalizing | 425 | Movie PSC-SD + Positive + Negative + sex, PCA/Ridge |
-| `movie_pscsd_sex` | Externalizing | 449 | Movie PSC-SD + sex, PCA/Ridge |
-| `movie_pscsd_standardized_pca` | Externalizing | 449 | Movie PSC-SD, eight standardized PCs and Ridge |
-| `movie_standardized_pca_separate_penalty_m8` | Externalizing | 449 | Eight standardized Movie PCs + age, sex, BMI and handedness, separate Ridge penalties |
-| `signed_gradient_change` | Internalizing | 449 | Signed Movie-minus-Rest parcel gradient change, PCA/Ridge |
-| `signed_gradient_change_age` | Internalizing | 449 | Signed gradient change + age, PCA/Ridge |
-| `absolute_pscsd_change` | Internalizing | 449 | Absolute Movie-minus-Rest regional PSC-SD feature change, PCA/Ridge |
-| `signed_emotional_change` | Internalizing | 425 | Positive-minus-whole-Rest and Negative-minus-whole-Rest features, PCA/Ridge |
-| `signed_emotional_change_catboost` | Internalizing | 425 | Same emotional change features, eight imaging PCs and CatBoost |
+The first output includes `performance_summary.tsv` and `primary_comparison.tsv`. The second includes `experiment_B/externalizing_performance_summary.tsv` and `experiment_B/externalizing_paired_contrasts.tsv`. Both feed the final clinical interpretation. The second driver's archive gate requires the original accepted first-run report, even if a new local run generated an equivalent table.
 
-For CatBoost use the same cohort, anatomy and target inputs in the separate environment:
+### Step 20 — Compile spatial and integrated evidence
+
+[Integrated development evaluation](analysis/multiscale_information_preservation/stage_7_integrated_evaluation/scripts/integrated_evaluation.py) consumes the saved Stage 1, 2, 3 and 5 runs, including the atlas correction, and writes the Stage 4 spatial summaries and Stage 7 development evaluation. [Final synthesis](analysis/multiscale_information_preservation/stage_7_integrated_evaluation/scripts/final_synthesis.py) also consumes the approved benchmark, original development integration and their exact historical records. It consolidates results and produces tables and figures from saved artifacts. The archived synthesis predates the two later Stage 6 multiscale experiments.
 
 ```bash
-.venv-catboost/bin/python -B prediction_models/scripts/evaluate_retained.py \
-  --model signed_emotional_change_catboost --features local/emotion/anatomical_features.tsv \
-  --targets local/targets.tsv --cohort local/clinical_cohort.json \
-  --folds local/clinical_folds.json --atlas-plan local/frozen/plan.json
+export ROOT="$PWD/local/authorized-study-archive"
+DEST4="$PWD/local/spatial-information" DEST7="$PWD/local/development-integration"   python -B "$ANALYSIS/stage_7_integrated_evaluation/scripts/integrated_evaluation.py"
+DEST="$PWD/local/final-synthesis"   python -B "$ANALYSIS/stage_7_integrated_evaluation/scripts/final_synthesis.py"
 ```
 
-**Outputs and next step.** The runner prints aggregate JSON and selected hyperparameters. Ordinary evaluation uses training-only imputation, encoding, scaling and PCA without archived predictions. Optional `--replay PATH` uses a local descriptor with frozen identities, historical predictions, selections and metrics. Saved aggregates are under [externalizing](prediction_models/results/externalizing/) and [internalizing](prediction_models/results/internalizing/).
+The synthesis writes `final_representation_summary.tsv`, `final_benchmark_summary.tsv` and numbered `tables/` and `figures/`. Its fixed hashes refer to the original stage receipts and artifacts. The published tables support inspection without replay. [Stage 7 archive requirements](analysis/multiscale_information_preservation/stage_7_integrated_evaluation/README.md)
 
-### Step 20 — Read the Stage 6 clinical synthesis
+## 6. Selected research results
 
-**Purpose and inputs.** Compare the retained clinical results in context, including differences in cohorts and feature definitions. The [Stage 6 synthesis](analysis/multiscale_information_preservation/stage_6_clinical_information/README.md) uses the nine saved aggregates. For the archived machine-readable inventory, use the shared driver in Step 15 with its legacy inputs. There is no standalone synthesis command.
+- **Agreement and information retention.** On 389 participants, D8 increased within-participant signed-change agreement from 0.622 (G0m) to 0.906. Centered RMS retention was 0.220 and between-participant variance retention was 0.239. Its full grid has 14,812 samples versus 902,629 on the native grid, a factor of 60.94. [Agreement and fidelity](analysis/multiscale_information_preservation/stage_7_integrated_evaluation/results/final_scientific_synthesis_v01/10193801/tables/T04_reliability_and_fidelity_389.tsv) · [Compactness](analysis/multiscale_information_preservation/stage_7_integrated_evaluation/results/final_scientific_synthesis_v01/10193801/tables/T07_spatial_compactness.tsv)
 
-### Step 21 — Read the Stage 7 integration protocol
+  ![Temporal-subset agreement, amplitude retention and variance retention across representations](figures/agreement_information_tradeoff.png)
 
-**Purpose.** Review the plan to integrate representation validity, compression, fidelity, reliability, amplitude retention, condition and individual information, and exploratory clinical results. The [Stage 7 protocol](analysis/multiscale_information_preservation/stage_7_integrated_evaluation/README.md) has no standalone executable or combined outcome.
+- **Condition discrimination.** Corrected developmental A4 pair ordering was 0.940. The 121-person locked benchmark achieved 0.967 with A4 and 0.901 with D8. None of the three primary held-out contrasts established noninferiority. [Corrected condition analysis and benchmark](analysis/multiscale_information_preservation/stage_5_condition_information/README.md)
 
-## 7. Research results
+  ![Held-out condition discrimination and compactness](figures/condition_discrimination_compactness.png)
 
-- The historical audit reproduced 120 PSC-SD maps bitwise on the methodological 60. The normalization study retained formal Outcome C, with mixed evidence. [Representation audit](analysis/multiscale_information_preservation/stage_1_representation_audit/results/summary.md) · [Normalization](analysis/multiscale_information_preservation/stage_3_normalization/README.md)
-- Stage 5A reported regional ordering accuracy 0.886 and voxel-PCA ordering accuracy 0.902. Paired ordering asks whether the Movie score exceeds the Rest score for the same participant. The comparison does not establish equivalence of the regional and voxel representations. [Stage 5A results](analysis/multiscale_information_preservation/stage_5_condition_information/results/stage_5a.md)
-- Stage 5B selected G12 and D8. Its noninferiority comparisons concern a specified paired-ordering margin and matched spatial support. The fidelity and amplitude results track different properties and can move in different directions. [Stage 5B results](analysis/multiscale_information_preservation/stage_5_condition_information/results/stage_5b.md)
-- In the 389-person confirmation, D8 had a measured sample compression ratio of 65.162738, signed-change centered RMS retention of 0.21982698 versus G0m and within-site signed-change identification of 0.99871465. The table also reports within-session reliability and between-participant variance retention. [Stage 2B aggregate](analysis/multiscale_information_preservation/stage_2_reliability/results/stage_2b.json)
-- The strongest retained externalizing result had R² 0.05283448385127276. The strongest retained internalizing result had R² 0.019964643425104622. These are exploratory development estimates with different feature/cohort requirements. [Clinical synthesis](analysis/multiscale_information_preservation/stage_6_clinical_information/README.md)
+- **Externalizing prediction.** The initial G12 versus G0m comparison was inconclusive. In the 425-person emotion-aware analysis, D8 had higher E9 MSE than G0m after adjustment. G12 inference depended on the resampling implementation. The adjusted E9-versus-E0 contrasts did not establish incremental predictive benefit from the annotations. [Clinical results and audit](analysis/multiscale_information_preservation/stage_6_clinical_information/README.md)
 
-## 8. HPC execution
+  ![Matched-cohort externalizing prediction across spatial scales](figures/clinical_prediction_multiscale.png)
+
+## 7. Optional Slurm execution
 
 Use HPC for cohort-scale 4D processing. Slurm is optional and no wrapper is required. From the repository root with the main venv active:
 
@@ -588,15 +461,15 @@ sbatch --cpus-per-task=1 --mem=8G --time=01:00:00 \
 
 This is an example allocation for a single pair. Size it for your data and scheduler.
 
-## 9. Known limitations
 
-- HBN data, phenotype access, original manifests and reference evidence are external. Exact recovery of the 629-row selection and the original cohort and fold identities from public inputs alone has not been demonstrated.
-- The portable code passed lightweight checks. Exact participant-level parity, archived W2 trace equality and end-to-end reproduction remain unverified. Archived stages require the original evidence and, for particular checks, exact historical source bytes.
-- Stage 4 is partial and Stage 7 is protocol-only. Historical Stages 5A/5B applied Fortran-order indices to the C-order atlas for selected regional operations. Their published aggregate results retain that limitation.
-- Scan order and scanner protocol may confound condition comparisons. Within-session split-half reliability does not establish test–retest reliability or biological accuracy.
-- The retained clinical configurations are exploratory development selections. Emotion weights describe annotated stimulus content, with nominal rather than verified individual playback alignment.
+## 8. Known limitations and reproducibility requirements
 
-## 10. References and external resources
+- The methodological 60, agreement-confirmation 389, development 449, matched clinical 425 and locked benchmark 121 have distinct roles. Agreement uses within-session temporal subsets. The held-out benchmark is within HBN and includes participants with earlier pilot exposure.
+- Original motion QC and the exact paired eligibility manifest remain external. The published cohort/atlas builder checks its frozen input identities. Clinical scores, demographics, cohort/split manifests, reference predictions and imaging are local private inputs.
+- Stage 5A/5B and Stage 2B exact replay require historical evidence. Stage 5B needs the complete Stage 5A audit bundle. The corrected atlas and shuffle checks can run on synthetic arrays in the public checkout. The locked benchmark, clinical drivers and synthesis require the authorized archived inputs described in their stage guides.
+- Ordered acquisition and scanner protocol can confound condition comparisons. Annotation weights describe nominal stimulus content. Externalizing results are exploratory estimates conditional on the fitted nested folds.
+
+## 9. Dataset and external resource acknowledgments
 
 Acknowledge the Healthy Brain Network and the source derivatives in publications using this workflow. Follow dataset citation and use instructions. [HBN access and citation guidance](https://data.healthybrainnetwork.org/) · [HBN BIDS](https://github.com/ReproBrainChart/HBN_BIDS) · [HBN functional derivatives](https://github.com/ReproBrainChart/HBN_fMRIPrep-Func)
 
