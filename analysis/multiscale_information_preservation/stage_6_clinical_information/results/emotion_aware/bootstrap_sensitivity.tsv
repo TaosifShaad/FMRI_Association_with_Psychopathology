@@ -1,0 +1,9 @@
+site_order	seed	seed_role	replicates	adjustment	contrast	adjusted_ci_low	adjusted_ci_high
+sorted	20261213	executed	20000	Bonferroni m=8	E9 G12 - G0m	0.000877	0.058512
+sorted	20261213	executed	20000	Bonferroni m=8	E9 D8 - G0m	0.004079	0.079276
+sorted	20261212	archived_label	20000	Bonferroni m=8	E9 G12 - G0m	0.000502	0.058616
+sorted	20261212	archived_label	20000	Bonferroni m=8	E9 D8 - G0m	0.004294	0.078575
+reverse	20261213	executed	20000	Bonferroni m=8	E9 G12 - G0m	0.000272	0.058280
+reverse	20261213	executed	20000	Bonferroni m=8	E9 D8 - G0m	0.004013	0.078512
+reverse	20261212	archived_label	20000	Bonferroni m=8	E9 G12 - G0m	-0.000239	0.059336
+reverse	20261212	archived_label	20000	Bonferroni m=8	E9 D8 - G0m	0.003080	0.078774

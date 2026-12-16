@@ -42,7 +42,6 @@ JOB = os.getenv("SLURM_JOB_ID", "interactive")
 DEST = Path(os.environ["DEST"]) if os.getenv("DEST") else None
 WORKERS = int(os.getenv("SLURM_CPUS_PER_TASK", "4"))
 
-BASE = ROOT / "models/multiscale_clinical"
 PLAN_FILE = SCRIPT_DIR.parent / "config/multiscale_externalizing.json"
 MSI_ROOT = ROOT / "analysis/multiscale_information_preservation"
 RET = Path(os.environ.get("HBN_RETAINED_RESULTS", ROOT / "models/retained_validation_results"))
@@ -447,7 +446,7 @@ def main():
     global DEST
     smoke = bool(SMOKE)
     if DEST is None:
-        DEST = BASE / "results/externalizing/movie_pscsd" / (EXPERIMENT + ("_smoke" if smoke else "")) / JOB
+        DEST = SCRIPT_DIR.parents[3] / "local/results" / ("movie_pscsd" + ("_smoke" if smoke else "")) / JOB
     DEST.mkdir(parents=True, exist_ok=True)
     log(f"multiscale_externalizing job={JOB} smoke={SMOKE} workers={WORKERS} dest={DEST}")
     code_sha = sha(Path(__file__))
@@ -1259,13 +1258,3 @@ if __name__ == "__main__":
             ci.atomic_json(DEST / "completion.json", dict(status="FAILED", job=JOB, smoke=SMOKE,
                                                          error=traceback.format_exc().splitlines()[-1]))
         sys.exit(1)
-
-# ---------------------------------------------------------------------------------------------------------------
-# Copy-paste Slurm submission (from any directory):
-#
-# Bounded smoke test (20 participants per site; non-authoritative; writes .../multiscale_exp_smoke/<JOB>):
-#   sbatch --export=ALL,ROOT=/scratch/taosif/HBN_FMRI,EXPERIMENT_NAME=multiscale_exp,SMOKE=20 --time=00:30:00 /scratch/taosif/HBN_FMRI/models/multiscale_clinical/scripts/multiscale_externalizing.slurm
-#
-# Full experiment (449 participants; authoritative; writes .../multiscale_exp/<JOB>):
-#   sbatch --export=ALL,ROOT=/scratch/taosif/HBN_FMRI,EXPERIMENT_NAME=multiscale_exp /scratch/taosif/HBN_FMRI/models/multiscale_clinical/scripts/multiscale_externalizing.slurm
-# ---------------------------------------------------------------------------------------------------------------

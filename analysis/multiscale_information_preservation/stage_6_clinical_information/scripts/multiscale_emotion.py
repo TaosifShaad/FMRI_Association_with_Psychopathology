@@ -36,7 +36,6 @@ JOB = os.getenv("SLURM_JOB_ID", "interactive")
 DEST = Path(os.environ["DEST"]) if os.getenv("DEST") else None
 WORKERS = int(os.getenv("SLURM_CPUS_PER_TASK", "4"))
 
-BASE = ROOT / "models/multiscale_emotion"
 PLAN_FILE = SCRIPT_DIR.parent / "config/multiscale_emotion.json"
 CLIN = ROOT / "models/multiscale_clinical"
 RET = Path(os.environ.get("HBN_RETAINED_RESULTS", ROOT / "models/retained_validation_results"))
@@ -236,7 +235,7 @@ def main():
     global DEST
     smoke = bool(SMOKE)
     if DEST is None:
-        DEST = BASE / "results" / (EXPERIMENT + ("_smoke" if smoke else "")) / JOB
+        DEST = SCRIPT_DIR.parents[3] / "local/results" / ("emotion_aware" + ("_smoke" if smoke else "")) / JOB
     DEST.mkdir(parents=True, exist_ok=True)
     (DEST / "experiment_A").mkdir(exist_ok=True)
     (DEST / "experiment_B").mkdir(exist_ok=True)
@@ -1178,13 +1177,3 @@ if __name__ == "__main__":
             ci.atomic_json(DEST / "completion.json", dict(status="FAILED", job=JOB, smoke=SMOKE,
                                                          error=traceback.format_exc().splitlines()[-1]))
         sys.exit(1)
-
-# ---------------------------------------------------------------------------------------------------------------
-# Copy-paste Slurm submission (from any directory):
-#
-# Bounded smoke test (20 participants per site; non-authoritative; writes .../emotion_preservation_exp_smoke/<JOB>):
-#   sbatch --export=ALL,ROOT=/scratch/taosif/HBN_FMRI,EXPERIMENT_NAME=emotion_preservation_exp,SMOKE=20 --time=00:30:00 /scratch/taosif/HBN_FMRI/models/multiscale_emotion/scripts/multiscale_emotion.slurm
-#
-# Full experiment (425 participants; authoritative; writes .../emotion_preservation_exp/<JOB>):
-#   sbatch --export=ALL,ROOT=/scratch/taosif/HBN_FMRI,EXPERIMENT_NAME=emotion_preservation_exp /scratch/taosif/HBN_FMRI/models/multiscale_emotion/scripts/multiscale_emotion.slurm
-# ---------------------------------------------------------------------------------------------------------------

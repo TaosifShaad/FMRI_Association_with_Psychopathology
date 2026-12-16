@@ -268,28 +268,3 @@ temp/
 *.err
 *.slurm
 slurms/
-
-# Reviewed aggregate clinical results
-!/prediction_models/results/externalizing/
-!/prediction_models/results/internalizing/
-!/prediction_models/results/externalizing/emotion_movie_sex.json
-!/prediction_models/results/externalizing/movie_pscsd_sex.json
-!/prediction_models/results/externalizing/movie_pscsd_standardized_pca.json
-!/prediction_models/results/externalizing/movie_standardized_pca_separate_penalty_m8.json
-!/prediction_models/results/internalizing/signed_gradient_change.json
-!/prediction_models/results/internalizing/signed_gradient_change_age.json
-!/prediction_models/results/internalizing/absolute_pscsd_change.json
-!/prediction_models/results/internalizing/signed_emotional_change.json
-!/prediction_models/results/internalizing/signed_emotional_change_catboost.json
-
-# Reviewed aggregate analysis evidence
-!/analysis/multiscale_information_preservation/stage_1_representation_audit/results/summary.md
-
-# Reviewed aggregate analysis evidence
-!/analysis/multiscale_information_preservation/stage_5_condition_information/results/stage_5a.md
-
-# Reviewed aggregate analysis evidence
-!/analysis/multiscale_information_preservation/stage_5_condition_information/results/stage_5b.md
-
-# Reviewed aggregate analysis evidence
-!/analysis/multiscale_information_preservation/stage_2_reliability/results/stage_2b.json
