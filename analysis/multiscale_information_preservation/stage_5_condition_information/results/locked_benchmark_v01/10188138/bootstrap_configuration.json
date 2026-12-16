@@ -1,0 +1,11 @@
+{
+  "replicates": 20000,
+  "seed": 20268208,
+  "method": "ci.boot_counts site-stratified participants",
+  "quantile": "linear",
+  "counts_sha256": {
+    "primary_121": "c975b15a2171b8480c0cc6057f05100966030ec49bb1a52d2062e3a74138f9ca",
+    "isc_108": "a5098d77372ba1cbb86c5bf8c9ec1ae440c6cdff06f6d3a5d2f37c596b939db4",
+    "strict_107": "c6ac99fbd7e2531279fd7288a58b1e9e7d195051bc52c3ec9eb42cd8d3c7fa14"
+  }
+}
