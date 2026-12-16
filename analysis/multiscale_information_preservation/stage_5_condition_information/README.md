@@ -1,78 +1,95 @@
 # Condition information
 
-Stage 5A compares nonspatial, regional and voxelwise representations, including
-ReHo and six-network FC. The corrected A10 loader uses Rest and Movie rows
-only and excludes the limbic seed from A10b. See
-[authoritative Stage 5A results](results/stage_5a.md).
+## Purpose
 
-Stage 5B evaluates G0/G0m, Gaussian smoothing, prefiltered downsampling and
-spatial components on the frozen 449 and paired nested folds. See
-[reviewed Stage 5B results](results/stage_5b.md). Both stages require local
-authorized cohort/fold TSVs, atlas, PSC-SD maps and motion QC. Stage 5A also
-uses the connectivity anatomy table via `HBN_CONNECTIVITY_RESULT`. The
-independent A10 audit takes explicit source, atlas plan and result arguments.
+Measure how well each representation orders a participant's Movie map above their Rest map. Models are developed on 449 participants with nested cross-validation and evaluated once on a locked held-out benchmark of 121 HBN participants.
 
-Stage 5B requires the original Stage 5A result bundle via
-`HBN_STAGE5A_RESULT`, including saved private out-of-fold/cross-site
-predictions, the compact feature evidence and
-`checkpoint/pca_info.json`. The portable publication does not supply those
-artifacts or establish exact checkpoint regeneration. The provided source
-preserves the historical methodology and is not an end-to-end verified replay.
+## Required inputs
 
-## Corrected development condition analysis
+Paired PSC-SD maps and masks, the ordered 63-region atlas and its plan, the frozen development cohort and folds, motion QC, and the connectivity and ReHo feature tables. The multiscale step reads the Stage 5A prediction bundle. The locked benchmark also requires the methodology freeze, the independence audit and authorized access to the reserve images. [Required inputs](../REPRODUCIBILITY.md#required-external-inputs)
 
-The original results are preserved in the comparison table. The correction re-expressed the C-order Harvard–Oxford parcel rows in the Fortran order of the voxel arrays, and derived the D8 atlas on the sampled lattice before flattening. The correction applies to anatomical mean/RMS features and to the region strata used for the paired shuffle. Rest and Movie use the same permutation within each stratum. The atlas helper verifies the frozen atlas against its plan checksum.
+## Execution
 
-The [corrected summary](results/atlas_orientation_correction_v01/9894342/corrected_performance_summary.tsv) is authoritative. Pair ordering was 0.500 for chance, 0.682 for technical features, 0.697 for global statistics and histogram, 0.940 for corrected anatomical features, 0.902 for intact voxel PCA and 0.722–0.728 for the three corrected shuffles. Technical plus global features reached 0.742. Adding anatomical or voxel features to that combination reached 0.935 or 0.844, respectively. ReHo reached 0.969 and six-network seed connectivity reached 0.993. The [historical comparison](results/atlas_orientation_correction_v01/9894342/historical_vs_corrected_metrics.tsv), [shuffle controls](results/atlas_orientation_correction_v01/9894342/corrected_shuffle_control_comparison.tsv) and [paired contrasts](results/atlas_orientation_correction_v01/9894342/corrected_primary_contrasts.tsv) retain the definitions and inferential results.
-
-Run the data-free orientation and shuffle checks from the repository root.
+Run the data-free alignment and shuffling checks from the repository root:
 
 ```bash
-python -B analysis/multiscale_information_preservation/stage_5_condition_information/scripts/atlas_orientation_correction.py --synthetic-checks
+python -B analysis/multiscale_information_preservation/stage_5_condition_information/scripts/check_condition_alignment.py
 ```
 
-A full correction is a historical replay. It requires the saved Stage 5A/5B and Stage 2B directories, frozen atlas and source atlas files, QC and fold inputs, and the protected ISC, connectivity, ReHo, preprocessing and retained-model audit artifacts in the original layout. Stage 5B still requires the Stage 5A source-audit addendum and predictions. The replay-only `independent_audit_addendum.md` covers the A10 source audit, cross-site thresholds, technical predictors and model-fit accounting. Supply the original `report.md`, `config.json`, out-of-fold and cross-site prediction TSVs, participant roster, fold manifest, selected hyperparameters, matched-quality sensitivity and `checkpoint/pca_info.json` alongside it. The [public audit summary](results/stage_5a_audit_summary.md) is for reading.
+The development analysis runs [condition_information.py](scripts/condition_information.py), then [multiscale_condition_information.py](scripts/multiscale_condition_information.py), then the region-based step [atlas_orientation_correction.py](scripts/atlas_orientation_correction.py). The [locked benchmark](scripts/locked_benchmark.py) evaluates the frozen models on the held-out participants. These steps require the archived inputs listed in the [reproducibility guide](../REPRODUCIBILITY.md#condition-discrimination-449-development-participants). The [A10 source audit](scripts/a10_source_audit.py) rebuilds the ReHo and seed-connectivity features from their source rows.
 
-## Locked held-out condition discrimination
+| Component | Role |
+| --- | --- |
+| [`frozen_sources/`](scripts/frozen_sources/) | Original Stage 5A and 5B source files required for exact replay of the 389-participant confirmation |
+| [`../shared/atlas_indexing.py`](../shared/atlas_indexing.py) | Atlas row ordering, plan-checksum verification and physical-coordinate checks |
 
-The locked evaluation trained models on 449 development participants and evaluated them on a 121-participant held-out benchmark drawn from HBN. The 108 ISC-admitted and 107 with no identified pilot exposure are overlapping descriptive sensitivity subsets. The exposure audit identified earlier pilot participation in the broader reserve. The benchmark is a within-dataset evaluation using frozen models, thresholds and preprocessing.
+## Important parameters
 
-The [benchmark summary](results/locked_benchmark_v01/10188138/benchmark_performance_summary.tsv) reports paired ordering (G0 0.893, G0m 0.909, G4/G8/G12 0.917, D8 0.901, A4 0.967), AUROC, balanced accuracy and paired site-stratified bootstrap intervals. None of the three [primary contrasts](results/locked_benchmark_v01/10188138/primary_noninferiority.tsv) established noninferiority at the 0.03 margin with Bonferroni adjustment. A4 uses the corrected physical anatomical indexing.
+- Classifier: L2-regularized logistic regression with nested five-outer by four-inner cross-validation. Voxel models select the number of principal components and C in the inner folds; the locked benchmark fixes them at 64 components and C = 10.
+- Anatomical features: mean and RMS in 63 Harvard–Oxford regions. Atlas rows are indexed in the same Fortran voxel order as the flattened image arrays.
+- Within-region shuffling: voxel values are permuted within each anatomical region, with the same permutation for Rest and Movie, using three seeds (A6s1–A6s3).
+- Endpoint: paired ordering accuracy, the proportion of participants whose Movie score exceeds their Rest score. Intervals resample participants within site.
+- Multiscale development: nine representations are tested for noninferiority to G0m with a 0.03 margin and Bonferroni adjustment.
+- Locked benchmark: G0, G0m, G4, G8, G12, D8 and A4 are fitted on the 449 development participants. Three primary noninferiority contrasts (D8 − G0m, G12 − G0m, D8 − G12) use a 0.03 margin, 20,000 site-stratified paired bootstrap replicates and Bonferroni adjustment across the three contrasts.
 
-The [driver](scripts/locked_benchmark.py) preserves the frozen source hash and Phase A/B gates. Full historical replay requires the authorized development and reserve rosters, overlap audit, frozen methodology, exact Stage 5A/5B sources, production maps, and historical records. Prior benchmark results can be read directly from the aggregate tables. The full driver accesses reserve images after passing its gates.
+## Outputs
 
-## Development replay
+| Directory | Files |
+| --- | --- |
+| [development/](results/development/) | `performance_summary.tsv` (all configurations), `primary_contrasts.tsv`, `shuffle_control_comparison.tsv`, `permutation_null.tsv`, `cross_site_metrics.tsv` |
+| [multiscale/](results/multiscale/) | `primary_noninferiority.tsv`, `noninferiority_margin_sensitivity.tsv`, `filtering_vs_sampling_contrasts.tsv`, `spatial_component_contrasts.tsv` |
+| [locked_benchmark/](results/locked_benchmark/) | `benchmark_performance_summary.tsv`, `primary_noninferiority.tsv`, `secondary_comparisons.tsv`, `sensitivity_cohort_comparison.tsv`, `nested108_sensitivity.tsv`, `nested107_sensitivity.tsv`, `spatial_compactness_summary.tsv`, `bootstrap_configuration.json` |
 
-Use Bash from the repository root. Set the paths below to the authorized archive and its verified local inputs. The archive contains `metadata/preprocessing_motion_policy_v02.json`. Place the frozen cohort and fold TSVs in the analysis configuration directory expected by the drivers. Use the original full split and ISC plan for checks that account for the reserve.
+## Results
 
-```bash
-export ANALYSIS=analysis/multiscale_information_preservation
-export HBN_PROJECT_ROOT="$PWD/local/authorized-study-archive"
-export HBN_SPLIT="$PWD/local/original_split.json"
-export HBN_ISC_PLAN="$PWD/local/original_isc_plan.json"
-export HBN_ATLAS="$PWD/local/frozen/atlas.npy"
-export HBN_ATLAS_PLAN="$PWD/local/frozen/plan.json"
-export HBN_QC="$HBN_PROJECT_ROOT/metadata/fmri_motion_qc_stage2_v01.csv"
-export HBN_PROD="$PWD/local/psc_sd"
-export HBN_CONNECTIVITY_RESULT="$PWD/local/connectivity"
-HBN_RUN_ID=1005 HBN_WORKERS=1 \
-  python -B "$ANALYSIS/stage_5_condition_information/scripts/condition_information.py"
-```
+### Development condition discrimination (449 participants)
 
-Stage 5A writes `performance_summary.tsv` and `paired_ordering_metrics.tsv`, plus its private intermediates, to `results/condition_information_baseline_v01/1005/` within Stage 5. For the multiscale command in the root workflow, set `HBN_STAGE5A_RESULT` to the accepted reference bundle. Stage 5B writes `candidate_selection.json` and `primary_noninferiority.tsv` to `results/multiscale_condition_information_v01/<run-id>/`.
+| Configuration | Paired ordering accuracy | 95% CI |
+| --- | ---: | --- |
+| Technical features | 0.682 | [0.639, 0.722] |
+| Global statistics and histogram | 0.697 | [0.653, 0.737] |
+| Anatomical features | 0.940 | [0.918, 0.962] |
+| Intact voxel PCA | 0.902 | [0.873, 0.929] |
+| Shuffled voxel PCA (three shuffles) | 0.722–0.728 | — |
+| Technical and global features | 0.742 | [0.702, 0.782] |
+| Technical, global and anatomical features | 0.935 | [0.911, 0.958] |
+| Technical, global and voxel features | 0.844 | [0.808, 0.878] |
+| ReHo | 0.969 | [0.951, 0.984] |
+| Six-network seed FC | 0.993 | [0.984, 1.000] |
 
-For full atlas correction, place the published correction driver inside the authorized tree at the same relative path and retain the frozen archive layout described above. The locked driver also resolves its Stage 5 sources against the archive root. Provide the exact historical sources and authorized benchmark inputs for this command.
+Intervals are 95% site-stratified bootstrap intervals conditional on the fitted models. Primary paired contrasts, Bonferroni-adjusted across six comparisons:
 
-```bash
-archive="$PWD/local/authorized-study-archive"
-(
-  cd "$archive" || exit 1
-  ROOT="$PWD" HBN_PROJECT_ROOT="$PWD" \
-    python -B "$ANALYSIS/stage_5_condition_information/scripts/atlas_orientation_correction.py" \
-    --output-dir "$PWD/local/corrected-condition"
-)
-ROOT="$archive" DEST="$PWD/local/locked-replay" \
-  python -B "$ANALYSIS/stage_5_condition_information/scripts/locked_benchmark.py"
-```
+| Contrast | Difference | Adjusted 95% CI |
+| --- | ---: | --- |
+| Intact voxel PCA − chance | +0.402 | [0.362, 0.438] |
+| Anatomical − global statistics and histogram | +0.243 | [0.183, 0.303] |
+| Intact voxel PCA − anatomical | −0.038 | [−0.078, 0.004] |
+| Intact voxel PCA − shuffled voxel PCA | +0.177 | [0.120, 0.233] |
+| Technical, global and anatomical − technical and global | +0.194 | [0.142, 0.249] |
+| Technical, global and voxel − technical and global | +0.102 | [0.055, 0.151] |
 
-The correction writes `corrected_performance_summary.tsv` and `corrected_primary_contrasts.tsv`. The benchmark writes `benchmark_performance_summary.tsv`, `primary_noninferiority.tsv` and the sensitivity and compactness tables to its specified output directory.
+Anatomical features improved on global statistics and added information to the technical and global model. Shuffling within regions reduced voxel PCA accuracy. The adjusted interval for intact voxel PCA minus anatomical features includes zero, and no equivalence margin was specified for that comparison. In the A4 permutation test (200 permutations), the observed accuracy of 0.940 exceeded every null value (p = 0.005). Fixed-threshold classification transferred less well across sites than paired ordering for several PSC-SD configurations ([cross-site metrics](results/development/cross_site_metrics.tsv)). Session order and scanner protocol remain possible confounders.
+
+### Multiscale development (449 participants)
+
+All nine processed representations (G2, G4, G6, G8, G9, G12, D4, D6, D8) met the development noninferiority criterion against G0m. [Noninferiority](results/multiscale/primary_noninferiority.tsv) · [Filtering versus sampling](results/multiscale/filtering_vs_sampling_contrasts.tsv)
+
+### Locked held-out condition benchmark (121 participants)
+
+| Representation | Paired ordering accuracy | 95% CI |
+| --- | ---: | --- |
+| G0 | 0.893 | [0.835, 0.942] |
+| G0m | 0.909 | [0.860, 0.959] |
+| G4 | 0.917 | [0.868, 0.959] |
+| G8 | 0.917 | [0.868, 0.959] |
+| G12 | 0.917 | [0.868, 0.959] |
+| D8 | 0.901 | [0.843, 0.950] |
+| A4 | 0.967 | [0.934, 0.992] |
+
+| Contrast | Difference | Bonferroni one-sided lower bound | Decision |
+| --- | ---: | ---: | --- |
+| D8 − G0m | −0.0083 | −0.0661 | not established |
+| G12 − G0m | +0.0083 | −0.0496 | not established |
+| D8 − G12 | −0.0165 | −0.0552 | not established |
+
+**Held-out noninferiority was not established** for any of the three primary contrasts at the 0.03 margin. The overlapping sensitivity subsets (108 participants admitted to the ISC analysis; 107 with no identified earlier pilot exposure) are descriptive. The benchmark is a within-HBN evaluation: reserve images were preprocessed before the benchmark, but no reserve participant was used for model development. [Sensitivity subsets](results/locked_benchmark/sensitivity_cohort_comparison.tsv) · [Secondary comparisons](results/locked_benchmark/secondary_comparisons.tsv)

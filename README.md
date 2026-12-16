@@ -2,48 +2,56 @@
 
 ## 1. Introduction
 
-How much information survives when 3D fMRI variability maps are smoothed, downsampled or split into spatial components? This study uses paired Rest and MovieTP recordings from the Healthy Brain Network (HBN). It compares temporal-subset agreement, spatial fidelity, retention of participant differences and discrimination of experimental conditions. Externalizing score prediction is an exploratory development-cohort analysis.
+How much information survives when 3D fMRI variability maps are smoothed, downsampled or split into spatial components? This study uses paired Rest and *The Present* movie-viewing (MovieTP) recordings from the Healthy Brain Network (HBN). It reduces each recording to a percent-signal-change standard deviation (PSC-SD) map and then compares spatial representations on four criteria: temporal-subset agreement, spatial fidelity, retention of differences between participants and discrimination of the two conditions. Two exploratory development-cohort experiments examine whether the representations predict a continuous externalizing score.
 
 ## 2. Overall workflow
 
-![Overview of the HBN multiscale fMRI workflow](figures/research_workflow.png)
+![Study workflow: HBN data, motion QC, preprocessing, PSC-SD map generation, multiscale processing and evaluation](figures/research_workflow.png)
 
-Paired fMRIPrep derivatives feed motion QC and nuisance regression. Residual percent-signal-change standard deviation (PSC-SD) maps feed the multiscale analysis. ReHo and network connectivity provide condition-discrimination references, and annotation-weighted RMS maps extend the clinical analysis.
+Of 949 participants with complete paired derivatives, 629 were motion-eligible, and 627 yielded accepted paired PSC-SD maps. The maps were computed from nuisance-regressed BOLD on a shared mask. Each map was processed at several spatial scales, and the resulting representations were evaluated for agreement, fidelity, condition discrimination and externalizing prediction. ReHo and seed connectivity serve as reference condition features. Annotation-weighted RMS maps extend the externalizing analysis.
 
 ## 3. Software requirements and installation
 
-Use Python 3.11. The verified Fir environment used Python 3.11.4 and the versions in [requirements.txt](requirements.txt), including cluster builds where available. Install Git and Git-annex with your system package manager. The Python requirements include DataLad. Obtain the FSL Harvard–Oxford atlas images and XML labels separately. For seed connectivity, also obtain the FSL 2 mm T1 and brain mask, the Yeo-7 atlas and lookup table, and the matching FreeSurfer reference. Use the versions specified by the local frozen configuration.
+Use Python 3.11. The study environment used Python 3.11.4 and the package versions in [requirements.txt](requirements.txt). Install Git and git-annex with your system package manager; DataLad is installed with the Python requirements.
 
 ```bash
 git clone https://github.com/TaosifShaad/FMRI_Association_with_Psychopathology.git
 cd FMRI_Association_with_Psychopathology
+
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-For subsequent sessions, run from the repository root.
+For subsequent sessions:
 
 ```bash
 source .venv/bin/activate
 ```
 
+Run all commands from the repository root. Keep data and generated outputs in `local/`, which Git ignores.
+
+External software and atlases:
+
+- FSL Harvard–Oxford cortical and subcortical `maxprob-thr25-2mm` atlases and their XML labels, for anatomical regions
+- FSL `MNI152_T1_2mm` and brain mask, the Yeo-7 network atlas with its lookup table, and the matching FreeSurfer reference, for seed connectivity
+
 ## 4. Dataset
 
-Use paired Rest and *The Present* (MovieTP) scans acquired at TR 0.8 s. Each condition requires a preprocessed BOLD NIfTI, a matching brain-mask NIfTI and a confounds TSV from fMRIPrep 25.0.0 in MNI152NLin6Asym space at 2 mm. Request access and follow the data use and citation guidance. [Healthy Brain Network](https://data.healthybrainnetwork.org/)
+The study uses paired Rest and MovieTP scans acquired at TR 0.8 s. Each condition requires a preprocessed BOLD NIfTI, a matching brain mask and a confounds TSV from fMRIPrep 25.0.0 in MNI152NLin6Asym space at 2 mm. Request access to HBN through the [Healthy Brain Network data portal](https://data.healthybrainnetwork.org/) and follow its data use and citation terms. Externalizing scores and demographics come from the HBN phenotypic data and require the same authorization.
 
-| Source | Study revision or input |
+| Source | Revision or input |
 | --- | --- |
 | [HBN BIDS](https://github.com/ReproBrainChart/HBN_BIDS) | `053dfef3ec6179298ed3bbf39b54f8ec360df0d7` |
 | [HBN fMRIPrep-Func](https://github.com/ReproBrainChart/HBN_fMRIPrep-Func) | `0185632b5b7e948421251ee229a02999606a1e6d` |
-| [EmoCodes](https://emocodes.org/datasets/) | *The Present* annotation CSVs at 10 Hz and 1.2 Hz. [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| [EmoCodes](https://emocodes.org/datasets/) | *The Present* annotation CSVs at 10 Hz and 1.2 Hz, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | [FSL atlas data](https://fsl.fmrib.ox.ac.uk/fsl/docs/other/datasets.html), [Yeo-7](https://www.freesurfer.net/fswiki/CorticalParcellation_Yeo2011) | Anatomical regions, network seeds and alignment references |
 
 ## 5. Data acquisition
 
-**Purpose.** Inventory and selectively retrieve complete paired derivatives.
+**Purpose.** Find participants with both Rest and MovieTP recordings and retrieve only the required derivative files.
 
-**Inputs.** The pinned Git checkouts and an authorized candidate CSV with a `participant_id` column. The [acquisition guide](scripts/data_acquisition/README.md) includes checkout, DataLad retrieval and missing-file recovery commands.
+**Inputs.** The pinned BIDS and fMRIPrep checkouts in `local/`, and an authorized candidate CSV with a `participant_id` column. The [acquisition guide](scripts/data_acquisition/README.md) covers the checkouts and recovery of missing files.
 
 **Execution.**
 
@@ -66,15 +74,15 @@ python -B scripts/data_acquisition/scripts/check_downloaded_fmri.py \
   --status local/status.csv --complete local/complete.csv
 ```
 
-**Parameters.** Select six paths per pair. Rest run 1 is preferred, with inventory order breaking other ties. Keep the original inventory order for exact replay.
+**Parameters.** Six files per pair: BOLD, mask and confounds for each condition. Rest run 1 is preferred; other ties follow inventory order.
 
-**Outputs.** The inventories, download manifest and completeness tables stay in `local/`. Use the complete acquisitions to prepare the local eligibility input.
+**Outputs.** `raw_pairs.csv` and `derivative_pairs.csv` list matched participants and paths. `manifest.txt` lists the files to retrieve. `complete.csv` lists participants with all six files and is the starting point for the motion-QC eligibility table. The study found 949 complete pairs.
 
 ## 6. Quality control and preprocessing
 
-**Purpose.** Check paired eligibility, censor unusable frames and fit nuisance regressors independently within each scan.
+**Purpose.** Apply paired motion eligibility, censor unusable frames and fit nuisance regression separately within each scan.
 
-**Inputs.** BOLD, brain masks and confounds from acquisition, the [preprocessing policy](config/preprocessing_motion_policy_v02.json), and the authorized manifest CSV described in the [QC guide](scripts/qc/README.md).
+**Inputs.** BOLD, masks and confounds from acquisition, the [preprocessing policy](config/preprocessing_motion_policy_v02.json), and a local eligibility CSV in the format given in the [QC guide](scripts/qc/README.md).
 
 **Execution.**
 
@@ -85,19 +93,19 @@ python -B scripts/preprocessing/stage_2/scripts/stage_2.py \
   --manifest local/paired.csv --project-root "$PWD"
 ```
 
-**Parameters.** The study used frame indices [3, 250), framewise displacement strictly above 0.5 mm and nonsteady-state censoring. The nuisance design includes expanded motion, five aCompCor components, an intercept and a linear trend.
+**Parameters.** Frames [3, 250) are analysed. Frames with framewise displacement above 0.5 mm and nonsteady-state frames are censored. The nuisance design contains expanded motion regressors, five aCompCor components, an intercept and a linear trend.
 
-**Outputs.** The [Stage 2 CLI](scripts/preprocessing/stage_2/README.md) prints per-pair QC JSON. The map writer consumes the retained residual series in memory.
+**Outputs.** The command prints the paired QC summary for one participant. The map writer in the next step uses the same module to obtain residuals in memory. In the study, 629 of 949 pairs were motion-eligible. [Preprocessing guide](scripts/preprocessing/stage_2/README.md)
 
 ## 7. Image representation generation
 
-### PSC-SD and map validation
+### PSC-SD maps
 
 ![Rank-adjusted PSC-SD generation](figures/psc_sd_generation.png)
 
-**Purpose.** Reduce the retained nuisance-regressed series to one 3D variability map per condition on a shared mask.
+**Purpose.** Reduce each retained, nuisance-regressed series to one 3D variability map per condition on a mask shared by both conditions.
 
-**Inputs.** The same local participant, manifest, policy and fMRIPrep files as preprocessing.
+**Inputs.** The participant, eligibility CSV, policy and fMRIPrep files used in preprocessing.
 
 **Execution.**
 
@@ -109,15 +117,15 @@ python -B scripts/qc/scripts/validate_stage3_variability_v01.py \
   --subject "$SUBJECT" --output-root local/psc_sd
 ```
 
-**Parameters.** The estimator uses the retained-frame voxel baseline for PSC and residual degrees of freedom `n_retained − rank`. The validator optionally takes `--historical-manifest` to check archived processing identities.
+**Parameters.** PSC uses the voxel baseline of the retained frames. The standard deviation uses `n_retained − rank` residual degrees of freedom.
 
-**Outputs.** `local/psc_sd/<participant>/` contains Rest and Movie PSC-SD NIfTIs, the shared mask and `processing_record.json`. [PSC-SD writer](scripts/preprocessing/stage_3/variability_sd/README.md)
+**Outputs.** `local/psc_sd/<participant>/` contains `rest_sd.nii.gz`, `movie_sd.nii.gz`, `shared_mask.nii.gz` and `processing_record.json`. These maps feed cohort preparation, connectivity, annotation weighting and every analysis stage. The study accepted 627 pairs. [PSC-SD guide](scripts/preprocessing/stage_3/variability_sd/README.md)
 
-### Cohort and atlas
+### Development cohort and atlas
 
-**Purpose.** Apply the frozen MovieTP timing admission, project the original folds and build the ordered 63-region atlas.
+**Purpose.** Apply the frozen MovieTP timing admission, project the original folds onto the admitted participants and build the ordered 63-region atlas.
 
-**Inputs.** The [authorized cohort inputs](scripts/cohort_preparation/README.md) include split and plan JSONs, paired manifest CSV, verified production masks, timing evidence, and the original Harvard–Oxford images and XML labels.
+**Inputs.** The [authorized cohort inputs](scripts/cohort_preparation/README.md): configuration, original split, accepted plan, eligibility CSV, PSC-SD masks, and the Harvard–Oxford images and labels.
 
 **Execution.**
 
@@ -129,119 +137,182 @@ python -B scripts/cohort_preparation/scripts/prepare_cohort.py \
   --output-dir local/frozen --reference-plan local/original_isc_plan.json
 ```
 
-**Parameters.** Use a fresh output directory. `--original-root` rebases archived paths. The optional verification plan checks the regenerated identities.
+**Parameters.** Use a new output directory. `--original-root` rebases archived absolute paths. `--reference-plan` checks the result against the original plan.
 
-**Outputs.** The private `local/frozen/plan.json` and `atlas.npy` feed the representation and evaluation branches.
+**Outputs.** `local/frozen/plan.json` (449 development participants and their five outer and four inner folds) and `local/frozen/atlas.npy`. Connectivity, annotation weighting and Stages 5–7 use both files.
 
 ### ReHo, seed connectivity and annotation-weighted RMS
 
-**Purpose.** Compute reference condition features and additional Movie maps weighted by positive and negative annotations.
+**Purpose.** Compute reference condition features, and Movie maps weighted by Positive and Negative stimulus annotations.
 
-**Inputs.** Verified development plan, atlas, PSC-SD records, and paired manifest. Connectivity needs Yeo/FSL inputs. Annotation weighting uses the two EmoCodes CSVs and authorized timing and support receipts.
+**Inputs.** The development plan and atlas, PSC-SD maps and records, and the eligibility CSV. Connectivity also needs the Yeo-7 and FSL files. Annotation weighting needs the two EmoCodes CSVs and the authorized timing and temporal-support records.
 
-**Execution.** Run the [connectivity driver](scripts/preprocessing/stage_3/connectivity/README.md) in `prepare`, `produce`, then `final` mode with the documented arguments. Run the [annotation-weighted driver](scripts/preprocessing/stage_3/emotion_aware/README.md) in `produce` then `final` mode. The linked guides provide complete commands. The connectivity estimator also offers a data-free check.
+**Execution.** Run the [connectivity driver](scripts/preprocessing/stage_3/connectivity/README.md) in `prepare`, `produce` and `final` mode, and the [annotation-weighting driver](scripts/preprocessing/stage_3/emotion_aware/README.md) in `produce` and `final` mode. The linked guides give the complete commands. The connectivity estimators have a data-free check:
 
 ```bash
 python -B scripts/preprocessing/stage_3/connectivity/scripts/stage_3_connectivity.py check
 ```
 
-**Parameters.** ReHo uses 27 voxels. The later condition model uses six seed networks, excluding limbic. Annotation support requires Kish ESS ≥30, at least 80% retained weight, at least three episodes and at most 50% of weight from one episode.
+**Parameters.** ReHo uses a 27-voxel neighbourhood. The condition model uses six Yeo seed networks and excludes the limbic network. An annotation map is supported when Kish ESS ≥ 30, retained weight ≥ 80%, at least three episodes contribute and no episode contributes more than 50% of the weight.
 
-**Outputs.** `local/connectivity/` and `local/emotion/` contain maps, `anatomical_features.tsv` and completion evidence for the evaluation branches.
+**Outputs.** `local/connectivity/anatomical_features.tsv` feeds the Stage 5 ReHo and seed-connectivity configurations. `local/emotion/` holds the Positive and Negative maps used by the second externalizing experiment. 425 development participants have both maps.
 
 ## 8. Multiscale spatial processing
 
 ![Native grid, common support, smoothing, decimation and spatial components](figures/multiscale_representations.png)
 
-**Purpose.** Compare common-support Gaussian representations, anti-aliased downsampling and signed spatial components.
+**Purpose.** Derive the spatial representations and compare them with the original map on the same development folds.
 
-**Inputs.** Paired PSC-SD maps, masks, atlas, frozen development folds and the authorized Stage 5A reference bundle. [Condition-analysis inputs](analysis/multiscale_information_preservation/stage_5_condition_information/README.md)
+**Inputs.** PSC-SD maps and masks, the atlas and folds, and the Stage 5A prediction bundle from the [condition analysis](analysis/multiscale_information_preservation/stage_5_condition_information/README.md).
 
-**Execution.** Set the authorized input paths in the [Stage 5 replay commands](analysis/multiscale_information_preservation/stage_5_condition_information/README.md#development-replay) before running the multiscale driver.
+**Execution.** Set the development input variables listed in the [reproducibility guide](analysis/multiscale_information_preservation/REPRODUCIBILITY.md#condition-discrimination-449-development-participants), then run:
 
 ```bash
 export ANALYSIS=analysis/multiscale_information_preservation
-export HBN_STAGE5A_RESULT="$PWD/local/verified_stage5a_bundle"
+export HBN_STAGE5A_RESULT="$PWD/local/stage5a_reference"
 export HBN_TEMP_DIR="$PWD/local/work"
 mkdir -p "$HBN_TEMP_DIR"
-HBN_RUN_ID=1006 HBN_WORKERS=1 \
+HBN_RUN_ID=1006 HBN_WORKERS=4 \
   python -B "$ANALYSIS/stage_5_condition_information/scripts/multiscale_condition_information.py"
 ```
 
-**Parameters.** G0 uses native support. G0m uses common support and serves as the primary reference. G4, G8 and G12 use the indicated Gaussian FWHM in millimeters. D8 samples the G12-prefiltered map at stride four. Fine and intermediate components are G0m − G4 and G4 − G8, and the broad component is G8.
+**Parameters.**
 
-**Outputs.** The Stage 5B run directory contains the representation selection, fidelity and retention summaries, and paired comparisons.
+| Representation | Definition |
+| --- | --- |
+| G0 | Original map on the full shared mask |
+| G0m | Original map on the common support of the smoothed maps (primary reference) |
+| G4, G8, G12 | Gaussian smoothing with FWHM 4, 8 or 12 mm on the common support |
+| D8 | G12-filtered map sampled every fourth voxel (8 mm grid) |
+| Fine, intermediate, broad | G0m − G4, G4 − G8 and G8 |
+
+**Outputs.** `local/results/multiscale/<run-id>/` holds the representation inventory, fidelity and retention summaries, per-representation performance and the noninferiority comparisons. The temporal-subset confirmation and the locked benchmark reuse the representation selection.
 
 ## 9. Evaluation and analysis
 
-**Purpose.** Verify map geometry, quantify temporal-subset agreement, assess normalization, and evaluate Rest–Movie discrimination.
+**Purpose.** Verify map geometry, measure temporal-subset agreement and normalization robustness, and evaluate Rest–Movie discrimination in development and held-out participants.
 
-**Inputs.** Use the methodological set (60), agreement confirmation set (389), development set (449), or locked condition benchmark (121), according to the linked stage guide. Historical runs require the original cohort, configuration and archive receipts.
+**Inputs.** The cohorts are the methodological set (60), the agreement confirmation set (389), the development set (449) and the locked benchmark (121). The [analysis stage index](analysis/multiscale_information_preservation/README.md) lists the inputs for each stage.
 
-**Execution.** Follow the [analysis stage index](analysis/multiscale_information_preservation/README.md) for the temporal-subset, normalization and synthesis commands. Run the following independent test of atlas alignment and shuffle behavior without study inputs.
+**Execution.** Each stage README gives the command. Exact reruns use the authorized archive described in the [reproducibility guide](analysis/multiscale_information_preservation/REPRODUCIBILITY.md). The atlas alignment and within-region shuffling can be checked without study data:
 
 ```bash
-python -B "$ANALYSIS/stage_5_condition_information/scripts/atlas_orientation_correction.py" --synthetic-checks
+python -B "$ANALYSIS/stage_5_condition_information/scripts/check_condition_alignment.py"
 ```
 
-**Parameters.** Temporal-subset agreement uses independent nuisance fits. Stage 5 corrects C/Fortran array indexing for anatomical features and within-region shuffling. The locked test freezes the development fit and uses a paired-ordering noninferiority margin of 0.03 with adjustment across three primary contrasts.
+Optional Slurm example (adjust resources to your cluster):
 
-**Outputs.** See [Stage 2](analysis/multiscale_information_preservation/stage_2_reliability/README.md) for reliability contrasts, [Stage 5](analysis/multiscale_information_preservation/stage_5_condition_information/README.md) for corrected and locked condition results, and [Stage 7](analysis/multiscale_information_preservation/stage_7_integrated_evaluation/README.md) for final synthesis tables.
+```bash
+sbatch --job-name=condition-development --cpus-per-task=4 --mem=16G --time=04:00:00 \
+  --wrap 'source .venv/bin/activate && HBN_RUN_ID=$SLURM_JOB_ID HBN_WORKERS=$SLURM_CPUS_PER_TASK \
+          python -B "$ANALYSIS/stage_5_condition_information/scripts/condition_information.py"'
+```
 
-## 10. Clinical prediction
+**Parameters.** Temporal subsets alternate 12-frame blocks, each with its own nuisance fit. Anatomical features index the atlas in the voxel order of the flattened images. The within-region shuffle applies the same permutation to Rest and Movie in each region. The locked benchmark freezes the development fits and uses a paired-ordering noninferiority margin of 0.03 with Bonferroni adjustment across three primary contrasts.
 
-**Purpose.** Compare exploratory externalizing prediction across spatial scales. The first experiment uses Movie PSC-SD on 449 development participants. The second compares Movie PSC-SD plus sex (E0) against the same inputs plus positive and negative RMS maps (E9) on a matched 425-person subset.
+**Outputs.** [Stage 2](analysis/multiscale_information_preservation/stage_2_reliability/README.md): reliability, amplitude, variance and fidelity tables. [Stage 5](analysis/multiscale_information_preservation/stage_5_condition_information/README.md): development, multiscale and locked benchmark tables. [Stage 7](analysis/multiscale_information_preservation/stage_7_integrated_evaluation/README.md): integrated representation summaries.
 
-**Inputs.** Use the authorized archive with the fixed nested folds, atlas, development maps, clinical targets, demographics and reference evidence. [Stage 6 inputs](analysis/multiscale_information_preservation/stage_6_clinical_information/README.md#historical-replay-inputs)
+## 10. Externalizing prediction
+
+**Purpose.** Compare cross-validated prediction of a continuous externalizing score across G0, G0m, G4, G8, G12 and D8. Experiment 1 uses Movie PSC-SD in 449 development participants. Experiment 2 uses a matched set of 425 participants and compares E0 (Movie PSC-SD + sex) with E9 (Movie PSC-SD + Positive and Negative annotation-weighted RMS maps + sex).
+
+**Inputs.** The authorized archive with development maps, atlas, folds, externalizing scores, demographics and the archived reference models that both drivers reproduce before fitting. [Stage 6 inputs](analysis/multiscale_information_preservation/REPRODUCIBILITY.md#externalizing-prediction-449-and-425-participants)
 
 **Execution.**
 
 ```bash
 archive="$PWD/local/authorized-study-archive"
-ROOT="$archive" HBN_PROJECT_ROOT="$archive" DEST="$PWD/local/initial-clinical" \
+ROOT="$archive" HBN_PROJECT_ROOT="$archive" \
   python -B "$ANALYSIS/stage_6_clinical_information/scripts/multiscale_externalizing.py"
-ROOT="$archive" HBN_PROJECT_ROOT="$archive" DEST="$PWD/local/emotion-clinical" \
+ROOT="$archive" HBN_PROJECT_ROOT="$archive" \
   python -B "$ANALYSIS/stage_6_clinical_information/scripts/multiscale_emotion.py"
 ```
 
-**Parameters.** Both experiments use PCA–ridge and five outer by four inner folds. [Stage 6](analysis/multiscale_information_preservation/stage_6_clinical_information/README.md) describes the distinct PCA scoring and selection rules.
+**Parameters.** Both experiments use PCA–ridge with the frozen five outer and four inner folds, selecting hyperparameters by pooled inner-validation squared error. Experiment 1 uses eight standardized components and includes the voxelwise and demographic comparisons. Experiment 2 selects 8–64 components and ridge α. [Stage 6](analysis/multiscale_information_preservation/stage_6_clinical_information/README.md) gives the full settings.
 
-**Outputs.** The initial run writes `performance_summary.tsv` and `primary_comparison.tsv`. The extended run writes `experiment_B/externalizing_performance_summary.tsv` and `experiment_B/externalizing_paired_contrasts.tsv`.
+**Outputs.** `local/results/movie_pscsd/<run>/` (`performance_summary.tsv`, `primary_comparison.tsv`) and `local/results/emotion_aware/<run>/experiment_B/` (`externalizing_performance_summary.tsv`, `externalizing_paired_contrasts.tsv`).
 
 ## 11. Results
 
-### Agreement and information retention
+### Agreement and information retention (389 participants)
 
-Across 389 participants, within-participant signed-change agreement rose from 0.622 at G0m to 0.906 at D8. D8 retained 0.220 of centered RMS amplitude and 0.239 of between-participant variance. [Reliability and fidelity table](analysis/multiscale_information_preservation/stage_7_integrated_evaluation/results/final_scientific_synthesis_v01/10193801/tables/T04_reliability_and_fidelity_389.tsv)
+- Within-participant signed-change agreement: 0.622 for G0m and 0.906 for D8.
+- D8 centered RMS retention: 0.220.
+- D8 between-participant variance retention: 0.239.
 
 ![Temporal-subset agreement, fidelity and retention by representation](figures/agreement_information_tradeoff.png)
 
-### Condition discrimination and compactness
+Agreement rose with spatial scale while amplitude, between-participant variance and opposite-subset fidelity fell. [Reliability and fidelity](analysis/multiscale_information_preservation/stage_7_integrated_evaluation/results/reliability_and_fidelity_389.tsv) · [Full Stage 2 tables](analysis/multiscale_information_preservation/stage_2_reliability/README.md#outputs)
 
-On the 449-person development cohort, paired ordering accuracy was 0.940 for corrected anatomical features, 0.902 for intact voxel PCA, 0.697 for global statistics and histogram, and 0.722–0.728 for corrected shuffled voxel features. In the 121-person locked HBN benchmark, G0m reached 0.909, D8 reached 0.901 and A4 reached 0.967. None of the three primary benchmark comparisons established noninferiority. [Corrected development results](analysis/multiscale_information_preservation/stage_5_condition_information/results/stage_5a.md) · [Locked condition results](analysis/multiscale_information_preservation/stage_5_condition_information/README.md#locked-held-out-condition-discrimination)
+### Development condition discrimination (449 participants)
 
-D8 reduced the full grid from 902,629 to 14,812 spatial samples, a factor of 60.94. This factor describes grid geometry. [Spatial compactness table](analysis/multiscale_information_preservation/stage_7_integrated_evaluation/results/final_scientific_synthesis_v01/10193801/tables/T07_spatial_compactness.tsv)
+| Configuration | Paired ordering accuracy |
+| --- | ---: |
+| Technical features | 0.682 |
+| Global statistics and histogram | 0.697 |
+| Anatomical features | 0.940 |
+| Intact voxel PCA | 0.902 |
+| Shuffled voxel PCA | 0.722–0.728 |
+| Technical and global features | 0.742 |
+| Technical, global and anatomical features | 0.935 |
+| Technical, global and voxel features | 0.844 |
+| ReHo | 0.969 |
+| Six-network seed FC | 0.993 |
+
+Confidence intervals and the adjusted paired contrasts are in the [Stage 5 results](analysis/multiscale_information_preservation/stage_5_condition_information/README.md#development-condition-discrimination-449-participants). [Performance table](analysis/multiscale_information_preservation/stage_5_condition_information/results/development/performance_summary.tsv) · [Primary contrasts](analysis/multiscale_information_preservation/stage_5_condition_information/results/development/primary_contrasts.tsv)
+
+### Locked held-out condition benchmark (121 participants)
+
+| Representation | Paired ordering accuracy |
+| --- | ---: |
+| G0 | 0.893 |
+| G0m | 0.909 |
+| G4 | 0.917 |
+| G8 | 0.917 |
+| G12 | 0.917 |
+| D8 | 0.901 |
+| A4 | 0.967 |
+
+**Held-out noninferiority was not established** in any of the three primary comparisons (D8 − G0m, G12 − G0m and D8 − G12) at the 0.03 margin. [Primary comparisons](analysis/multiscale_information_preservation/stage_5_condition_information/results/locked_benchmark/primary_noninferiority.tsv) · [Sensitivity subsets](analysis/multiscale_information_preservation/stage_5_condition_information/results/locked_benchmark/sensitivity_cohort_comparison.tsv)
+
+### Spatial compactness
+
+The native grid has 902,629 samples and the D8 grid has 14,812, a 60.94-fold reduction in full-grid sample count. This is a count of grid positions, not a measured storage compression. [Compactness table](analysis/multiscale_information_preservation/stage_7_integrated_evaluation/results/spatial_compactness.tsv)
 
 ![Locked condition accuracy versus spatial sample count](figures/condition_discrimination_compactness.png)
 
-### Exploratory externalizing prediction
+### Externalizing prediction
 
-In the initial 449-person experiment, the G12–G0m prediction-error difference was inconclusive. In the matched 425-person experiment, E9 R² was 0.0522 for G0m and 0.0082 for D8. D8's higher prediction error remained supported across the resampling checks, while G12 inference varied with the resampling implementation. The adjusted comparisons did not establish incremental predictive benefit from the annotation-weighted features. [Clinical results and bootstrap audit](analysis/multiscale_information_preservation/stage_6_clinical_information/README.md)
+**Experiment 1 (449 participants).** Anatomical PCA–ridge R² was 0.0297 for G0m and 0.0257 for G12. The G12 − G0m ΔMSE was +0.00375, with a nominal 95% CI of [−0.00824, 0.01579]. The comparison was inconclusive.
 
-![Cross-validated exploratory externalizing prediction across spatial representations](figures/clinical_prediction_multiscale.png)
+**Experiment 2 (425 participants).**
+
+| Representation | E0 R² | E9 R² |
+| --- | ---: | ---: |
+| G0 | 0.0492 | 0.0528 |
+| G0m | 0.0516 | 0.0522 |
+| G4 | 0.0450 | 0.0362 |
+| G8 | 0.0235 | 0.0280 |
+| G12 | 0.0206 | 0.0207 |
+| D8 | 0.0076 | 0.0082 |
+
+![Cross-validated externalizing prediction across spatial representations](figures/clinical_prediction_multiscale.png)
+
+The higher prediction error of D8 relative to G0m remained supported in every bootstrap sensitivity check. The G12 result depended on the bootstrap implementation. None of the E9 − E0 comparisons showed that the annotation-weighted features improved prediction, and the models have not established clinical validity. [Stage 6 results](analysis/multiscale_information_preservation/stage_6_clinical_information/README.md#results) · [Complete comparison family](analysis/multiscale_information_preservation/stage_6_clinical_information/results/emotion_aware/paired_contrasts.tsv)
 
 ## 12. Repository structure
 
 | Path | Contents |
 | --- | --- |
-| [scripts/](scripts/) | Data acquisition, QC, cohort preparation, preprocessing and representation generation |
-| [analysis/multiscale_information_preservation/](analysis/multiscale_information_preservation/README.md) | Research analysis stages, configurations and selected aggregate results |
-| [prediction_models/](prediction_models/README.md) | Earlier exploratory PCA–ridge models and historical aggregate evidence |
-| [figures/](figures/README.md) | Figures and source notes |
+| [scripts/](scripts/) | Data acquisition, QC, preprocessing, PSC-SD, connectivity, annotation weighting and cohort preparation |
+| [config/](config/) | Preprocessing and motion policy |
+| [analysis/multiscale_information_preservation/](analysis/multiscale_information_preservation/README.md) | Analysis stages 1–7, shared modules, configurations and aggregate results |
+| [REPRODUCIBILITY.md](analysis/multiscale_information_preservation/REPRODUCIBILITY.md) | Authorized inputs and commands for exact reruns |
+| [figures/](figures/README.md) | Figures and their sources |
 
 ## 13. Limitations and reproducibility
 
-- Exact historical membership requires the authorized motion-QC and eligibility records, cohort and fold definitions, and timestamped timing receipts. The archive replay guides identify required private reference outputs and checksum checks.
-- Published participant-level processing tools were checked at the CLI and synthetic levels. Exact end-to-end replay of the study has not been verified from the public checkout.
-- Agreement is between temporal subsets within a session. Scan order and acquisition protocol may confound condition discrimination. The locked sample is within HBN and includes earlier pilot exposure.
-- Annotation weights describe nominal stimulus content. The clinical analyses are exploratory and use development-cohort cross-validation.
+- Exact reruns require authorized HBN data and the study's frozen inputs: motion-QC and eligibility records, cohort and fold definitions, timing receipts and archived reference outputs. The drivers verify these by checksum, and they cannot be regenerated from this repository. The [reproducibility guide](analysis/multiscale_information_preservation/REPRODUCIBILITY.md) lists them.
+- The participant-level tools were checked at the command-line and synthetic-data levels. End-to-end replay from a fresh public checkout has not been performed.
+- Agreement compares temporal subsets within one session; it is not test–retest reliability. Scan order and acquisition protocol may confound condition discrimination. The locked benchmark is a within-HBN evaluation.
+- Annotation weights describe the stimulus, not participant-specific emotion. The externalizing experiments are exploratory and use development-cohort cross-validation.

@@ -1,28 +1,65 @@
-# Clinical information across spatial scales
+# Multiscale externalizing prediction
 
-The final study's clinical endpoints are exploratory externalizing prediction on HBN development data. The earlier [retained model collection](../../../prediction_models/) includes both externalizing and internalizing investigations.
+## Purpose
 
-## Initial multiscale analysis
+Compare cross-validated prediction of a continuous externalizing score across six spatial representations (G0, G0m, G4, G8, G12, D8) in two exploratory development-cohort experiments:
 
-The initial analysis used 449 development participants, Movie PSC-SD and six representations (G0, G0m, G4, G8, G12, D8). The [verified driver](scripts/multiscale_externalizing.py) uses regional mean/RMS, training-only median imputation and feature scaling, eight standardized imaging PCs, and Ridge. The frozen five outer and four inner folds select alpha by pooled inner validation squared error. The secondary voxel PCA–Ridge and demographic comparators use the fixed capacities and settings in the [analysis plan](config/multiscale_externalizing.json).
+1. **Movie PSC-SD (449 participants).** Anatomical PCA–ridge is the primary model, with voxelwise and demographic comparisons as secondary analyses.
+2. **Matched annotation-weighted extension (425 participants).** E0 uses Movie PSC-SD and sex. E9 adds the Positive and Negative annotation-weighted RMS maps.
 
-In the main anatomical imaging-only pipeline, G0m and G12 pooled R² were 0.0297 and 0.0257. G12 minus G0m ΔMSE was +0.00375, with a nominal 95% CI of [−0.00824, 0.01579]. The comparison was inconclusive. [Performance](results/initial_externalizing/10298902/performance_summary.tsv) · [Primary contrast](results/initial_externalizing/10298902/primary_comparison.tsv)
+## Required inputs
 
-## Matched emotion-aware analysis
+Development PSC-SD maps and masks, the ordered atlas, the frozen 449-participant cohort and folds, externalizing scores and demographics. The second experiment also uses the annotation-weighted maps of the 425 participants with both annotation representations. Before fitting, both drivers reproduce archived reference models: K_O2 for experiment 1 and E9 for experiment 2. [Required inputs](../REPRODUCIBILITY.md#externalizing-prediction-449-and-425-participants)
 
-The matched analysis compared E0 (Movie PSC-SD and sex) with E9 (Movie PSC-SD, Positive and Negative annotation-weighted RMS maps and sex) in the same 425 participants across all six representations. The [driver](scripts/multiscale_emotion.py) uses mask-normalized spatial transformations, common spatial support and native-grid and D8 regional eligibility rules. The model extracts anatomical mean and RMS, then fits median imputation, feature scaling and full-SVD PCA on training data. It appends centered, unscaled sex to the unstandardized PCA scores and fits Ridge with an intercept. The grid is 8, 16, 24, 32 or 64 components and Ridge α of 0.01, 0.1, 1, 10, 100, 1000, 3000 or 10000. The five outer and four inner frozen folds select by pooled inner-validation squared error. The original sex-only reference is included. [Analysis plan](config/multiscale_emotion.json)
+## Execution
 
-| Representation | E0 R² | E0 MSE | E9 R² | E9 MSE |
-| --- | ---: | ---: | ---: | ---: |
-| G0 | 0.0492 | 0.8888 | 0.0528 | 0.8853 |
-| G0m | 0.0516 | 0.8865 | 0.0522 | 0.8860 |
-| G4 | 0.0450 | 0.8927 | 0.0362 | 0.9009 |
-| G8 | 0.0235 | 0.9128 | 0.0280 | 0.9086 |
-| G12 | 0.0206 | 0.9155 | 0.0207 | 0.9153 |
-| D8 | 0.0076 | 0.9277 | 0.0082 | 0.9270 |
+```bash
+export ARCHIVE="$PWD/local/authorized-study-archive"
+ROOT="$ARCHIVE" HBN_PROJECT_ROOT="$ARCHIVE" \
+  python -B analysis/multiscale_information_preservation/stage_6_clinical_information/scripts/multiscale_externalizing.py
+ROOT="$ARCHIVE" HBN_PROJECT_ROOT="$ARCHIVE" \
+  python -B analysis/multiscale_information_preservation/stage_6_clinical_information/scripts/multiscale_emotion.py
+```
 
-The eight-test exploratory family includes G12 versus G0m and D8 versus G0m within E9, plus six E9-versus-E0 comparisons. E9 G12 − G0m ΔMSE was +0.0294 (adjusted CI [0.0009, 0.0585]) and E9 D8 − G0m was +0.0411 ([0.0041, 0.0793]). The G12 interval crossed zero under one bootstrap sensitivity implementation. The D8 interval excluded zero under all checked implementations. The analysis did not establish incremental predictive benefit from emotion annotations or emotion-specific information loss. [Performance](results/emotion_externalizing/10385840/experiment_B/externalizing_performance_summary.tsv) · [Complete comparison family](results/emotion_externalizing/10385840/experiment_B/externalizing_paired_contrasts.tsv) · [Bootstrap audit](results/emotion_externalizing/10385840/bootstrap_audit.md)
+Experiment 2 verifies the archived report of experiment 1. `DEST` overrides the output directory (default `local/results/movie_pscsd/<run>` and `local/results/emotion_aware/<run>`). `SLURM_JOB_ID` names the run and `SLURM_CPUS_PER_TASK` sets the worker count when present. The modules in [`replay_support/`](scripts/replay_support/) are imported by both drivers. They reproduce the reference models, demographic fits and annotation weights.
 
-## Historical replay inputs
+## Important parameters
 
-Use a separate local directory with authorized data. Set `ROOT` to its absolute path and `DEST` to a fresh output directory. Set `HBN_PROJECT_ROOT="$ROOT"` for the production-map loaders. The original 449 development roster and folds, 425 inclusion evidence, atlas plan and atlas, production images and metadata, the development adapter with externalizing scores, and demographics remain private. The first run also requires the exact retained K_O2 reference predictions/configuration/metrics/selections and Stage 7B/benchmark receipts. The second run requires the exact retained E9 reference, annotation CSVs and archived W2 verification tables, original Stage 5B predictions and initial-clinical report. Set `HBN_ANNOTATION_REFERENCE` to the directory containing the archived `tables/` for W2 verification. The public aggregate JSONs in the retained model collection do not supply these participant-level references. Reported study results can be inspected using the tables above without accessing private inputs.
+Both experiments use the frozen five outer and four inner folds and select hyperparameters by pooled inner-validation squared error.
+
+- **Experiment 1** ([plan](config/multiscale_externalizing.json)): regional mean and RMS, training-only median imputation and scaling, eight PCA components with standardized scores, and ridge regression. Secondary analyses are voxel PCA–ridge with 64 components, demographic baselines (training mean, age, sex, age + sex) and imaging plus age and sex. The primary endpoint is ΔMSE for G12 − G0m with 20,000 site-stratified bootstrap replicates.
+- **Experiment 2** ([plan](config/multiscale_emotion.json)): regional mean and RMS of each map, training-only median imputation and scaling, and full-SVD PCA with 8, 16, 24, 32 or 64 components. Centered sex is appended to the unstandardized scores, and ridge α is 0.01, 0.1, 1, 10, 100, 1000, 3000 or 10000. The comparison family has eight paired MSE contrasts: E9 G12 − G0m, E9 D8 − G0m, and E9 − E0 for each representation. Intervals use 20,000 site-stratified bootstrap replicates with Bonferroni adjustment across the eight contrasts.
+
+## Outputs
+
+| Directory | Files |
+| --- | --- |
+| [movie_pscsd/](results/movie_pscsd/) | `performance_summary.tsv` (all models), `primary_comparison.tsv`, `secondary_comparisons.tsv`, `demographic_baselines.tsv`, `demographic_incremental_utility.tsv` |
+| [emotion_aware/](results/emotion_aware/) | `performance_summary.tsv`, `paired_contrasts.tsv` (complete comparison family), `incremental_utility.tsv`, `bootstrap_sensitivity.tsv` |
+
+The emotion-aware driver writes these tables to `experiment_B/` with an `externalizing_` prefix. It also writes an `experiment_A/` annotation-discrimination check, which is not part of the reported results.
+
+## Results
+
+### Movie PSC-SD (449 participants)
+
+The anatomical imaging model reached R² = 0.0297 at G0m and 0.0257 at G12. G12 − G0m ΔMSE was +0.00375, nominal 95% CI [-0.00824, 0.01579]. **The comparison was inconclusive.** [Performance](results/movie_pscsd/performance_summary.tsv) · [Primary comparison](results/movie_pscsd/primary_comparison.tsv)
+
+### Matched annotation-weighted extension (425 participants)
+
+| Representation | E0 R² | E9 R² |
+| --- | ---: | ---: |
+| G0 | 0.0492 | 0.0528 |
+| G0m | 0.0516 | 0.0522 |
+| G4 | 0.0450 | 0.0362 |
+| G8 | 0.0235 | 0.0280 |
+| G12 | 0.0206 | 0.0207 |
+| D8 | 0.0076 | 0.0082 |
+
+E9 G12 − G0m ΔMSE was +0.0294 (adjusted CI [0.0009, 0.0585]) and E9 D8 − G0m was +0.0411 ([0.0041, 0.0793]). None of the six E9 − E0 contrasts established a difference after adjustment. [Complete comparison family](results/emotion_aware/paired_contrasts.tsv)
+
+The [bootstrap sensitivity analysis](results/emotion_aware/bootstrap_sensitivity.tsv) recomputed the two scale intervals from the saved out-of-fold errors. It used 20,000 paired site-stratified participant resamples, Bonferroni-adjusted percentile bounds for eight comparisons, two seeds and two site traversal orders. The point estimates did not change. **The G12 finding was sensitive to the bootstrap implementation**: one setting gave an adjusted lower bound of −0.000239. **The D8 increase in prediction error remained supported**, with positive lower bounds in all four settings. These intervals are conditional on the fitted cross-validation models.
+
+The `bootstrap_seed` column of `paired_contrasts.tsv` reads 20261212, a label inherited from the first experiment's reporting helper. The run's plan and execution record specify 20261213. With sorted site order, that seed reproduces the archived intervals exactly.
+
+The emotion annotation features did not establish incremental predictive utility, and these development-cohort models do not establish clinical validity.

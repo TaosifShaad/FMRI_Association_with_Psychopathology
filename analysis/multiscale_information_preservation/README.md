@@ -1,15 +1,20 @@
 # Analysis stages
 
-The [root workflow](../../README.md) documents the acquisition and representation pipeline and the sequence of analysis steps. Study drivers retain the original estimators, backed by aggregate tables in the stage directories.
+Each stage directory contains its driver scripts, a README and the aggregate results reported in the study. The [root README](../../README.md) describes data acquisition, preprocessing and map generation. The [reproducibility guide](REPRODUCIBILITY.md) lists the authorized inputs and commands needed to rerun each stage.
 
-| Stage | Publication |
+| Stage | Cohort | Analysis |
+| --- | --- | --- |
+| [1. Representation audit](stage_1_representation_audit/README.md) | 60 | PSC-SD geometry and bitwise reproduction |
+| [2. Temporal-subset reliability](stage_2_reliability/README.md) | 60 and 389 | Within-session agreement, amplitude, variance and fidelity |
+| [3. Normalization](stage_3_normalization/README.md) | 60 | Baseline, boundary and normalization robustness |
+| [4. Spatial information](stage_4_spatial_information/README.md) | 60, 389 and 449 | Scale, fidelity, component and sampling summaries |
+| [5. Condition information](stage_5_condition_information/README.md) | 449 and 121 | Rest–Movie discrimination and locked held-out benchmark |
+| [6. Externalizing prediction](stage_6_clinical_information/README.md) | 449 and 425 | Movie PSC-SD and annotation-weighted multiscale prediction |
+| [7. Integrated evaluation](stage_7_integrated_evaluation/README.md) | All | Representation summaries and benchmark synthesis |
+
+| Shared module | Role |
 | --- | --- |
-| [1. Representation audit](stage_1_representation_audit/README.md) | Existing audit of production PSC-SD map geometry and reproduction |
-| [2. Reliability](stage_2_reliability/README.md) | Temporal-subset methods and 389-person confirmation, with preserved historical source checks |
-| [3. Normalization](stage_3_normalization/README.md) | Existing normalization diagnostics and robustness investigation |
-| [4. Spatial information](stage_4_spatial_information/README.md) | Completed spatial scale, fidelity, component and filtering/sampling summaries |
-| [5. Condition information](stage_5_condition_information/README.md) | Historical development results, verified atlas and shuffle correction (9894342), and locked benchmark (10188138) |
-| [6. Clinical information](stage_6_clinical_information/README.md) | Initial Movie PSC-SD experiment (10298902) and matched annotation-weighted experiment (10385840) |
-| [7. Integration](stage_7_integrated_evaluation/README.md) | Completed development integration (10111715) and final synthesis (10193801) |
+| [shared/atlas_indexing.py](shared/atlas_indexing.py) | Atlas row ordering and plan verification for Stages 5–7 |
+| [shared/reproduction_consolidation.py](shared/reproduction_consolidation.py) | Consolidation of the methodological Stage 1–3 runs |
 
-Several published drivers require authorized frozen inputs or exact historical reference bundles. The stage guides describe their prerequisites. Cohort identities, input images, feature matrices and predictions remain in the private analysis archives.
+[`config/`](config/) holds the cohort roster hashes and the diagnostic, normalization and simulation settings. Participant identities, images, feature matrices and predictions are not included.

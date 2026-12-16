@@ -1,30 +1,38 @@
 # Integrated evaluation
 
-The [integration driver](scripts/integrated_evaluation.py) writes the Stage 4 consolidation and integrated development evaluation. [Final synthesis](scripts/final_synthesis.py) combined those results with the verified locked HBN benchmark. The synthesis was an artifact-only analysis that used frozen study records. The two final multiscale clinical experiments were completed afterward and are documented in [Stage 6](../stage_6_clinical_information/).
+## Purpose
 
-| Cohort | Role |
+Combine the agreement, fidelity, retention, compactness and condition-discrimination results into one summary per representation, and integrate the locked held-out benchmark. The two externalizing experiments are reported in [Stage 6](../stage_6_clinical_information/README.md).
+
+## Required inputs
+
+The archived outputs of Stages 1–5, the locked benchmark run, the methodology freeze and the independence audit. The synthesis verifies their recorded checksums. [Required inputs](../REPRODUCIBILITY.md#required-external-inputs)
+
+## Execution
+
+[integrated_evaluation.py](scripts/integrated_evaluation.py) writes the development integration (`DEST7`) and the Stage 4 tables (`DEST4`). [final_synthesis.py](scripts/final_synthesis.py) then combines the accepted integration run with the locked benchmark (`DEST`). It reads only aggregate files, receipts and saved predictions. [Commands](../REPRODUCIBILITY.md#spatial-consolidation-and-integrated-synthesis)
+
+## Important parameters
+
+The integration recomputes paired accuracy from saved predictions with 20,000 bootstrap replicates and an independent seed. Results are reported separately for each dimension, with no composite score. Benchmark decisions use the 0.03 margin and Bonferroni adjustment across three primary contrasts.
+
+## Outputs
+
+| File | Contents |
 | --- | --- |
-| 60 | Methodological investigation |
-| 389 | Nonoverlapping temporal-subset agreement confirmation within the development cohort |
-| 449 | Condition-model development and initial externalizing analysis |
-| 425 | Matched subset for emotion-aware externalizing prediction |
-| 121 | Locked within-HBN condition benchmark |
+| [representation_summary.tsv](results/representation_summary.tsv) | All endpoints for each representation |
+| [representation_definitions.tsv](results/representation_definitions.tsv) | Definition, support and grid of each representation |
+| [reliability_and_fidelity_389.tsv](results/reliability_and_fidelity_389.tsv) | Agreement, retention and fidelity in the 389 confirmation participants |
+| [individual_differences.tsv](results/individual_differences.tsv) | Identification accuracy and between-participant variance retention |
+| [spatial_compactness.tsv](results/spatial_compactness.tsv) | Grid sizes, valid samples and model dimensionality |
+| [benchmark_summary.tsv](results/benchmark_summary.tsv) | Locked benchmark performance and comparisons |
+| [cohort_accounting.tsv](results/cohort_accounting.tsv) | Cohort sizes, sites, roles and roster hashes |
 
-The [final representation summary](results/final_scientific_synthesis_v01/10193801/final_representation_summary.tsv) integrates agreement, amplitude and variance retention, fidelity, identification within site, spatial compactness and matched-cohort condition discrimination. The [tables](results/final_scientific_synthesis_v01/10193801/tables/) retain their individual endpoints and uncertainty. The historical exploratory clinical summary in the synthesis reflects the prior retained models.
+## Results
 
-The two synthesis scripts require a local authorized replay root with completed Stage 1/2/3/5 outputs, the corrected analysis, the Stage 4 and 7 development archive, original benchmark output and audit/freeze records. The final driver checks the saved hashes of the archived protocols, reports, predictions, models and source implementations. The public aggregate subset is sufficient to read the results. Full archive replay still requires the external artifacts, including exact historical receipts. The final synthesis reads the locked driver from Stage 5 and the private benchmark outputs from their original Stage 7 location.
+| Representation | Signed-change agreement | Centered RMS retention | Between-participant variance retention | Locked paired ordering |
+| --- | ---: | ---: | ---: | ---: |
+| G0m | 0.622 | 1.000 | 1.000 | 0.909 |
+| D8 | 0.906 | 0.220 | 0.239 | 0.901 |
 
-## Execution with the historical inputs
-
-Set the archive path to the tree containing the accepted inputs. The integration outputs are useful for local inspection. The final synthesis uses the original accepted integration artifacts and exact receipts in the archive as its input.
-
-```bash
-export ANALYSIS=analysis/multiscale_information_preservation
-export ROOT="$PWD/local/authorized-study-archive"
-DEST4="$PWD/local/spatial-information" DEST7="$PWD/local/development-integration" \
-  python -B "$ANALYSIS/stage_7_integrated_evaluation/scripts/integrated_evaluation.py"
-DEST="$PWD/local/final-synthesis" \
-  python -B "$ANALYSIS/stage_7_integrated_evaluation/scripts/final_synthesis.py"
-```
-
-The final output includes `final_representation_summary.tsv`, `final_benchmark_summary.tsv`, and `tables/` and `figures/`.
+Coarser representations were more reliable within participants but retained less amplitude and between-participant variance. Condition information remained high in held-out participants, but **held-out noninferiority to G0m was not established**. D8 uses 14,812 grid samples, compared with 902,629 for the native grid, a 60.94-fold reduction in sample count.

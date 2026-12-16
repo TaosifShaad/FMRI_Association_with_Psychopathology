@@ -1,29 +1,28 @@
 # Normalization and robustness
 
-The original diagnostics cover extreme values, low baselines and boundary effects.
-The robustness study compares normalization estimators and simulations. The
-diagnostics retained Category A with unresolved B evidence. The normalization
-study retained formal Outcome C with mixed interpretation. Excluding S4 from the
-simulation bias check was a post-result decision. The simulation did not produce
-near-zero or nonpositive baselines. Increased numerical reliability alone does
-not establish biological accuracy.
+## Purpose
 
-The historical drivers require the authorized Stage 2 inputs and verification
-evidence. Set `STAGE2_RESULT` to the local feasibility products and
-`STAGE3_DIAG_RESULT` to the local diagnostics products for the normalization
-driver. The parameter snapshots preserve the saved diagnostic and simulation
-settings. The archived [normalization decision](results/normalization_robustness_v01/9335501/normalization_decision.json) and [boundary comparison](results/normalization_robustness_v01/9335501/boundary_normalization_comparison.tsv) report the applied rules and aggregate diagnostics.
+Assess how low baselines, extreme voxels, mask boundaries and normalization choices affect agreement and simulated accuracy in the 60-participant methodological cohort.
 
-## Execution with the historical inputs
+## Required inputs
 
-Use [Stage 2's replay environment](../stage_2_reliability/README.md#methodological-feasibility-replay) including the exact preprocessing implementation. The first driver requires the completed methodological feasibility output. The second also consumes the diagnostics output. Use different numeric identifiers for fresh runs.
+The completed methodological feasibility run, the original Stage 2 preprocessing module, and the diagnostic and simulation settings in [`config/`](../config/). [Required inputs](../REPRODUCIBILITY.md#required-external-inputs)
 
-```bash
-export ANALYSIS=analysis/multiscale_information_preservation
-export STAGE2_RESULT="$PWD/$ANALYSIS/stage_2_reliability/results/reconfiguration_feasibility_v01/1001"
-HBN_RUN_ID=1002 python -B "$ANALYSIS/stage_3_normalization/scripts/reconfiguration_diagnostics.py"
-export STAGE3_DIAG_RESULT="$PWD/$ANALYSIS/stage_3_normalization/results/reconfiguration_diagnostics_v01/1002"
-HBN_RUN_ID=1003 python -B "$ANALYSIS/stage_3_normalization/scripts/normalization_robustness.py"
-```
+## Execution
 
-The [diagnostics driver](scripts/reconfiguration_diagnostics.py) writes `diagnostic_decision.json` and `spatial_scale_reliability.tsv` under the diagnostics result directory. The [robustness driver](scripts/normalization_robustness.py) writes `normalization_decision.json` and `simulation_accuracy.tsv` to `results/normalization_robustness_v01/1003/`. Those outputs feed spatial consolidation.
+Run the diagnostics and then the robustness driver. Both require `EXPERIMENT_NAME`, `HBN_RUN_ID` and `STAGE2_RESULT`. The robustness driver also requires `STAGE3_DIAG_RESULT`. [Commands](../REPRODUCIBILITY.md#methodological-stages-13-60-participants)
+
+## Important parameters
+
+The real-data and simulation settings are stored in [normalization_diagnostics.json](../config/normalization_diagnostics.json), [normalization_robustness.json](../config/normalization_robustness.json) and [normalization_simulation.json](../config/normalization_simulation.json). The decision rules combine production-map stability, real-data reliability and simulation accuracy. They are recorded in the decision file.
+
+## Outputs
+
+| File | Contents |
+| --- | --- |
+| [normalization_decision.json](results/normalization_decision.json) | Decision rules, evidence and supported outcome |
+| [boundary_normalization_comparison.tsv](results/boundary_normalization_comparison.tsv) | Agreement by normalization estimator and boundary distance |
+
+## Results
+
+The normalization study supported Outcome C. Fine-scale structure was only moderately reliable but reproducible, and smoothing reduced fine-scale recovery in simulations. No normalization estimator passed all simulation criteria. The production PSC-SD maps were therefore retained. Excluding simulation S4 from the oracle-bias check was decided after results were observed. Higher numerical reliability alone does not establish biological accuracy.
