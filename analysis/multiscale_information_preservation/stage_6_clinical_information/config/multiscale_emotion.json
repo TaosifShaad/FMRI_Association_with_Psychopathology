@@ -1,0 +1,51 @@
+{
+  "experiment": "emotion_preservation_exp",
+  "title": "Multiscale emotion-associated information preservation (final bounded extension)",
+  "status": "Analysis plan fixed before full execution (2026-12-13); exploratory development-cohort analysis; not confirmatory; no reserve access",
+  "cohort": {
+    "name": "maxavail_425",
+    "definition": "frozen development 449 with COMPLETE Positive and Negative W2 maps (production job 8855623)",
+    "n": 425,
+    "roster_sha256": "62a610eb0d1f71de4ac2cde29e321c3391b135f946c0dce5971e1590cdf43679",
+    "outer_fold_sizes": [87, 86, 89, 84, 79]
+  },
+  "maps": {
+    "movie": "processed/variability_sd/sub-*/movie_sd.nii.gz",
+    "positive": "processed/emotion_aware/w2_rms_v01/sub-*/positive_rms.nii.gz",
+    "negative": "processed/emotion_aware/w2_rms_v01/sub-*/negative_rms.nii.gz",
+    "mask": "processed/variability_sd/sub-*/shared_mask.nii.gz"
+  },
+  "support_rule": "M* = shared mask AND (all three maps finite and > 0); Gaussian filtering uses M*; common support C = M* AND kernel mass >= 0.5 at G2,G4,G6,G8,G9,G12. If M* equals the shared mask for every participant, C equals the Stage 5B common support.",
+  "representations": ["G0", "G0m", "G4", "G8", "G12", "D8"],
+  "regional_features": "63 Harvard-Oxford regions, region-major [mean, RMS]; native >= 1 valid voxel (historical); D8 >= 3 valid sampled points and >= 50% lattice coverage; G12|D8avail diagnostic = G12 cells masked where the same image's D8 cell is unavailable",
+  "experiment_A": {
+    "labels": "per participant two rows: Negative map (label 0) and Positive map (label 1); both rows always in the same fold",
+    "A1_technical": "per-map annotation/design features: Kish ESS, retained weight fraction, episode count, maximum episode share, weighted temporal centroid (s) and weighted temporal SD (s) over retained frames; training median imputation + scaling; L2 logistic regression",
+    "A2_nonspatial": "13 whole-image intensity statistics + 32-bin histogram with training-derived equal-probability edges (Stage 5A definitions) on each representation's valid values; prep_tab; L2 logistic regression",
+    "A3_anatomical": "126 regional features per map -> training median imputation + scaling -> full-SVD PCA fixed 8 components -> training score standardization -> L2 logistic regression (PRIMARY)",
+    "A4_fusion": "[prep_tab(A1 + A2 features), standardized A3 PCA(8) scores] -> L2 logistic regression",
+    "C_grid": [0.01, 0.1, 1, 10],
+    "selection": "pooled inner-validation paired ranking loss softplus(-(z_pos - z_neg)); ties (rounded 1e-10) -> smaller C",
+    "classifier": "sklearn LogisticRegression lbfgs, max_iter 10000, tol 1e-6, intercept",
+    "primary_metric": "paired ordering accuracy: fraction of participants with z_pos > z_neg, ties 0.5; chance 0.5",
+    "other_metrics": ["paired ranking loss", "AUROC", "balanced accuracy at logit 0", "site-specific"],
+    "baseline_test": "G0m A3 paired-label permutation test: 200 permutations (seed 20261214), each participant's labels swapped with probability 0.5, full nested refit of the logistic models including C selection on frozen folds (PCA is label-independent and reused); p = (1 + #null >= observed)/(B + 1)",
+    "principal_contrast": "A3 paired ordering accuracy G12 - G0m",
+    "secondary_contrasts": [["G0m", "G0"], ["G4", "G0m"], ["G8", "G0m"], ["D8", "G0m"], ["D8", "G12"]],
+    "d8_decomposition": "A3: D8 - G12 = [D8 - G12|D8avail] + [G12|D8avail - G12] (diagnostic, nominal)",
+    "weak_baseline_rule": "if the G0m A3 permutation p >= 0.05 or the G0m bootstrap 95% CI includes 0.5, baseline discrimination is classed weak and cross-scale preservation is not interpreted"
+  },
+  "experiment_B": {
+    "reference": "E9 DEM7 (job 9031106): S_M + P + N regional features (378) -> training median imputation + scaling -> full-SVD PCA, components tuned in [8,16,24,32,64] (<= training rank) jointly with alpha in [0.01,0.1,1,10,100,1000,3000,10000] (40 candidates) -> Ridge on [unstandardized first-n PCA scores, raw sex (Female 0, Male 1)] with unpenalized intercept (demographic_regression.ridge_path); pooled inner squared error, earliest candidate on ties; outer refit at the selected width",
+    "configurations": ["sex_only (DEM2: Ridge on raw sex, 8-alpha grid)", "movie_sex (E0 DEM7, S_M only)", "emotion_sex (E9 DEM7, S_M+P+N)"],
+    "implementation": "demographic_regression.fit_models imported unmodified with a data shim exposing x, y, ids, splits",
+    "main_contrasts": [["emotion_sex G12", "emotion_sex G0m"], ["emotion_sex D8", "emotion_sex G0m"], ["emotion_sex R", "movie_sex R for each of the six representations"]],
+    "adjustment": "Bonferroni over the 8 main contrasts (reported separately from nominal)",
+    "incremental": "each imaging configuration minus sex_only (nominal)",
+    "diagnostic": "emotion_sex G12|D8avail (for the D8 - G12 regional-availability distinction)"
+  },
+  "bootstrap": {"replicates": 20000, "seed": 20261213, "scheme": "site-stratified participant resampling", "ci": "two-sided 95% percentile (linear)"},
+  "reproduction_tolerance": {"features_max_abs": 1e-12, "predictions_max_abs": 1e-8, "metrics_max_abs": 1e-10},
+  "integrated": "Stage 7B final_representation_summary.tsv values + Rest-Movie paired accuracy restricted to the 425 from Stage 5B 9852405 out-of-fold predictions (imaging_only, selected; descriptive, no refit) + new endpoints",
+  "smoke": "SMOKE=k keeps the first k participants per site; bootstrap 500; permutations 20; file-feature E9 DEM7 reproduction always on all 425"
+}
