@@ -224,8 +224,9 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Local research inputs and generated outputs
-/data/*
-!/data/README.md
+/data/**/sub-*/
+/data/HBN_fMRIPrep-Func/
+/data/**/.datalad/
 /processed/
 /metadata/
 /private/

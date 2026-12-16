@@ -73,9 +73,9 @@ datalad get sub-*/ses-1/func/*_task-movieTP_space-MNI152NLin6Asym_res-2_desc-pre
 
 Replace `desc-preproc_bold.nii.gz` with `desc-brain_mask.nii.gz` to get the masks. For the confounds, use `*_task-<task>_desc-confounds_timeseries.tsv`. Some participants have only acquisition variants (`_acq-VARIANT…`). Section 5 builds the exact per-participant file list.
 
-Each BOLD file is about 0.7–1.05 GB, and the full set of pairs takes about 1.52 TiB. The externalizing scores and demographics come from the HBN phenotypic data, which HBN distributes separately under its own access terms.
+Each BOLD file is about 0.7–1.05 GB, and the full set of pairs takes about 1.52 TiB.
 
-Clinical data used in the prediction experiments (target `externalizing_mcelroy_harmonized_all_samples`, with age and sex) are in [study-HBN_desc-participants.tsv](data/HBN_BIDS/study-HBN_desc-participants.tsv), an unmodified copy of the file from RBC [`HBN_BIDS`](https://github.com/ReproBrainChart/HBN_BIDS) at commit `053dfef3ec6179298ed3bbf39b54f8ec360df0d7` (Healthy Brain Network; Reproducible Brain Charts), redistributed under the dataset's CC BY-NC-SA licence for non-commercial use with attribution.
+Externalizing scores (`externalizing_mcelroy_harmonized_all_samples`), age and sex for the prediction experiments come from the RBC `HBN_BIDS` participants table: [study-HBN_desc-participants.tsv](data/HBN_BIDS/study-HBN_desc-participants.tsv), with its data dictionary [study-HBN_desc-participants.json](data/HBN_BIDS/study-HBN_desc-participants.json). Both are unmodified copies from [`HBN_BIDS`](https://github.com/ReproBrainChart/HBN_BIDS) at commit `053dfef3ec6179298ed3bbf39b54f8ec360df0d7` (Healthy Brain Network; Reproducible Brain Charts), redistributed under the dataset's CC BY-NC-SA licence for non-commercial use with attribution.
 
 **Licence and citation.** HBN data are distributed under CC BY 4.0, but some participants' data are under CC BY-NC-SA, which excludes commercial use. RBC's `HBN_BIDS` dataset declares CC BY-NC-SA. Follow the HBN and RBC terms and cite:
 
