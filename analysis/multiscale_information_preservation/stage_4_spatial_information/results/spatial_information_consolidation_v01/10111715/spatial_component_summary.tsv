@@ -1,0 +1,55 @@
+component	quantity	value	cohort	source_id	note
+identity	reconstruction F + M + B = G0m, max abs error (float64)	2.8421709430404014e-14	449	S5B_DECOMP	exact telescoping identity; components are NOT orthogonal
+identity	prefilter exact match (all participants)	1.0	449	S5B_DECOMP	fraction of participants
+F	within_signed_agreement	0.57306264	389	S2B_INTEGRATION	
+F	across_voxel_signed_agreement	0.43259624	389	S2B_INTEGRATION	
+F	regional_signed_agreement	0.88775832	389	S2B_INTEGRATION	
+F	signed_rms_retention	0.75034618	389	S2B_INTEGRATION	RMS ratios are relative amplitudes, not additive fractions
+F	between_person_variance_retention	0.47525963	389	S2B_INTEGRATION	
+F	normalized_disagreement	0.38166628	389	S2B_INTEGRATION	
+F	opposite_subset_fidelity	0.8205897	389	S2B_INTEGRATION	
+F	paired_accuracy_matched389	0.8277635	389	S2B_INTEGRATION	
+F	paired_accuracy_449	0.81959911	449	S2B_INTEGRATION	
+F	identification_gap	0.64291529	389	S2B_INTEGRATION	
+F	corrected regional fidelity (rest)	0.2477452418466989	449	COR_REGFID	
+F	corrected regional fidelity (movie)	0.2546078068238766	449	COR_REGFID	
+F	corrected regional fidelity (movie_minus_rest)	0.2016277764041388	449	COR_REGFID	
+M	within_signed_agreement	0.74931471	389	S2B_INTEGRATION	
+M	across_voxel_signed_agreement	0.62897484	389	S2B_INTEGRATION	
+M	regional_signed_agreement	0.90129344	389	S2B_INTEGRATION	
+M	signed_rms_retention	0.2474447	389	S2B_INTEGRATION	RMS ratios are relative amplitudes, not additive fractions
+M	between_person_variance_retention	0.061099797	389	S2B_INTEGRATION	
+M	normalized_disagreement	0.19954134	389	S2B_INTEGRATION	
+M	opposite_subset_fidelity	0.71700264	389	S2B_INTEGRATION	
+M	paired_accuracy_matched389	0.88174807	389	S2B_INTEGRATION	
+M	paired_accuracy_449	0.88418708	449	S2B_INTEGRATION	
+M	identification_gap	0.77343002	389	S2B_INTEGRATION	
+M	corrected regional fidelity (rest)	0.4230463289353113	449	COR_REGFID	
+M	corrected regional fidelity (movie)	0.4257751325418361	449	COR_REGFID	
+M	corrected regional fidelity (movie_minus_rest)	0.4586353295592436	449	COR_REGFID	
+B (= G8)	within_signed_agreement	0.87259319	389	S2B_INTEGRATION	
+B (= G8)	across_voxel_signed_agreement	0.89123681	389	S2B_INTEGRATION	
+B (= G8)	regional_signed_agreement	0.93760287	389	S2B_INTEGRATION	
+B (= G8)	signed_rms_retention	0.27555529	389	S2B_INTEGRATION	RMS ratios are relative amplitudes, not additive fractions
+B (= G8)	between_person_variance_retention	0.24708261	389	S2B_INTEGRATION	
+B (= G8)	normalized_disagreement	0.058466463	389	S2B_INTEGRATION	
+B (= G8)	opposite_subset_fidelity	0.41225485	389	S2B_INTEGRATION	
+B (= G8)	paired_accuracy_matched389	0.9151671	389	S2B_INTEGRATION	
+B (= G8)	paired_accuracy_449	0.92427617	449	S2B_INTEGRATION	
+B (= G8)	identification_gap	0.80565331	389	S2B_INTEGRATION	
+B (= G8)	corrected regional fidelity (rest)	0.9841779039583824	449	COR_REGFID	
+B (= G8)	corrected regional fidelity (movie)	0.9839659847789678	449	COR_REGFID	
+B (= G8)	corrected regional fidelity (movie_minus_rest)	0.961735053379569	449	COR_REGFID	
+F - G0m	SC1 paired accuracy difference [adj CI -0.1158, -0.0200]	-0.066815144766147	449	S5B_COMP	nan
+M - G0m	SC2 paired accuracy difference [adj CI -0.0379, 0.0356]	-0.0022271714922049	449	S5B_COMP	nan
+B - G0m	SC3 paired accuracy difference [adj CI 0.0022, 0.0757]	0.0378619153674832	449	S5B_COMP	B reuses G8 predictions; B−G0m duplicates G8−G0m (not independent evidence)
+F - M	SC4 paired accuracy difference [adj CI -0.1114, -0.0186]	-0.064587973273942	449	S5B_COMP	nan
+F - B	SC5 paired accuracy difference [adj CI -0.1559, -0.0535]	-0.1046770601336303	449	S5B_COMP	B reuses G8 predictions; B−G0m duplicates G8−G0m (not independent evidence)
+M - B	SC6 paired accuracy difference [adj CI -0.0802, -0.0022]	-0.0400890868596882	449	S5B_COMP	B reuses G8 predictions; B−G0m duplicates G8−G0m (not independent evidence)
+historical H1	within-participant Spearman (60, telescoping diagnostics)	0.513604	60	H4_COMPONENTS	relative amplitude 0.203
+historical H2	within-participant Spearman (60, telescoping diagnostics)	0.610182	60	H4_COMPONENTS	relative amplitude 0.550
+historical H3	within-participant Spearman (60, telescoping diagnostics)	0.752699	60	H4_COMPONENTS	relative amplitude 0.167
+historical H4	within-participant Spearman (60, telescoping diagnostics)	0.794725	60	H4_COMPONENTS	relative amplitude 0.087
+historical H5	within-participant Spearman (60, telescoping diagnostics)	0.894742	60	H4_COMPONENTS	relative amplitude 0.280
+historical fine_D_minus_L4	within-participant Spearman (60, telescoping diagnostics)	0.585968	60	H4_COMPONENTS	relative amplitude 0.740
+historical broad_L4	within-participant Spearman (60, telescoping diagnostics)	0.815333	60	H4_COMPONENTS	relative amplitude 0.446

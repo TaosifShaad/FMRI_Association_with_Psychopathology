@@ -1,0 +1,8 @@
+representation	grid	full_grid_samples	full_grid_reduction_vs_native	benchmark_valid_samples_median	valid_support_reduction_vs_G0_median	model_input_features	classifier_dimensionality	raw_float32_bytes_per_image_median
+G0	91x109x91	902629.0	1.0	247828.0	1.0	216281	64	991312.0
+G0m	91x109x91	902629.0	1.0	242796.0	1.021	214151	64	971184.0
+G4	91x109x91	902629.0	1.0	242796.0	1.021	214151	64	971184.0
+G8/B	91x109x91	902629.0	1.0	242796.0	1.021	214151	64	971184.0
+G12	91x109x91	902629.0	1.0	242796.0	1.021	214151	64	971184.0
+D8	23x28x23	14812.0	60.939	3805.0	65.132	3343	64	15220.0
+A4	63 atlas regions			63.0		126	126	1008.0

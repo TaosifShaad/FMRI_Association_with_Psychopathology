@@ -1,0 +1,138 @@
+representation	target	comparison	measure	value	centered_rms_ratio	nrmse	support_median	source_id	caveat
+G0m	rest	native_common_support	voxel Pearson (median)	1.0	1.0	0.0	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G0m	movie	native_common_support	voxel Pearson (median)	1.0	1.0	0.0	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G2	rest	native_common_support	voxel Pearson (median)	0.99445856	0.93402999	0.086442525	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G2	movie	native_common_support	voxel Pearson (median)	0.99452959	0.93444601	0.08553162	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G4	rest	native_common_support	voxel Pearson (median)	0.89521902	0.74660764	0.33443582	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G4	movie	native_common_support	voxel Pearson (median)	0.89590282	0.74610538	0.33294134	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G6	rest	native_common_support	voxel Pearson (median)	0.82505785	0.65288831	0.4209162	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G6	movie	native_common_support	voxel Pearson (median)	0.82557978	0.65131542	0.41919452	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G8	rest	native_common_support	voxel Pearson (median)	0.77129052	0.58436058	0.47167308	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G8	movie	native_common_support	voxel Pearson (median)	0.77157731	0.58362288	0.47055771	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G9	rest	native_common_support	voxel Pearson (median)	0.74828158	0.5563184	0.49085033	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G9	movie	native_common_support	voxel Pearson (median)	0.74830813	0.55469333	0.49075486	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G12	rest	native_common_support	voxel Pearson (median)	0.68869835	0.49010598	0.5336249	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G12	movie	native_common_support	voxel Pearson (median)	0.68808232	0.48635638	0.53426782	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+F	rest	native_common_support	voxel Pearson (median)	0.70653787	0.46927539	0.88382887	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+F	movie	native_common_support	voxel Pearson (median)	0.70744717	0.46865672	0.88329962	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+M	rest	native_common_support	voxel Pearson (median)	0.81650926	0.26643387	0.90088217	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+M	movie	native_common_support	voxel Pearson (median)	0.81973101	0.26721271	0.9011334	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D4	rest	direct_sampled_coordinates	voxel Pearson (median)	0.82752498	0.65664569	0.4177555	30565.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D4	movie	direct_sampled_coordinates	voxel Pearson (median)	0.82739101	0.65448041	0.41633508	30565.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D4	rest	reconstructed_native_grid	voxel Pearson (median)	0.76855698	0.58350696	0.48200797	247176.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D4	movie	reconstructed_native_grid	voxel Pearson (median)	0.76885696	0.58159991	0.48056137	247176.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D6	rest	direct_sampled_coordinates	voxel Pearson (median)	0.74602343	0.5527142	0.49314522	9046.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D6	movie	direct_sampled_coordinates	voxel Pearson (median)	0.74826676	0.55257324	0.48786787	9046.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D6	rest	reconstructed_native_grid	voxel Pearson (median)	0.6970892	0.52520814	0.51823172	240955.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D6	movie	reconstructed_native_grid	voxel Pearson (median)	0.69729035	0.52233764	0.5177772	240955.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	rest	direct_sampled_coordinates	voxel Pearson (median)	0.69909413	0.50754987	0.52205091	3827.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	movie	direct_sampled_coordinates	voxel Pearson (median)	0.69746961	0.49998977	0.52035111	3827.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	rest	reconstructed_native_grid	voxel Pearson (median)	0.61834058	0.4444513	0.57190763	242105.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	movie	reconstructed_native_grid	voxel Pearson (median)	0.61890218	0.43892682	0.57124824	242105.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G0m	movie_minus_rest	native_common_support	voxel Pearson (median)	1.0	1.0	0.0	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G2	movie_minus_rest	native_common_support	voxel Pearson (median)	0.99034094	0.83868721	0.20504847	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G4	movie_minus_rest	native_common_support	voxel Pearson (median)	0.72428252	0.44968583	0.73981822	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G6	movie_minus_rest	native_common_support	voxel Pearson (median)	0.54496589	0.34206062	0.85812041	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G8	movie_minus_rest	native_common_support	voxel Pearson (median)	0.45341878	0.28519726	0.90381394	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G9	movie_minus_rest	native_common_support	voxel Pearson (median)	0.42153617	0.26392077	0.91676132	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G12	movie_minus_rest	native_common_support	voxel Pearson (median)	0.35588659	0.21980848	0.94013484	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+F	movie_minus_rest	native_common_support	voxel Pearson (median)	0.9081589	0.74387765	0.456825	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+M	movie_minus_rest	native_common_support	voxel Pearson (median)	0.78722101	0.24870996	0.82160108	244494.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D4	movie_minus_rest	direct_sampled_coordinates	voxel Pearson (median)	0.54709422	0.34616994	0.8592074	30565.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D6	movie_minus_rest	direct_sampled_coordinates	voxel Pearson (median)	0.42519505	0.26477307	0.9159608	9046.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	movie_minus_rest	direct_sampled_coordinates	voxel Pearson (median)	0.36590748	0.23038423	0.93669961	3827.0	S5B_FIDELITY	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G0m	rest	native_common_support	corrected regional-mean Pearson (median)	1.0	1.0		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G0m	movie	native_common_support	corrected regional-mean Pearson (median)	1.0	1.0		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G0m	movie_minus_rest	native_common_support	corrected regional-mean Pearson (median)	1.0	1.0		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G2	rest	native_common_support	corrected regional-mean Pearson (median)	0.999902016363255	0.9934435479284504		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G2	movie	native_common_support	corrected regional-mean Pearson (median)	0.9998965770702928	0.9936292729454244		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G2	movie_minus_rest	native_common_support	corrected regional-mean Pearson (median)	0.9996532006569816	0.8426123112835486		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G4	rest	native_common_support	corrected regional-mean Pearson (median)	0.9974715856380072	0.9840368107604748		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G4	movie	native_common_support	corrected regional-mean Pearson (median)	0.9973526131414936	0.984858352898869		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G4	movie_minus_rest	native_common_support	corrected regional-mean Pearson (median)	0.992153112400081	0.4924134243308082		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G6	rest	native_common_support	corrected regional-mean Pearson (median)	0.9923662970816592	0.9872322707837514		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G6	movie	native_common_support	corrected regional-mean Pearson (median)	0.9921921400442776	0.9878149749753706		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G6	movie_minus_rest	native_common_support	corrected regional-mean Pearson (median)	0.9792928422243922	0.3926333929235343		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G8	rest	native_common_support	corrected regional-mean Pearson (median)	0.9841779039583824	0.9936055441437928		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G8	movie	native_common_support	corrected regional-mean Pearson (median)	0.9839659847789678	0.9937347476584848		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G8	movie_minus_rest	native_common_support	corrected regional-mean Pearson (median)	0.961735053379569	0.344805263130078		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G9	rest	native_common_support	corrected regional-mean Pearson (median)	0.979300317518957	0.9975015228035358		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G9	movie	native_common_support	corrected regional-mean Pearson (median)	0.978826914365498	0.997632784523299		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G9	movie_minus_rest	native_common_support	corrected regional-mean Pearson (median)	0.952220094149888	0.3325835102967238		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G12	rest	native_common_support	corrected regional-mean Pearson (median)	0.9607549536842666	1.0096827409739642		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G12	movie	native_common_support	corrected regional-mean Pearson (median)	0.9606037725967104	1.0095281572551948		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G12	movie_minus_rest	native_common_support	corrected regional-mean Pearson (median)	0.9187753408833544	0.2979021527928793		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+F	rest	native_common_support	corrected regional-mean Pearson (median)	0.2477452418466989	0.2107398735255366		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+F	movie	native_common_support	corrected regional-mean Pearson (median)	0.2546078068238766	0.2059372785214046		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+F	movie_minus_rest	native_common_support	corrected regional-mean Pearson (median)	0.2016277764041388	0.7367993293612161		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+M	rest	native_common_support	corrected regional-mean Pearson (median)	0.4230463289353113	0.153162941244873		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+M	movie	native_common_support	corrected regional-mean Pearson (median)	0.4257751325418361	0.1522649014215416		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+M	movie_minus_rest	native_common_support	corrected regional-mean Pearson (median)	0.4586353295592436	0.271030704130233		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D4	rest	direct_sampled_coordinates	corrected regional-mean Pearson (median)	0.9906586719970004	0.99428856302136		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D4	movie	direct_sampled_coordinates	corrected regional-mean Pearson (median)	0.9902145117688208	0.9938223538014388		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D4	movie_minus_rest	direct_sampled_coordinates	corrected regional-mean Pearson (median)	0.927935157002974	0.4150849621530864		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D6	rest	direct_sampled_coordinates	corrected regional-mean Pearson (median)	0.9662304593284988	1.0108911796614215		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D6	movie	direct_sampled_coordinates	corrected regional-mean Pearson (median)	0.965427417605532	1.0122491186015017		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D6	movie_minus_rest	direct_sampled_coordinates	corrected regional-mean Pearson (median)	0.7792891587083114	0.3728003377309629		63.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	rest	direct_sampled_coordinates	corrected regional-mean Pearson (median)	0.9472194518492056	1.05257128967144		60.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	movie	direct_sampled_coordinates	corrected regional-mean Pearson (median)	0.9446245959140556	1.0492801639430374		60.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	movie_minus_rest	direct_sampled_coordinates	corrected regional-mean Pearson (median)	0.6406255360133959	0.3700081059686294		60.0	COR_REGFID	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	movie	opposite temporal subset (389)	processed_vs_processed_pearson	0.99844373				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	movie	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.69298868				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	movie	opposite temporal subset (389)	original_vs_original_pearson	0.98260519				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	rest	opposite temporal subset (389)	processed_vs_processed_pearson	0.99849036				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	rest	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.69535139				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	rest	opposite temporal subset (389)	original_vs_original_pearson	0.98293016				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	signed	opposite temporal subset (389)	processed_vs_processed_pearson	0.94744108				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	signed	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.32937557				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+D8	signed	opposite temporal subset (389)	original_vs_original_pearson	0.90858373				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+F	movie	opposite temporal subset (389)	processed_vs_processed_pearson	0.95011465				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+F	movie	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.67979415				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+F	movie	opposite temporal subset (389)	original_vs_original_pearson	0.98212358				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+F	rest	opposite temporal subset (389)	processed_vs_processed_pearson	0.95201754				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+F	rest	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.67922299				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+F	rest	opposite temporal subset (389)	original_vs_original_pearson	0.98304122				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+F	signed	opposite temporal subset (389)	processed_vs_processed_pearson	0.90061735				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+F	signed	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.8205897				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+F	signed	opposite temporal subset (389)	original_vs_original_pearson	0.91040358				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G12	movie	opposite temporal subset (389)	processed_vs_processed_pearson	0.99845907				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G12	movie	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.68437236				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G12	movie	opposite temporal subset (389)	original_vs_original_pearson	0.98212358				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G12	rest	opposite temporal subset (389)	processed_vs_processed_pearson	0.99847211				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G12	rest	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.68452502				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G12	rest	opposite temporal subset (389)	original_vs_original_pearson	0.98304122				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G12	signed	opposite temporal subset (389)	processed_vs_processed_pearson	0.94747491				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G12	signed	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.32223359				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G12	signed	opposite temporal subset (389)	original_vs_original_pearson	0.91040358				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G4	movie	opposite temporal subset (389)	processed_vs_processed_pearson	0.99562686				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G4	movie	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.8877387				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G4	movie	opposite temporal subset (389)	original_vs_original_pearson	0.98212358				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G4	rest	opposite temporal subset (389)	processed_vs_processed_pearson	0.99574126				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G4	rest	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.88741597				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G4	rest	opposite temporal subset (389)	original_vs_original_pearson	0.98304122				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G4	signed	opposite temporal subset (389)	processed_vs_processed_pearson	0.92915077				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G4	signed	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.66165912				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G4	signed	opposite temporal subset (389)	original_vs_original_pearson	0.91040358				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G8	movie	opposite temporal subset (389)	processed_vs_processed_pearson	0.99792327				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G8	movie	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.76688852				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G8	movie	opposite temporal subset (389)	original_vs_original_pearson	0.98212358				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G8	rest	opposite temporal subset (389)	processed_vs_processed_pearson	0.99797051				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G8	rest	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.76692417				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G8	rest	opposite temporal subset (389)	original_vs_original_pearson	0.98304122				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G8	signed	opposite temporal subset (389)	processed_vs_processed_pearson	0.94145193				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G8	signed	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.41225485				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+G8	signed	opposite temporal subset (389)	original_vs_original_pearson	0.91040358				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+M	movie	opposite temporal subset (389)	processed_vs_processed_pearson	0.98631287				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+M	movie	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.80478748				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+M	movie	opposite temporal subset (389)	original_vs_original_pearson	0.98212358				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+M	rest	opposite temporal subset (389)	processed_vs_processed_pearson	0.98658277				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+M	rest	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.80213884				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+M	rest	opposite temporal subset (389)	original_vs_original_pearson	0.98304122				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+M	signed	opposite temporal subset (389)	processed_vs_processed_pearson	0.91841155				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+M	signed	opposite temporal subset (389)	processed_vs_original_opposite_pearson	0.71700264				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+M	signed	opposite temporal subset (389)	original_vs_original_pearson	0.91040358				S2B_OPPOSITE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+historical N1 FWHM 0	signed	opposite subset (60)	processed vs original opposite Pearson	0.919495				H4_SCALE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+historical N1 FWHM 2	signed	opposite subset (60)	processed vs original opposite Pearson	0.914897				H4_SCALE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+historical N1 FWHM 4	signed	opposite subset (60)	processed vs original opposite Pearson	0.678036				H4_SCALE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+historical N1 FWHM 6	signed	opposite subset (60)	processed vs original opposite Pearson	0.506425				H4_SCALE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable
+historical N1 FWHM 8	signed	opposite subset (60)	processed vs original opposite Pearson	0.41321				H4_SCALE	fidelity to G0m is not biological ground truth; comparison types are not interchangeable

@@ -1,0 +1,24 @@
+representation	family	definition	support	grid_shape
+G0	original	production PSC-SD map on the full shared mask (minus invalid subset voxels)	shared mask	91x109x91
+G0m	original (matched support)	G0 restricted to common support C (shared mask AND kernel mass >= 0.5 at all scales)	C	91x109x91
+G2	Gaussian	mask-aware Gaussian FWHM 2 mm on C	C	91x109x91
+G4	Gaussian	mask-aware Gaussian FWHM 4 mm on C	C	91x109x91
+G6	Gaussian	mask-aware Gaussian FWHM 6 mm on C	C	91x109x91
+G8	Gaussian	mask-aware Gaussian FWHM 8 mm on C	C	91x109x91
+G9	Gaussian	mask-aware Gaussian FWHM 9 mm on C	C	91x109x91
+G12	Gaussian	mask-aware Gaussian FWHM 12 mm on C	C	91x109x91
+D4	downsampled	G6 sampled at C[::2,::2,::2], 4 mm grid	C[::2]	46x55x46
+D6	downsampled	G9 sampled at C[::3,::3,::3], 6 mm grid	C[::3]	31x37x31
+D8	downsampled	G12 sampled at C[::4,::4,::4], 8 mm grid	C[::4]	23x28x23
+F	component	fine component F = G0m - G4	C	91x109x91
+M	component	middle component M = G4 - G8	C	91x109x91
+B	component	broad component B = G8 (alias; F + M + B = G0m)	C	91x109x91
+A4	anatomical (corrected)	63 Harvard-Oxford regional summaries, C-order atlas (corrected 9894342)	atlas regions	-
+A6	anatomical shuffle control	within-stratum voxel shuffling control (3 seeds), corrected strata	atlas strata	-
+A1	global summary	Stage 5A A1 global/nonspatial summary features	-	-
+A3b	global summary	Stage 5A A3b summary features	-	-
+A7	technical	Stage 5A A7 technical/nuisance features	-	-
+A8	anatomical + technical	Stage 5A A8 (corrected regional + technical)	atlas regions	-
+A9	summary + technical	Stage 5A A9	-	-
+A10a	alternative image family	Stage 5A A10a (alternative derived maps)	-	-
+A10b	alternative image family	Stage 5A A10b (alternative derived maps)	-	-

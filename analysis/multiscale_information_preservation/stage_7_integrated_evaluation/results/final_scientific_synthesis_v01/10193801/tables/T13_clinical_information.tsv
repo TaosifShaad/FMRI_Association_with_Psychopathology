@@ -1,0 +1,10 @@
+model_id	target	cohort	n	r2	mse	mae	status	demographic_adjustment
+externalizing/emotion_movie_sex	externalizing	maxavail_425	425	0.0528	0.8853	0.7257	Exploratory candidate (demographic-augmented); not promoted.	yes
+externalizing/movie_pscsd_sex	externalizing	maxavail_449	449	0.0425	0.906	0.7402	Exploratory candidate (demographic-augmented); not promoted.	yes
+externalizing/movie_pscsd_standardized_pca	externalizing	full449	449	0.0315	0.9164	0.7477	Established architecture-matched reference control (Connectivity Stage B).	no
+internalizing/signed_gradient_change	internalizing	full449	449	0.0195	1.0165	0.8515	Exploratory candidate (spatial feature validation); not promoted. ΔR² vs original signed PSC-SD change +0.0187 (95% CI −0.0023 to 0.0405), not supported.	no
+internalizing/absolute_pscsd_change	internalizing	maxavail_449	449	0.0059	1.0306	0.856	Established reference model (primary internalizing reference).	yes
+internalizing/signed_emotional_change	internalizing	maxavail_425	425	0.0053	1.0175	0.8556	Exploratory candidate (emotion-aware benchmark); not promoted.	no
+externalizing/movie_standardized_pca_separate_penalty_m8	externalizing	frozen 449 development cohort	449	0.0502	0.8987	0.7421	Exploratory development candidate; not promoted.	yes
+internalizing/signed_gradient_change_age	internalizing	frozen 449 development cohort	449	0.02	1.0161	0.8523	Exploratory development candidate; not promoted.	yes
+internalizing/signed_emotional_change_catboost	internalizing	425 = frozen 449 ∩ participants with Positive and Negative emotion RMS maps (prior.BROAD)	425	0.0155	1.007	0.8508	Exploratory development candidate; not promoted.	no

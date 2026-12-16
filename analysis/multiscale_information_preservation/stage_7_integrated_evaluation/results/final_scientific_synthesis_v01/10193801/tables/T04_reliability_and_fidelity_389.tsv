@@ -1,0 +1,9 @@
+representation	within_signed_agreement	across_voxel_signed_agreement	regional_signed_agreement	signed_rms_retention	between_person_variance_retention	normalized_disagreement	opposite_subset_fidelity	disagreement_variance_ratio_median	disagreement_variance_ratio_total
+G0	0.632	0.555	0.931	1.137	1.0			1.0	1.0
+G0m	0.622	0.554	0.928	1.0	1.0	0.279	0.909	1.0	1.0
+G4	0.787	0.782	0.932	0.441	0.334	0.109	0.662	0.112	0.137
+G8	0.873	0.891	0.938	0.276	0.247	0.058	0.412	0.033	0.054
+G12	0.906	0.925	0.94	0.211	0.239	0.047	0.322	0.02	0.04
+D8	0.906	0.926	0.937	0.22	0.239	0.047	0.329	0.02	0.04
+F	0.573	0.433	0.888	0.75	0.475	0.382	0.821	0.68	0.657
+M	0.749	0.629	0.901	0.247	0.061	0.2	0.717	0.052	0.057
