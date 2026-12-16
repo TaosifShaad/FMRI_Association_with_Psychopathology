@@ -33,6 +33,8 @@ export ARCHIVE="$PWD/local/authorized-study-archive"
 | Development adapter with externalizing scores, and demographics | Stage 6 |
 | Archived K_O2 (Movie PSC-SD) and E9 (Movie PSC-SD + annotation RMS + sex) reference models with configuration, predictions, metrics and selections | Stage 6 |
 
+**Imaging inputs.** The study used RBC [`HBN_fMRIPrep-Func`](https://github.com/ReproBrainChart/HBN_fMRIPrep-Func) at commit `0185632b5b7e948421251ee229a02999606a1e6d`. These are fMRIPrep 25.0.0 `space-MNI152NLin6Asym_res-2_desc-preproc_bold` images with their brain masks and confounds, at TR 0.8 s, with no temporal filtering, nuisance regression or smoothing applied before this study's own preprocessing. The raw inventory used RBC `HBN_BIDS` at commit `053dfef3ec6179298ed3bbf39b54f8ec360df0d7`. Retrieve exactly these commits, because later RBC releases can differ. The RBC TR metadata notice does not affect these inputs. The [root README](../../README.md#4-dataset) gives the evidence and the DataLad commands.
+
 ## Source files that must keep their bytes
 
 Several replay checks compare source files with recorded SHA-256 values. Do not edit these files.

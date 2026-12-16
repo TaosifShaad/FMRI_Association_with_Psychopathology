@@ -38,12 +38,54 @@ External software and atlases:
 
 ## 4. Dataset
 
-The study uses paired Rest and MovieTP scans acquired at TR 0.8 s. Each condition requires a preprocessed BOLD NIfTI, a matching brain mask and a confounds TSV from fMRIPrep 25.0.0 in MNI152NLin6Asym space at 2 mm. Request access to HBN through the [Healthy Brain Network data portal](https://data.healthybrainnetwork.org/) and follow its data use and citation terms. Externalizing scores and demographics come from the HBN phenotypic data and require the same authorization.
+The study uses paired resting-state (Rest) and *The Present* movie-viewing (MovieTP) fMRI from the [Healthy Brain Network](https://fcon_1000.projects.nitrc.org/indi/cmi_healthy_brain_network/MRI_EEG.html) (HBN; Alexander et al., 2017). It does not use raw HBN images. Its inputs are HBN functional derivatives preprocessed with fMRIPrep, distributed by [Reproducible Brain Charts](https://reprobrainchart.github.io/docs/get_data) (RBC; Shafiei et al., 2025) as the DataLad dataset [`HBN_fMRIPrep-Func`](https://github.com/ReproBrainChart/HBN_fMRIPrep-Func).
 
-| Source | Revision or input |
+**Provenance.** The following details were checked against the acquisition records and the pinned dataset.
+
+| Item | Value |
 | --- | --- |
-| [HBN BIDS](https://github.com/ReproBrainChart/HBN_BIDS) | `053dfef3ec6179298ed3bbf39b54f8ec360df0d7` |
-| [HBN fMRIPrep-Func](https://github.com/ReproBrainChart/HBN_fMRIPrep-Func) | `0185632b5b7e948421251ee229a02999606a1e6d` |
+| Derivative dataset | RBC `HBN_fMRIPrep-Func`, commit `0185632b5b7e948421251ee229a02999606a1e6d` (6 July 2026, part of RBC's fMRIPrep/XCP-D release of that date; still the upstream `main` on 15 December 2026) |
+| Raw inventory | RBC `HBN_BIDS`, commit `053dfef3ec6179298ed3bbf39b54f8ec360df0d7` (17 June 2024). Upstream has moved on since; pin this commit to reproduce the inventory. |
+| Preprocessing | fMRIPrep 25.0.0 (Esteban et al., 2019): head-motion correction, slice-timing correction, fieldmap-based susceptibility distortion correction, boundary-based coregistration, and a single resampling step to standard space. Full details are in the dataset's `logs/CITATION.md`. |
+| Files used per condition | `space-MNI152NLin6Asym_res-2_desc-preproc_bold.nii.gz`, the matching `desc-brain_mask.nii.gz` and `desc-confounds_timeseries.tsv` |
+| Grid | MNI152NLin6Asym, 2 mm isotropic, 91 × 109 × 91; TR 0.8 s; Rest 375 frames, MovieTP 250 frames |
+| Filtering before PSC-SD | None by RBC: `desc-preproc_bold` is not temporally filtered, nuisance-regressed or smoothed. The study applies its own censoring and nuisance regression (Section 6) and no temporal filter. RBC's XCP-D and C-PAC outputs and its QC tables were not used. |
+| Retrieved | 5,694 files (949 complete pairs) via DataLad/git-annex from the public `fcp-indi` S3 remote |
+
+**RBC TR notice.** RBC reports that a TR metadata error affected bandpass filtering in some functional derivatives. Affected releases have been withdrawn and are being replaced, so they may change. The inputs used here are not affected:
+
+- they come from fMRIPrep, not C-PAC;
+- no bandpass filter was applied by RBC or by this study;
+- the NIfTI headers of all 1,898 BOLD inputs (949 Rest, 949 MovieTP) record TR 0.8 s, and so do the BIDS sidecars that were checked;
+- the preprocessing requires a header TR of 0.8 ± 0.01 s.
+
+No published result was regenerated for this check.
+
+**Access.** The fMRIPrep derivatives are public. Clone the dataset and retrieve only the files needed:
+
+```bash
+datalad clone https://github.com/ReproBrainChart/HBN_fMRIPrep-Func.git local/HBN_fMRIPrep-Func
+git -C local/HBN_fMRIPrep-Func checkout 0185632b5b7e948421251ee229a02999606a1e6d
+cd local/HBN_fMRIPrep-Func
+datalad get sub-*/ses-1/func/*_task-rest_run-1_space-MNI152NLin6Asym_res-2_desc-preproc_bold.nii.gz      # Rest
+datalad get sub-*/ses-1/func/*_task-movieTP_space-MNI152NLin6Asym_res-2_desc-preproc_bold.nii.gz         # The Present
+```
+
+Replace `desc-preproc_bold.nii.gz` with `desc-brain_mask.nii.gz` to get the masks. For the confounds, use `*_task-<task>_desc-confounds_timeseries.tsv`. Some participants have only acquisition variants (`_acq-VARIANT…`). Section 5 builds the exact per-participant file list.
+
+Each BOLD file is about 0.7–1.05 GB, and the full set of pairs takes about 1.52 TiB. The externalizing scores and demographics come from the HBN phenotypic data, which HBN distributes separately under its own access terms.
+
+**Licence and citation.** HBN data are distributed under CC BY 4.0, but some participants' data are under CC BY-NC-SA, which excludes commercial use. RBC's `HBN_BIDS` dataset declares CC BY-NC-SA. Follow the HBN and RBC terms and cite:
+
+- Alexander LM, et al. An open resource for transdiagnostic research in pediatric mental health and learning disorders. *Sci Data* 4, 170181 (2017). https://doi.org/10.1038/sdata.2017.181
+- Shafiei G, et al. Reproducible Brain Charts: an open data resource for mapping brain development and its associations with mental health. *Neuron* 113, 3758–3779 (2025). https://doi.org/10.1016/j.neuron.2025.08.026
+- Esteban O, et al. fMRIPrep: a robust preprocessing pipeline for functional MRI. *Nat Methods* 16, 111–116 (2019). https://doi.org/10.1038/s41592-018-0235-4
+- The fMRIPrep boilerplate and software references in the dataset's `logs/CITATION.md`
+
+Other inputs:
+
+| Source | Use |
+| --- | --- |
 | [EmoCodes](https://emocodes.org/datasets/) | *The Present* annotation CSVs at 10 Hz and 1.2 Hz, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | [FSL atlas data](https://fsl.fmrib.ox.ac.uk/fsl/docs/other/datasets.html), [Yeo-7](https://www.freesurfer.net/fswiki/CorticalParcellation_Yeo2011) | Anatomical regions, network seeds and alignment references |
 
