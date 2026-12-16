@@ -1,0 +1,68 @@
+check	status	detail
+atlas_checksum_matches_frozen_plan	PASS	c1e03c06895a6f70fa22fb45e5e18db53637c02343fe519083add2cbfb75de81
+fsl_sources_lattice_aligned_with_production_grid	PASS	cort affine [-2.0, 0.0, 0.0, 90.0]; sub affine [-2.0, 0.0, 0.0, 90.0]
+label_correspondence_fsl_xml_vs_frozen_labels	PASS	63 labels in identical order
+atlas_equals_fsl_physical_reconstruction_C_order	PASS	0 mismatching cells of 56865627
+fortran_interpretation_disagrees_with_fsl	PASS	237202 mismatching cells
+corrected_F_rows_select_true_region_voxels	PASS	atlas_rows(atlas,'F') ↔ C rows via 3D coordinates
+production_grid_affine_equals_atlas_affine	PASS	[[2.0, 0.0, 0.0, -90.0], [0.0, 2.0, 0.0, -126.0], [0.0, 0.0, 2.0, -72.0], [0.0, 0.0, 0.0, 1.0]]
+production_masks_anatomically_aligned_with_mni_brain_mask	PASS	Dice 0.941 (20-participant intersection)
+previously_reported_median_dice_0p008_confirmed	PASS	median Dice 0.0082677165
+synthetic_shared:flat->3D coordinate (C)	PASS	
+synthetic_shared:flatten/reshape round trip (C)	PASS	
+synthetic_shared:regional aggregation correct with atlas_rows(..,'C') (C-flattened image)	PASS	
+synthetic_shared:flat->3D coordinate (F)	PASS	
+synthetic_shared:flatten/reshape round trip (F)	PASS	
+synthetic_shared:regional aggregation correct with atlas_rows(..,'F') (F-flattened image)	PASS	
+synthetic_shared:convert_flat C->F->C identity	PASS	
+synthetic_shared:deliberately incorrect order (raw C rows on F-flattened image) is detected	PASS	consistency check returned False
+synthetic_shared:strata: lower index wins overlaps, outside label elsewhere (F-order indices)	PASS	
+synthetic:stage5a_regional_code_with_corrected_rows_matches_3d_truth	PASS	
+synthetic:stage5a_regional_code_with_original_raw_rows_is_wrong (must fail)	PASS	original Stage 5A configuration detected as incorrect
+synthetic:regional_aggregation_selects_intended_physical_voxels	PASS	
+synthetic:mask_indexing_preserves_anatomical_assignment (coverage fractions)	PASS	
+synthetic:overlap_resolution_lower_index_and_outside_stratum	PASS	overlap voxels 24
+synthetic:original_strata_differ_from_anatomy (must fail)	PASS	
+synthetic:shuffle_moves_values_only_within_true_anatomical_stratum	PASS	
+synthetic:shuffle_identical_for_rest_and_movie	PASS	
+synthetic:shuffle_changes_order	PASS	
+synthetic:original_strata_shuffle_crosses_anatomical_regions (must fail)	PASS	
+synthetic:shuffle_preserves_valid_mask_and_stratum_distributions	PASS	
+synthetic:lattice_regions_corrected_rule_matches_3d_truth	PASS	
+synthetic:lattice_regions_original_rule_is_wrong (must fail)	PASS	
+synthetic:stage5b_regional_function_with_corrected_rows_matches_3d_truth	PASS	
+synthetic:physical_coordinate_lookup_with_flipped_source_affine	PASS	
+stage5b_nonregional_fidelity_reproduced_exactly (atlas-independent)	PASS	support, Pearson, Spearman, raw/centered RMS ratios
+A6_corrected_strata_equal_fsl_physical_labels	PASS	350893 union voxels
+summary:atlas_in_production_group_mask_true	INFO	0.8992430193033554
+summary:atlas_in_production_group_mask_as_used	INFO	0.7599210348878431
+summary:atlas_in_mni_brain_true	INFO	0.9832199136666644
+summary:atlas_in_mni_brain_as_used	INFO	0.7959280138466992
+summary:production_group_mask_dice_with_mni_brain	INFO	0.9411219705101407
+summary:voxels_label_differs_grid	INFO	187254
+summary:voxels_label_differs_within_atlas	INFO	187254
+summary:atlas_voxels_true	INFO	143861
+summary:overlap_voxels	INFO	63
+summary:voxels_label_differs_within_production_group_mask	INFO	148554
+summary:production_group_mask_voxels	INFO	214042
+summary:voxels_label_differs_within_mni_brain	INFO	156925
+summary:dice_median	INFO	0.00826771653543307
+summary:dice_min	INFO	0.0
+summary:dice_max	INFO	0.7956093868281605
+summary:dice_q25	INFO	0.0
+summary:dice_q75	INFO	0.22663719568537052
+summary:regions_dice_below_0p1	INFO	38
+summary:regions_dice_zero	INFO	29
+summary:centroid_displacement_median_mm	INFO	33.57742419044272
+summary:as_used_fraction_in_intended_region_median	INFO	0.00826771653543307
+summary:all_voxel_counts_preserved	INFO	True
+summary:dice_lattice_D4_median	INFO	0.009302325581395349
+summary:dice_lattice_D6_median	INFO	0.011494252873563218
+summary:dice_lattice_D8_median	INFO	0.0
+strata:union_voxels	INFO	350893
+strata:assignments_changed	INFO	183328
+strata:assignments_changed_fraction	INFO	0.5224612631200964
+strata:outside_atlas_fraction_original	INFO	0.6012032157951285
+strata:outside_atlas_fraction_corrected	INFO	0.5900146198413762
+"source:{""source"": ""cort"", ""source_shape"": [91, 109, 91], ""source_af"	INFO	"{""source"": ""cort"", ""source_shape"": [91, 109, 91], ""source_affine"": [[-2.0, 0.0, 0.0, 90.0], [0.0, 2.0, 0.0, -126.0], [0.0, 0.0, 2.0, -72.0], [0.0, 0.0, 0.0, 1.0]], ""lattice_aligned"": true, ""target_inside_fraction"": 1.0}"
+"source:{""source"": ""sub"", ""source_shape"": [91, 109, 91], ""source_aff"	INFO	"{""source"": ""sub"", ""source_shape"": [91, 109, 91], ""source_affine"": [[-2.0, 0.0, 0.0, 90.0], [0.0, 2.0, 0.0, -126.0], [0.0, 0.0, 2.0, -72.0], [0.0, 0.0, 0.0, 1.0]], ""lattice_aligned"": true, ""target_inside_fraction"": 1.0}"

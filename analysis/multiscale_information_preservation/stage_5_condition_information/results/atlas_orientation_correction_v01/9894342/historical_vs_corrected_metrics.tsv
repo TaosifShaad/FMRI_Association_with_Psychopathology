@@ -1,0 +1,106 @@
+configuration	metric	original	corrected	absolute_difference	original_interpretation	corrected_interpretation	conclusion_changes
+Q1	Corrected anatomical regional features outperform global intensity features (C2: A4 − A3b)	0.1893095768374164	0.24276169265033398	0.05345211581291759	supported increase (adj CI [0.127, 0.254])	supported increase (adj CI [0.183, 0.303])	False
+Q2	Voxel PCA outperforms anatomical summaries (C3: A5 − A4)	0.0155902004454342	-0.03786191536748329	0.05345211581291749	inconclusive (adj CI [-0.029, 0.060])	inconclusive (adj CI [-0.078, 0.004])	False
+Q3	Within-region shuffling reduces discrimination (C4: A5 − mean A6)	0.2776540460282107	0.17743132887899027	0.10022271714922043	supported increase (adj CI [0.210, 0.344])	supported increase (adj CI [0.120, 0.233])	False
+Q4	Anatomical features add information beyond A7 (C5: A8 − A7)	0.155902004454343	0.19376391982182628	0.03786191536748329	supported increase (adj CI [0.102, 0.209])	supported increase (adj CI [0.142, 0.249])	False
+A2	nested_paired_ordering_accuracy	0.5	0.5	0.0			see interpretation rows
+A2	nested_auroc	0.5	0.5	0.0			see interpretation rows
+A2	nested_ranking_loss	0.6931471805599453	0.6931471805599453	0.0			see interpretation rows
+A2	RU_to_CBIC_paired_ordering_accuracy	0.5	0.5	0.0			
+A2	CBIC_to_RU_paired_ordering_accuracy	0.5	0.5	0.0			
+A4	nested_paired_ordering_accuracy	0.8864142538975501	0.9398663697104677	0.05345211581291753			see interpretation rows
+A4	nested_auroc	0.7927292027321293	0.8259780457438207	0.0332488430116914			see interpretation rows
+A4	nested_ranking_loss	0.2916676921847889	0.218355554999053	0.0733121371857359			see interpretation rows
+A4	RU_to_CBIC_paired_ordering_accuracy	0.8688524590163934	0.9234972677595629	0.05464480874316946			
+A4	CBIC_to_RU_paired_ordering_accuracy	0.8646616541353384	0.924812030075188	0.06015037593984962			
+A8	nested_paired_ordering_accuracy	0.8975501113585747	0.9354120267260579	0.03786191536748329			see interpretation rows
+A8	nested_auroc	0.8157945645110888	0.8433192295673136	0.027524665056224862			see interpretation rows
+A8	nested_ranking_loss	0.2981359506031181	0.23707935400272534	0.061056596600392754			see interpretation rows
+A8	RU_to_CBIC_paired_ordering_accuracy	0.8743169398907104	0.9180327868852459	0.04371584699453557			
+A8	CBIC_to_RU_paired_ordering_accuracy	0.868421052631579	0.8984962406015038	0.03007518796992481			
+A6s1	nested_paired_ordering_accuracy	0.6191536748329621	0.7238307349665924	0.10467706013363032			see interpretation rows
+A6s1	nested_auroc	0.5567482304155238	0.5908105614555483	0.03406233104002454			see interpretation rows
+A6s1	nested_ranking_loss	0.6788820654688626	0.6633311232797849	0.01555094218907771			see interpretation rows
+A6s1	RU_to_CBIC_paired_ordering_accuracy	0.5956284153005464	0.6721311475409836	0.07650273224043713			
+A6s1	CBIC_to_RU_paired_ordering_accuracy	0.6240601503759399	0.650375939849624	0.02631578947368418			
+A6s2	nested_paired_ordering_accuracy	0.6302895322939867	0.7216035634743875	0.09131403118040082			see interpretation rows
+A6s2	nested_auroc	0.5569962450583084	0.5904583806627943	0.033462135604485965			see interpretation rows
+A6s2	nested_ranking_loss	0.6788059607949349	0.6632994683036565	0.015506492491278445			see interpretation rows
+A6s2	RU_to_CBIC_paired_ordering_accuracy	0.6010928961748634	0.6775956284153005	0.07650273224043713			
+A6s2	CBIC_to_RU_paired_ordering_accuracy	0.6203007518796992	0.6616541353383458	0.041353383458646586			
+A6s3	nested_paired_ordering_accuracy	0.623608017817372	0.7282850779510023	0.10467706013363032			see interpretation rows
+A6s3	nested_auroc	0.5584000079364686	0.5916190891910258	0.03321908125455719			see interpretation rows
+A6s3	nested_ranking_loss	0.6785852848282595	0.663198056723562	0.015387228104697503			see interpretation rows
+A6s3	RU_to_CBIC_paired_ordering_accuracy	0.5901639344262295	0.6721311475409836	0.08196721311475408			
+A6s3	CBIC_to_RU_paired_ordering_accuracy	0.6165413533834586	0.6616541353383458	0.045112781954887216			
+C1	paired_ordering_accuracy_difference	0.4020044543429844	0.4020044543429844	0.0	adj CI [0.362, 0.438]	adj CI [0.362, 0.438]	False
+C1	ranking_loss_difference	-0.2426265881548459	-0.2426265881548459	0.0	adj CI [-0.266, -0.217]	adj CI [-0.266, -0.217]	
+C2	paired_ordering_accuracy_difference	0.1893095768374164	0.24276169265033398	0.05345211581291759	adj CI [0.127, 0.254]	adj CI [0.183, 0.303]	False
+C2	ranking_loss_difference	-0.3242997036423163	-0.39761184082805223	0.07331213718573593	adj CI [-0.378, -0.264]	adj CI [-0.449, -0.329]	
+C3	paired_ordering_accuracy_difference	0.0155902004454342	-0.03786191536748329	0.05345211581291749	adj CI [-0.029, 0.060]	adj CI [-0.078, 0.004]	False
+C3	ranking_loss_difference	0.1588529002203105	0.2321650374060464	0.0733121371857359	adj CI [0.103, 0.205]	adj CI [0.160, 0.282]	
+C4	paired_ordering_accuracy_difference	0.2776540460282107	0.17743132887899027	0.10022271714922043	adj CI [0.210, 0.344]	adj CI [0.120, 0.233]	False
+C4	ranking_loss_difference	-0.2282371779589195	-0.21275562369723516	0.01548155426168435	adj CI [-0.251, -0.204]	adj CI [-0.234, -0.190]	
+C5	paired_ordering_accuracy_difference	0.155902004454343	0.19376391982182628	0.03786191536748329	adj CI [0.102, 0.209]	adj CI [0.142, 0.249]	False
+C5	ranking_loss_difference	-0.231893783876355	-0.2929503804767479	0.061056596600392865	adj CI [-0.278, -0.186]	adj CI [-0.355, -0.208]	
+C6	paired_ordering_accuracy_difference	0.1024498886414253	0.10244988864142535	4.163336342344337e-17	adj CI [0.055, 0.151]	adj CI [0.055, 0.151]	False
+C6	ranking_loss_difference	-0.1217348851299394	-0.12173488512993946	6.938893903907228e-17	adj CI [-0.152, -0.094]	adj CI [-0.152, -0.094]	
+A4 permutation (C=1)	observed_paired_ordering_accuracy	0.8864142538975501	0.9398663697104677	0.05345211581291753	p=0.0050	p=0.0050	False
+A4 permutation (C=1)	observed_auroc	0.7927292027321293	0.8259780457438207	0.0332488430116914	p=0.0050	p=0.0050	False
+decision	general_A4	1.0	1.0	0.0			False
+decision	general_A5	1.0	1.0	0.0			False
+decision	incremental_C5_anatomy	1.0	1.0	0.0			False
+decision	incremental_C6_voxel	1.0	1.0	0.0			False
+decision	incremental_C3_voxel_vs_region	0.0	0.0	0.0			False
+decision	spatial_organization_C4	1.0	1.0	0.0			False
+decision	portable_A1	0.0	0.0	0.0			False
+decision	portable_A3b	1.0	1.0	0.0			False
+decision	portable_A4	1.0	1.0	0.0			False
+decision	portable_A5	1.0	1.0	0.0			False
+decision	portable_A7	1.0	1.0	0.0			False
+decision	portable_A8	1.0	1.0	0.0			False
+decision	portable_A9	1.0	1.0	0.0			False
+decision	portable_A10a	1.0	1.0	0.0			False
+decision	portable_A10b	1.0	1.0	0.0			False
+decision	outcome_A_incremental_spatial	1.0	1.0	0.0			False
+decision	outcome_B_coarse_anatomy_sufficient	1.0	1.0	0.0			False
+decision	outcome_C_global_intensity_dominates	0.0	0.0	0.0			False
+decision	outcome_D_technical_dominates	0.0	0.0	0.0			False
+decision	outcome_E_weak_condition_information	0.0	0.0	0.0			False
+decision	outcome_F_mixed_or_inconclusive	1.0	0.0	1.0			True
+Stage 5B G4 (native_common_support)	rest_regional_mean_pearson_median	0.9984972955610565	0.9974715856380071	0.0010257099230494005			
+Stage 5B G4 (native_common_support)	rest_regional_rms_ratio_median	0.9654175574434276	0.9840368107604748	0.01861925331704717			
+Stage 5B G4 (native_common_support)	movie_regional_mean_pearson_median	0.9984946036261686	0.9973526131414935	0.001141990484675115			
+Stage 5B G4 (native_common_support)	movie_regional_rms_ratio_median	0.9659930068127558	0.984858352898869	0.018865346086113233			
+Stage 5B G4 (native_common_support)	movie_minus_rest_regional_mean_pearson_median	0.9923924604024917	0.992153112400081	0.00023934800241076637			
+Stage 5B G4 (native_common_support)	movie_minus_rest_regional_rms_ratio_median	0.4479082183744201	0.4924134243308082	0.04450520595638813			
+Stage 5B G8 (native_common_support)	rest_regional_mean_pearson_median	0.989755824518443	0.9841779039583823	0.0055779205600606785			
+Stage 5B G8 (native_common_support)	rest_regional_rms_ratio_median	0.9550813636172972	0.9936055441437927	0.03852418052649542			
+Stage 5B G8 (native_common_support)	movie_regional_mean_pearson_median	0.9898688127270752	0.9839659847789678	0.00590282794810737			
+Stage 5B G8 (native_common_support)	movie_regional_rms_ratio_median	0.9546702323200771	0.9937347476584848	0.03906451533840771			
+Stage 5B G8 (native_common_support)	movie_minus_rest_regional_mean_pearson_median	0.9701368964413907	0.961735053379569	0.008401843061821679			
+Stage 5B G8 (native_common_support)	movie_minus_rest_regional_rms_ratio_median	0.2945146642695933	0.344805263130078	0.0502905988604847			
+Stage 5B G12 (native_common_support)	rest_regional_mean_pearson_median	0.9728856362912927	0.9607549536842666	0.0121306826070261			
+Stage 5B G12 (native_common_support)	rest_regional_rms_ratio_median	0.9562713146878361	1.0096827409739642	0.05341142628612805			
+Stage 5B G12 (native_common_support)	movie_regional_mean_pearson_median	0.9732099558608259	0.9606037725967105	0.012606183264115445			
+Stage 5B G12 (native_common_support)	movie_regional_rms_ratio_median	0.9549539753309167	1.0095281572551948	0.0545741819242781			
+Stage 5B G12 (native_common_support)	movie_minus_rest_regional_mean_pearson_median	0.9371668983645614	0.9187753408833544	0.01839155748120691			
+Stage 5B G12 (native_common_support)	movie_minus_rest_regional_rms_ratio_median	0.2478091744942065	0.2979021527928793	0.05009297829867279			
+Stage 5B F (native_common_support)	rest_regional_mean_pearson_median	0.2634051284348614	0.2477452418466989	0.015659886588162503			
+Stage 5B F (native_common_support)	rest_regional_rms_ratio_median	0.21534912545605858	0.21073987352553664	0.004609251930521946			
+Stage 5B F (native_common_support)	movie_regional_mean_pearson_median	0.28369037784583934	0.2546078068238766	0.02908257102196271			
+Stage 5B F (native_common_support)	movie_regional_rms_ratio_median	0.21262067663141498	0.20593727852140462	0.006683398110010369			
+Stage 5B F (native_common_support)	movie_minus_rest_regional_mean_pearson_median	0.30968034898779795	0.20162777640413881	0.10805257258365913			
+Stage 5B F (native_common_support)	movie_minus_rest_regional_rms_ratio_median	0.7408546736809161	0.7367993293612161	0.004055344319700005			
+Stage 5B M (native_common_support)	rest_regional_mean_pearson_median	0.469162331432814	0.42304632893531136	0.04611600249750264			
+Stage 5B M (native_common_support)	rest_regional_rms_ratio_median	0.13743581939119506	0.15316294124487306	0.015727121853678			
+Stage 5B M (native_common_support)	movie_regional_mean_pearson_median	0.4858519942002902	0.42577513254183613	0.06007686165845405			
+Stage 5B M (native_common_support)	movie_regional_rms_ratio_median	0.137862699673782	0.15226490142154167	0.014402201747759663			
+Stage 5B M (native_common_support)	movie_minus_rest_regional_mean_pearson_median	0.5384186336377478	0.45863532955924363	0.07978330407850415			
+Stage 5B M (native_common_support)	movie_minus_rest_regional_rms_ratio_median	0.2531436965015955	0.271030704130233	0.017887007628637486			
+Stage 5B D8 (direct_sampled_coordinates)	rest_regional_mean_pearson_median	0.9260808396155445	0.9472194518492056	0.02113861223366109			
+Stage 5B D8 (direct_sampled_coordinates)	rest_regional_rms_ratio_median	0.9948597375682056	1.05257128967144	0.05771155210323453			
+Stage 5B D8 (direct_sampled_coordinates)	movie_regional_mean_pearson_median	0.92663305279837	0.9446245959140557	0.017991543115685626			
+Stage 5B D8 (direct_sampled_coordinates)	movie_regional_rms_ratio_median	0.9934540551828634	1.0492801639430374	0.05582610876017391			
+Stage 5B D8 (direct_sampled_coordinates)	movie_minus_rest_regional_mean_pearson_median	0.5721239744349521	0.6406255360133959	0.06850156157844378			
+Stage 5B D8 (direct_sampled_coordinates)	movie_minus_rest_regional_rms_ratio_median	0.33817223351355247	0.3700081059686294	0.03183587245507691			
