@@ -169,10 +169,10 @@ python -B scripts/preprocessing/stage_3/connectivity/scripts/stage_3_connectivit
 
 ```bash
 export ANALYSIS=analysis/multiscale_information_preservation
-export HBN_STAGE5A_RESULT="$PWD/local/stage5a_reference"
+export HBN_STAGE5A_RESULT="$PWD/local/results/condition_development"
 export HBN_TEMP_DIR="$PWD/local/work"
 mkdir -p "$HBN_TEMP_DIR"
-HBN_RUN_ID=1006 HBN_WORKERS=4 \
+HBN_WORKERS=4 \
   python -B "$ANALYSIS/stage_5_condition_information/scripts/multiscale_condition_information.py"
 ```
 
@@ -186,7 +186,7 @@ HBN_RUN_ID=1006 HBN_WORKERS=4 \
 | D8 | G12-filtered map sampled every fourth voxel (8 mm grid) |
 | Fine, intermediate, broad | G0m − G4, G4 − G8 and G8 |
 
-**Outputs.** `local/results/multiscale/<run-id>/` holds the representation inventory, fidelity and retention summaries, per-representation performance and the noninferiority comparisons. The temporal-subset confirmation and the locked benchmark reuse the representation selection.
+**Outputs.** `local/results/multiscale/` holds the representation inventory, fidelity and retention summaries, per-representation performance and the noninferiority comparisons. The temporal-subset confirmation and the locked benchmark reuse the representation selection.
 
 ## 9. Evaluation and analysis
 
@@ -230,7 +230,7 @@ ROOT="$archive" HBN_PROJECT_ROOT="$archive" \
 
 **Parameters.** Both experiments use PCA–ridge with the frozen five outer and four inner folds, selecting hyperparameters by pooled inner-validation squared error. Experiment 1 uses eight standardized components and includes the voxelwise and demographic comparisons. Experiment 2 selects 8–64 components and ridge α. [Stage 6](analysis/multiscale_information_preservation/stage_6_clinical_information/README.md) gives the full settings.
 
-**Outputs.** `local/results/movie_pscsd/<run>/` (`performance_summary.tsv`, `primary_comparison.tsv`) and `local/results/emotion_aware/<run>/experiment_B/` (`externalizing_performance_summary.tsv`, `externalizing_paired_contrasts.tsv`).
+**Outputs.** `local/results/movie_pscsd/` (`performance_summary.tsv`, `primary_comparison.tsv`) and `local/results/emotion_aware/experiment_B/` (`externalizing_performance_summary.tsv`, `externalizing_paired_contrasts.tsv`).
 
 ## 11. Results
 

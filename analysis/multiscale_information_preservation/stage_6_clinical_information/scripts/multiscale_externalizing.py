@@ -43,6 +43,8 @@ DEST = Path(os.environ["DEST"]) if os.getenv("DEST") else None
 WORKERS = int(os.getenv("SLURM_CPUS_PER_TASK", "4"))
 
 PLAN_FILE = SCRIPT_DIR.parent / "config/multiscale_externalizing.json"
+sys.path.insert(0, str(SOURCE_ANALYSIS / "shared"))
+import archive_runs  # noqa: E402  (archived run directories, config/archive_runs.json)
 MSI_ROOT = ROOT / "analysis/multiscale_information_preservation"
 RET = Path(os.environ.get("HBN_RETAINED_RESULTS", ROOT / "models/retained_validation_results"))
 KO2 = RET / "externalizing/movie_pscsd_standardized_pca"
@@ -51,11 +53,11 @@ PHENOTYPE = ROOT / "data/HBN_BIDS/study-HBN_desc-participants.tsv"
 COHORT_TSV = MSI_ROOT / "config/development_cohort_449.tsv"
 FOLDS_TSV = MSI_ROOT / "config/development_folds_449.tsv"
 COHORTS_JSON = MSI_ROOT / "config/cohorts.json"
-HIST_FEATURES = ROOT / "scripts/preprocessing/stage_3/emotion_aware/results/emotion_production_v01/8855623/anatomical_features.tsv"
+HIST_FEATURES = archive_runs.path("emotion_production", ROOT) / "anatomical_features.tsv"
 PROD = ROOT / "processed/variability_sd"
-S7B = MSI_ROOT / "stage_7_integrated_evaluation/results/final_scientific_synthesis_v01/10193801"
+S7B = archive_runs.path("final_synthesis", ROOT)
 S7B_SUMMARY = S7B / "final_representation_summary.tsv"
-LOCKED = MSI_ROOT / "stage_7_integrated_evaluation/results/locked_benchmark_v01/10188138"
+LOCKED = archive_runs.path("locked_benchmark", ROOT)
 
 EXPECTED = dict(
     roster="d86a97db2db0324355a2df68dd704cf525d548c43cb903dc3e9b9942ed7ec800",
@@ -446,7 +448,7 @@ def main():
     global DEST
     smoke = bool(SMOKE)
     if DEST is None:
-        DEST = SCRIPT_DIR.parents[3] / "local/results" / ("movie_pscsd" + ("_smoke" if smoke else "")) / JOB
+        DEST = SCRIPT_DIR.parents[3] / "local/results" / ("movie_pscsd" + ("_smoke" if smoke else ""))
     DEST.mkdir(parents=True, exist_ok=True)
     log(f"multiscale_externalizing job={JOB} smoke={SMOKE} workers={WORKERS} dest={DEST}")
     code_sha = sha(Path(__file__))

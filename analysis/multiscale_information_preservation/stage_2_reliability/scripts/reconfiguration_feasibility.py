@@ -28,6 +28,8 @@ from scipy.stats import rankdata, spearmanr
 
 ROOT = Path(os.getenv("HBN_PROJECT_ROOT", Path(__file__).resolve().parents[4]))
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1] / "shared"))
+import archive_runs  # noqa: E402  (archived run directories, config/archive_runs.json)
 EXPERIMENT = "reconfiguration_feasibility_v01"
 spec = importlib.util.spec_from_file_location("stage_2", Path(os.getenv("HBN_HISTORICAL_STAGE2", str(Path(__file__).resolve().parents[4] / "scripts/preprocessing/stage_2/scripts/stage_2.py"))))
 S2 = importlib.util.module_from_spec(spec)
@@ -46,8 +48,9 @@ SIGN_EPS = 0.1                  # PSC units: directional-agreement sensitivity e
 MIN_REGION_VOX, MIN_REGION_FRAC, MIN_PAIRS = 10, .5, 30
 SPACING = 2.0
 SHAPE = (91, 109, 91)
-ATLAS = Path(os.getenv("HBN_ATLAS", str(ROOT / "scripts/preprocessing/stage_3/ISC/results/isc_production_exp/7793951/frozen/atlas.npy")))
-ATLAS_PLAN = Path(os.getenv("HBN_ATLAS_PLAN", str(ROOT / "scripts/preprocessing/stage_3/ISC/results/isc_production_exp/7793951/frozen/plan.json")))
+ATLAS = Path(os.getenv("HBN_ATLAS", str(archive_runs.path("isc_atlas", ROOT) / "atlas.npy")))
+ATLAS_PLAN = Path(os.getenv("HBN_ATLAS_PLAN", str(archive_runs.path("isc_atlas", ROOT) / "plan.json")))
+OUTPUT = Path(os.getenv("HBN_OUTPUT_DIR", str(Path(__file__).resolve().parents[4] / "local/results/reliability_feasibility")))
 FROZEN_SPLIT = Path(os.getenv("HBN_FROZEN_SPLIT", str(ROOT / "metadata/stage4_predictive_benchmark_v01.json")))
 ADAPTER = Path(os.getenv("HBN_ADAPTER", str(ROOT / "models/cnn_isc/config/development_manifest.json")))
 PHENO = Path(os.getenv("HBN_PHENO", str(ROOT / "data/HBN_BIDS/study-HBN_desc-participants.tsv")))
@@ -1060,12 +1063,12 @@ def previous_evidence(dest):
               "confirmation participants, several acquisition variants.", "", stage_md(g), "",
               "No signed/absolute Rest-to-Movie change-map reliability, no across-participant regional reliability and no duration "
               "series were computed there.", ""]
-    C = ROOT / "scripts/preprocessing/stage_3/connectivity/results/connectivity_production_v01/9037663/split_half_reliability.tsv"
+    C = archive_runs.path("connectivity_production", ROOT) / "split_half_reliability.tsv"
     if C.exists():
         d = pd.read_csv(C, sep="\t", usecols=["representation", "condition", "scope", "spatial_r", "spearman_r"])
         g = d.groupby(["representation", "condition", "scope"]).agg(rows=("spatial_r", "size"), spatial_r_median=("spatial_r", "median"),
                                                                      spearman_median=("spearman_r", "median")).reset_index()
-        t += ["## Connectivity production split-half diagnostics (job 9037663) — NOT PSC-SD evidence", "",
+        t += [f"## Connectivity production split-half diagnostics (job {archive_runs.job('connectivity_production')}) — NOT PSC-SD evidence", "",
               "Seed/network FC and ReHo representations; listed for context only.", "", stage_md(g.head(40)), ""]
     t += ["## Regional temporal dynamics investigation (models/cnn_isc/results/stage4_regional_temporal_dynamics_investigation_report.md)", "",
           "Split-half agreement there concerns regional residual time-series amplitude, lag and RMSSD features (nonoverlapping original "
@@ -1186,10 +1189,10 @@ def report(dest, job, cfg, esum, reasons, psum, comp, prim, regtab, dur, assoc, 
 
 
 def main():
-    job = os.environ["HBN_RUN_ID"]
-    require(job.isdecimal(), "Supply a numeric HBN_RUN_ID")
+    job = os.environ.get("HBN_RUN_ID", "local")   # run label recorded in config and completion records
     require(hasattr(S2, "FROZEN"), "Supply the verified local Stage 2 replay module with HBN_HISTORICAL_STAGE2")
-    dest = HERE.parent / "results" / EXPERIMENT / job
+    dest = OUTPUT
+    dest.mkdir(parents=True, exist_ok=True)
     try:
         status = run(dest, job)
         status.update(experiment=EXPERIMENT, job_id=job, verification="PASS", peak_rss_mb_main=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
@@ -1204,6 +1207,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-# Submit (from the login node):
-# sacct -X -n -P -j "$JOB" -o JobIDRaw,State,ElapsedRaw,AllocCPUS,CPUTimeRAW,MaxRSS

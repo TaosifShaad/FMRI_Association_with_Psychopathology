@@ -34,6 +34,8 @@ ROOT = Path(os.getenv("HBN_PROJECT_ROOT", Path(__file__).resolve().parents[4]))
 HERE = Path(__file__).resolve()
 STAGE = HERE.parents[1]
 PROJECT = STAGE.parent
+sys.path.insert(0, str(PROJECT / "shared"))
+import archive_runs  # noqa: E402  (archived run directories, config/archive_runs.json)
 EXPERIMENT = "condition_information_baseline_v01"
 SMOKE = int(os.getenv("SMOKE", "0"))  # >0: per-site participant cap for the bounded pipeline smoke test
 RESULTS = HERE.parents[4] / "local/results" / ("condition_development" + ("_smoke" if SMOKE else ""))
@@ -42,8 +44,8 @@ COHORT = PROJECT / "config/development_cohort_449.tsv"
 FOLDS = PROJECT / "config/development_folds_449.tsv"
 COHORTS_JSON = PROJECT / "config/cohorts.json"
 SPLIT = Path(os.getenv("HBN_SPLIT", str(ROOT / "metadata/stage4_predictive_benchmark_v01.json")))
-ISC_PLAN = Path(os.getenv("HBN_ISC_PLAN", str(ROOT / "scripts/preprocessing/stage_3/ISC/results/isc_production_exp/7793951/frozen/plan.json")))
-ATLAS = Path(os.getenv("HBN_ATLAS", str(ROOT / "scripts/preprocessing/stage_3/ISC/results/isc_production_exp/7793951/frozen/atlas.npy")))
+ISC_PLAN = Path(os.getenv("HBN_ISC_PLAN", str(archive_runs.path("isc_atlas", ROOT) / "plan.json")))
+ATLAS = Path(os.getenv("HBN_ATLAS", str(archive_runs.path("isc_atlas", ROOT) / "atlas.npy")))
 QC = Path(os.getenv("HBN_QC", str(ROOT / "metadata/fmri_motion_qc_stage2_v01.csv")))
 POLICY = ROOT / "metadata/preprocessing_motion_policy_v02.json"
 PROD = Path(os.getenv("HBN_PROD", str(ROOT / "processed/variability_sd")))
@@ -878,12 +880,13 @@ def figure_all(dest, perf, contrasts, crossm, oof, cfgs_done, roster, techdiff, 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--resume", default=None)
+    ap.add_argument("--resume", nargs="?", const="checkpoint", default=None,
+                    help="resume from the checkpoint in the output directory")
     ap.add_argument("--allow-impl-change", action="store_true",
                     help="resume after report-only code fixes; config checksum must still match")
     a = ap.parse_args()
     job = os.getenv("HBN_RUN_ID", "local")
-    dest = RESULTS / (a.resume or job)
+    dest = RESULTS
     dest.mkdir(parents=True, exist_ok=True)
     ck = dest / "checkpoint"
     ck.mkdir(exist_ok=True)

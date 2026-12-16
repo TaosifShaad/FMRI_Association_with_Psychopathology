@@ -16,5 +16,6 @@ Each stage directory contains its driver scripts, a README and the aggregate res
 | --- | --- |
 | [shared/atlas_indexing.py](shared/atlas_indexing.py) | Atlas row ordering and plan verification for Stages 5–7 |
 | [shared/reproduction_consolidation.py](shared/reproduction_consolidation.py) | Consolidation of the methodological Stage 1–3 runs |
+| [shared/archive_runs.py](shared/archive_runs.py) | Resolves archived run directories from [config/archive_runs.json](config/archive_runs.json) |
 
-[`config/`](config/) holds the cohort roster hashes and the diagnostic, normalization and simulation settings. Participant identities, images, feature matrices and predictions are not included.
+[`config/`](config/) holds the cohort roster hashes, the diagnostic, normalization and simulation settings, and the map from descriptive run names to archived job directories (`archive_runs.json`). New runs write to `local/results/<name>/`. Participant identities, images, feature matrices and predictions are not included.

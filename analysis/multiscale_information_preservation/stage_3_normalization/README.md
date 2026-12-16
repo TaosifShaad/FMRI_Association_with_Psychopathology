@@ -10,7 +10,7 @@ The completed methodological feasibility run, the original Stage 2 preprocessing
 
 ## Execution
 
-Run the diagnostics and then the robustness driver. Both require `EXPERIMENT_NAME`, `HBN_RUN_ID` and `STAGE2_RESULT`. The robustness driver also requires `STAGE3_DIAG_RESULT`. [Commands](../REPRODUCIBILITY.md#methodological-stages-13-60-participants)
+Run the diagnostics and then the robustness driver. Both read the Stage 2 feasibility output from `STAGE2_RESULT` (default `local/results/reliability_feasibility/`). The robustness driver also reads the diagnostics output from `STAGE3_DIAG_RESULT` (default `local/results/reconfiguration_diagnostics/`). Outputs go to `local/results/reconfiguration_diagnostics/` and `local/results/normalization_robustness/`. [Commands](../REPRODUCIBILITY.md#methodological-stages-13-60-participants)
 
 ## Important parameters
 

@@ -7,9 +7,10 @@ Runs AFTER the three regenerated investigations (Stage 2 feasibility, Stage 3 di
 2. compares every regenerated scientific table with its historical counterpart (reproduction-only: the historical
    validation outputs are read ONLY when HISTORICAL_COMPARISON=1),
 3. writes Stage 4 consolidated spatial tables from the regenerated outputs (no recomputation),
-4. writes the Stage 6 clinical manifest from existing retained results (metrics/config only; no outcome values),
-5. writes reports/, reproduction_manifest.json and per-stage completion records.
-Lightweight (small tables + headers); run through the Slurm wrapper.
+4. writes a manifest of the retained exploratory clinical models from existing results (metrics/config only; no outcome values),
+5. writes the reproduction report, reproduction_manifest.json and per-stage completion records.
+Lightweight (small tables + headers). Inputs default to the regenerated runs under local/results/; all outputs are written
+to local/results/ (see REPRODUCIBILITY.md).
 """
 import hashlib
 import json
@@ -27,12 +28,15 @@ import pandas as pd
 PROJECT = Path(__file__).resolve().parents[1]
 ROOT = PROJECT.parents[1]
 sys.path.insert(0, str(PROJECT / "stage_2_reliability/scripts"))
+sys.path.insert(0, str(PROJECT / "shared"))
 import reconfiguration_feasibility as F  # noqa: E402  (Stage 2 loader hooks: S2 policy, cohort rows, paths)
+import archive_runs  # noqa: E402  (shared/: archived run directories, config/archive_runs.json)
 
 S2 = F.S2
 HIST = Path(os.getenv("HBN_HISTORICAL_RESULTS", "local/historical_results"))
-HIST_JOBS = dict(feasibility=("reconfiguration_feasibility_v01", "9128063"), diagnostics=("reconfiguration_diagnostics_v01", "9236822"),
-                 normalization=("normalization_robustness_v01", "9287169"))
+HIST_RUNS = dict(feasibility="historical_feasibility", diagnostics="historical_diagnostics", normalization="historical_normalization")
+LOCAL = ROOT / "local/results"
+OUT = Path(os.getenv("HBN_OUTPUT_DIR", str(LOCAL / "reproduction")))
 TOL_REL = 1e-5        # historical tables were serialized with up to 6 significant digits (%.6g); previously justified tolerance
 SKIP_COLS = re.compile(r"seconds|wall|cpu|rss|^job|_job$|elapsed", re.I)
 SKIP_FILES = {"log.txt", "completion.json", "config.json", "report.md", "previous_evidence.md", "simulation_config.json"}
@@ -150,7 +154,7 @@ def primary_rows(inv, hjob, njob, f, h, n, key, cols):
 
 # ============================================================================ Stage 1
 def stage1(new2, new_norm, roster, j2):
-    dest = PROJECT / "stage_1_representation_audit/results" / f"audit_{j2}"
+    dest = LOCAL / "representation_audit"
     dest.mkdir(parents=True, exist_ok=True)
     cfg = S2.load_policy()
     rep = read(new2 / "production_reproduction.tsv")
@@ -221,7 +225,7 @@ def stage1(new2, new_norm, roster, j2):
 
 # ============================================================================ Stage 4
 def stage4(new2, newd, newn, tag):
-    dest = PROJECT / "stage_4_spatial_information/results" / f"consolidated_{tag}"
+    dest = LOCAL / "spatial_information_reproduction"
     dest.mkdir(parents=True, exist_ok=True)
     pr = read(new2 / "participant_reliability.tsv")
     cond = pr[pr["budget"].eq("matched")].groupby(["strategy", "map"])[["pearson", "spearman", "nrmse"]].median().reset_index()
@@ -270,7 +274,8 @@ def stage4(new2, newd, newn, tag):
 
 # ============================================================================ Stage 6
 def stage6():
-    dest = PROJECT / "stage_6_clinical_information/results"
+    dest = LOCAL / "retained_clinical_manifest"
+    dest.mkdir(parents=True, exist_ok=True)
     base = Path(os.environ.get("HBN_RETAINED_RESULTS", ROOT / "models/retained_validation_results"))
     man = json.loads((base / "reproduction_manifest.json").read_text())
     rows = []
@@ -319,10 +324,13 @@ def independence_audit():
 def main():
     t0 = time.monotonic()
     q0 = quota()
-    j2, jd, jn = os.environ["STAGE2_JOB"], os.environ["DIAG_JOB"], os.environ["NORM_JOB"]
-    new = dict(feasibility=PROJECT / "stage_2_reliability/results/reconfiguration_feasibility_v01" / j2,
-               diagnostics=PROJECT / "stage_3_normalization/results/reconfiguration_diagnostics_v01" / jd,
-               normalization=PROJECT / "stage_3_normalization/results/normalization_robustness_v01" / jn)
+    new = dict(feasibility=Path(os.getenv("STAGE2_RESULT", str(LOCAL / "reliability_feasibility"))),
+               diagnostics=Path(os.getenv("STAGE3_DIAG_RESULT", str(LOCAL / "reconfiguration_diagnostics"))),
+               normalization=Path(os.getenv("STAGE3_NORM_RESULT", str(LOCAL / "normalization_robustness"))))
+    # run labels recorded by each regenerated run (provenance only; not part of any path)
+    j2, jd, jn = (str(json.loads((new[k] / "completion.json").read_text()).get("job_id", "local"))
+                  for k in ("feasibility", "diagnostics", "normalization"))
+    hist = {inv: (archive_runs.path(name, HIST), archive_runs.job(name)) for inv, name in HIST_RUNS.items()}
     roster = read(PROJECT / "config/methodological_roster_60.tsv")
     checks = []
     # frozen inputs: regenerated roster and temporal manifest equal the frozen copies
@@ -338,31 +346,32 @@ def main():
     # historical comparison (reproduction-only)
     summary, details, prim = [], [], []
     if os.environ.get("HISTORICAL_COMPARISON") == "1":
-        for inv, (exp, hj) in HIST_JOBS.items():
-            s, d = compare_dir(inv, HIST / exp / hj, new[inv], hj, new[inv].name)
+        for inv, (hdir, hj) in hist.items():
+            s, d = compare_dir(inv, hdir, new[inv], hj, new[inv].name)
             summary += s
             details += d
-        prim += compare_json("feasibility", "9128063", j2, "feasibility_decision.json", json.loads((HIST / "reconfiguration_feasibility_v01/9128063/feasibility_decision.json").read_text()),
+        prim += compare_json("feasibility", hist["feasibility"][1], j2, "feasibility_decision.json", json.loads((hist["feasibility"][0] / "feasibility_decision.json").read_text()),
                              json.loads((new["feasibility"] / "feasibility_decision.json").read_text()))
-        prim += compare_json("diagnostics", "9236822", jd, "diagnostic_decision.json", json.loads((HIST / "reconfiguration_diagnostics_v01/9236822/diagnostic_decision.json").read_text()),
+        prim += compare_json("diagnostics", hist["diagnostics"][1], jd, "diagnostic_decision.json", json.loads((hist["diagnostics"][0] / "diagnostic_decision.json").read_text()),
                              json.loads((new["diagnostics"] / "diagnostic_decision.json").read_text()))
-        prim += compare_json("normalization", "9287169", jn, "normalization_decision.json", json.loads((HIST / "normalization_robustness_v01/9287169/normalization_decision.json").read_text()),
+        prim += compare_json("normalization", hist["normalization"][1], jn, "normalization_decision.json", json.loads((hist["normalization"][0] / "normalization_decision.json").read_text()),
                              json.loads((new["normalization"] / "normalization_decision.json").read_text()), keys=["supported", "evidence", "previous", "promotion"])
         for inv, f, key, cols in (("diagnostics", "paired_diagnostic_comparisons.tsv", "contrast", ["estimate", "ci_low", "ci_high", "bonferroni_ci_low", "bonferroni_ci_high"]),
                                   ("normalization", "real_data_primary_contrasts.tsv", "contrast", ["estimate", "ci_low", "ci_high", "bonferroni_ci_low", "bonferroni_ci_high"]),
                                   ("normalization", "simulation_primary_contrasts.tsv", ["method", "role"], ["relative_rmse_change_vs_N0", "rel_ci_low", "rel_ci_high",
                                                                                                           "rel_bonferroni_ci_low", "rel_bonferroni_ci_high"])):
-            exp, hj = HIST_JOBS[inv]
-            prim += primary_rows(inv, hj, new[inv].name, f, read(HIST / exp / hj / f), read(new[inv] / f), key, cols)
-        g_h, g_n = read(HIST / "reconfiguration_feasibility_v01/9128063/gaussian_baseline_comparison.tsv"), read(new["feasibility"] / "gaussian_baseline_comparison.tsv")
-        prim += primary_rows("feasibility", "9128063", j2, "gaussian_baseline_comparison.tsv", g_h, g_n, "config",
+            hdir, hj = hist[inv]
+            prim += primary_rows(inv, hj, new[inv].name, f, read(hdir / f), read(new[inv] / f), key, cols)
+        g_h, g_n = read(hist["feasibility"][0] / "gaussian_baseline_comparison.tsv"), read(new["feasibility"] / "gaussian_baseline_comparison.tsv")
+        prim += primary_rows("feasibility", hist["feasibility"][1], j2, "gaussian_baseline_comparison.tsv", g_h, g_n, "config",
                              ["median_regional_spearman_signed", "regional_ci_low", "regional_ci_high", "voxel_signed_spearman_median", "amplitude_retention_median"])
     comp = pd.DataFrame(summary + prim + details)
-    rdir = PROJECT / "reports"
+    rdir = OUT
+    rdir.mkdir(parents=True, exist_ok=True)
     comp.to_csv(rdir / "reproduction_comparison.tsv", sep="\t", index=False)
     n_fail = int(comp["status"].ne("PASS").sum()) if len(comp) else 0
     checks.append(dict(check=f"historical vs regenerated comparison ({len(comp)} rows)", status="PASS" if n_fail == 0 else "FAIL", value=n_fail))
-    s4 = stage4(new["feasibility"], new["diagnostics"], new["normalization"], f"{j2}_{jd}_{jn}")
+    s4 = stage4(new["feasibility"], new["diagnostics"], new["normalization"], f"{j2}_{jd}_{jn}")  # tag kept for provenance text only
     s6, clin = stage6()
     indep = independence_audit()
     checks.append(dict(check="relocated implementations: no runtime path into models/reconfiguration_estimation/validation", status="PASS" if not indep else "FAIL",
@@ -371,7 +380,7 @@ def main():
         c = json.loads((d / "completion.json").read_text())
         checks.append(dict(check=f"{inv} completion status COMPLETE (feasibility convention: PASS), verification PASS, no stale error", status="PASS" if c.get("status") in ("COMPLETE", "PASS") and
                            c.get("verification") == "PASS" and "error" not in c else "FAIL"))
-    acct, rss = sacct([j2, jd, jn])
+    acct, rss = sacct([j for j in (j2, jd, jn) if j.isdecimal()]) if all(j.isdecimal() for j in (j2, jd, jn)) else (["not Slurm runs"], [])
     v = pd.DataFrame(checks)
     v.to_csv(rdir / "reproduction_verification.tsv", sep="\t", index=False)
     decisions = dict(feasibility=json.loads((new["feasibility"] / "feasibility_decision.json").read_text()).get("category"),
@@ -407,11 +416,9 @@ def main():
                     dependencies=dict(chain=f"{j2} -> {jd} (STAGE2_RESULT) -> {jn} (STAGE2_RESULT, STAGE3_DIAG_RESULT) -> consolidation",
                                       runtime_validation_paths=indep), sacct=acct, maxrss=rss, quota_consolidation_start=q0, quota_consolidation_end=quota(),
                     report_sha256=sha(rdir / "consolidated_reproduction_report.md"), seconds=time.monotonic() - t0)
-    (PROJECT / "reproduction_manifest.json").write_text(json.dumps(manifest, indent=2, default=str))
+    (OUT / "reproduction_manifest.json").write_text(json.dumps(manifest, indent=2, default=str))
     print(json.dumps(dict(verification=manifest["verification"], failures=n_fail, decisions=decisions), default=str), flush=True)
 
 
 if __name__ == "__main__":
     main()
-
-# Submit after the three investigations (see README for the full dependency chain):

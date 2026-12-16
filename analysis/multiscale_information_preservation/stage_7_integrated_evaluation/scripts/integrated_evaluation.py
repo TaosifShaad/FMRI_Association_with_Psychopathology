@@ -44,8 +44,10 @@ ROOT = Path(os.environ.get("ROOT", Path(__file__).resolve().parents[4])).resolve
 A = ROOT / "analysis/multiscale_information_preservation"
 JOB = os.environ.get("SLURM_JOB_ID", "local")
 SMOKE = os.environ.get("SMOKE", "0") not in ("", "0")
-DEST7 = Path(os.environ.get("DEST7", Path(__file__).resolve().parents[4] / "local/results/development_integration" / JOB))
-DEST4 = Path(os.environ.get("DEST4", Path(__file__).resolve().parents[4] / "local/results/spatial_information" / JOB))
+DEST7 = Path(os.environ.get("DEST7", Path(__file__).resolve().parents[4] / "local/results/development_integration"))
+DEST4 = Path(os.environ.get("DEST4", Path(__file__).resolve().parents[4] / "local/results/spatial_information"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "shared"))
+import archive_runs  # noqa: E402  (archived run directories, config/archive_runs.json)
 N_BOOT_CHECK = 2000 if SMOKE else 20000
 SEED_CHECK = 7202612  # independent verification stream (deliberately NOT the Stage 5B seed)
 MARGIN = 0.03
@@ -56,16 +58,13 @@ REPS13 = ["G0", "G0m", "G2", "G4", "G6", "G8", "G9", "G12", "D4", "D6", "D8", "F
 # ---------------------------------------------------------------------------------------------------------------
 # source registry and read logging
 # ---------------------------------------------------------------------------------------------------------------
-S2B = "stage_2_reliability/results/multiscale_reliability_confirmation_v01/9868863"
-S5B = "stage_5_condition_information/results/multiscale_condition_information_v01/9852405"
-COR = "stage_5_condition_information/results/atlas_orientation_correction_v01/9894342"
-S5A = "stage_5_condition_information/results/condition_information_baseline_v01/9360273"
-H4 = "stage_4_spatial_information/results/consolidated_9335499_9335500_9335501"
-S3D = "stage_3_normalization/results/reconfiguration_diagnostics_v01/9335500"
-S3N = "stage_3_normalization/results/normalization_robustness_v01/9335501"
-S2A = "stage_2_reliability/results/reconfiguration_feasibility_v01/9335499"
-S1 = "stage_1_representation_audit/results/audit_9335499"
-ISC_PLAN = ROOT / "scripts/preprocessing/stage_3/ISC/results/isc_production_exp/7793951/frozen/plan.json"
+# archived run directories (relative to the analysis folder); names and job numbers live in config/archive_runs.json
+_rel = lambda name: archive_runs.relpath(name, within=archive_runs.ANALYSIS)  # noqa: E731
+S2B, S5B, COR, S5A = (_rel("reliability_confirmation"), _rel("multiscale_development"), _rel("development"),
+                      _rel("condition_development"))
+H4, S3D, S3N = _rel("spatial_information_reproduction"), _rel("reconfiguration_diagnostics"), _rel("normalization_robustness")
+S2A, S1 = _rel("reliability_feasibility"), _rel("representation_audit")
+ISC_PLAN = archive_runs.path("isc_atlas", ROOT) / "plan.json"
 SPLIT = ROOT / "metadata/stage4_predictive_benchmark_v01.json"
 EMO = ROOT / "processed/emotion_aware/w2_rms_v01"
 

@@ -38,9 +38,10 @@ import reconfiguration_feasibility as F  # noqa: E402  (module import only; its 
 
 S2, ROOT, require, corr = F.S2, F.ROOT, F.require, F.corr
 EXPERIMENT = "reconfiguration_diagnostics_v01"
-RESULTS = HERE.parent / "results" / EXPERIMENT
-# [relocation: path] Stage 2 result directory of the regenerated feasibility run (set by the wrapper); frozen inputs from config/
-PREV = Path(os.environ.get("STAGE2_RESULT", str(PROJECT / "stage_2_reliability/results/reconfiguration_feasibility_v01/UNSET")))
+LOCAL = PROJECT.parents[1] / "local/results"
+OUTPUT = Path(os.environ.get("HBN_OUTPUT_DIR", str(LOCAL / "reconfiguration_diagnostics")))
+# Stage 2A feasibility output to build on (default: the regenerated run under local/results); frozen inputs from config/
+PREV = Path(os.environ.get("STAGE2_RESULT", str(LOCAL / "reliability_feasibility")))
 INPUTS = PROJECT / "config"
 ROSTER_SHA = "c22660cd275214de79bd8de4e575d148725ce83a8222f827f51d5c01c4e50475"
 SEED, BOOT = F.SEED, F.BOOT
@@ -1449,9 +1450,9 @@ def quota():
 
 
 def main():
-    if len(sys.argv) == 3 and sys.argv[1] == "--resume":
-        job = sys.argv[2]
-        dest = RESULTS / job
+    if len(sys.argv) >= 2 and sys.argv[1] == "--resume":
+        job = sys.argv[2] if len(sys.argv) == 3 else os.environ.get("HBN_RUN_ID", "local")
+        dest = OUTPUT
         with gzip.open(dest / "checkpoint.pkl.gz", "rb") as f:
             ck = pickle.load(f)
         out = report(dest, job, ck)
@@ -1461,9 +1462,9 @@ def main():
                   quota_after=quota(), report_sha256=F.sha(dest / "report.md"), **out)   # [relocation: reporting]
         (dest / "completion.json").write_text(json.dumps(F_clean(st), indent=2))
         return
-    job = os.environ["HBN_RUN_ID"]
-    require(os.environ.get("EXPERIMENT_NAME") == EXPERIMENT, "Run via the Slurm wrapper")
-    dest = RESULTS / job
+    job = os.environ.get("HBN_RUN_ID", "local")   # run label recorded in config and completion records
+    dest = OUTPUT
+    dest.mkdir(parents=True, exist_ok=True)
     q0 = quota()
     try:
         write_config(dest, job)
@@ -1483,7 +1484,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-# EXP=reconfiguration_diagnostics_v01
-# STAGE2_RESULT=$ROOT/analysis/multiscale_information_preservation/stage_2_reliability/results/reconfiguration_feasibility_v01/<STAGE2_JOB>
-# Reporting-only resume from the compact checkpoint (verifies roster, config and compute-stage checksums):

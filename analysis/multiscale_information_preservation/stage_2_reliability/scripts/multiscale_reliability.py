@@ -48,6 +48,8 @@ stage5_source = Path(os.environ.get("HBN_FROZEN_STAGE5_DIR",
                                        PROJECT / "stage_5_condition_information/scripts")).resolve()
 sys.path.insert(0, str(stage5_source))
 sys.path.insert(0, str(STAGE / "scripts"))
+sys.path.insert(0, str(PROJECT / "shared"))
+import archive_runs  # noqa: E402  (archived run directories, config/archive_runs.json)
 import multiscale_condition_information as msi  # noqa: E402  (Stage 5B; import has no side effects)
 ci, feas = msi.ci, msi.feas
 S2 = feas.S2
@@ -56,19 +58,19 @@ ROOT = ci.ROOT
 EXPERIMENT = "multiscale_reliability_confirmation_v01"
 SMOKE = int(os.getenv("SMOKE2B", "0"))       # >0: participants per site for the bounded smoke test
 RESULTS = HERE.parents[4] / "local/results" / ("reliability_confirmation" + ("_smoke" if SMOKE else ""))
-S5B_JOB = "9852405"
-S5B = PROJECT / "stage_5_condition_information/results/multiscale_condition_information_v01" / S5B_JOB
-S5A = PROJECT / "stage_5_condition_information/results/condition_information_baseline_v01/9360273"
+S5B_JOB = archive_runs.job("multiscale_development")
+S5B = archive_runs.path("multiscale_development", ROOT)
+S5A = archive_runs.path("condition_development", ROOT)
 S5B_IMPL_SHA = "337ae90f19ef0ec9417eddf998ab87b2a0d06675f8f604bc35ec2010bdc91326"
-HIST = STAGE / "results/reconfiguration_feasibility_v01/9335499"
-HIST_DIAG = PROJECT / "stage_3_normalization/results/reconfiguration_diagnostics_v01/9335500"
+HIST = archive_runs.path("reliability_feasibility", ROOT)
+HIST_DIAG = archive_runs.path("reconfiguration_diagnostics", ROOT)
 CONFIG_DIR = PROJECT / "config"
 COHORTS_JSON = CONFIG_DIR / "cohorts.json"
 TARGET = CONFIG_DIR / "confirmation_cohort_389.tsv"
 ROSTER60 = CONFIG_DIR / "methodological_roster_60.tsv"
 DEV449 = CONFIG_DIR / "development_cohort_449.tsv"
 HIST_MANIFEST = CONFIG_DIR / "temporal_subset_manifest.tsv.gz"
-ISC_PLAN = Path(os.getenv("HBN_ISC_PLAN", str(ROOT / "scripts/preprocessing/stage_3/ISC/results/isc_production_exp/7793951/frozen/plan.json")))
+ISC_PLAN = Path(os.getenv("HBN_ISC_PLAN", str(archive_runs.path("isc_atlas", ROOT) / "plan.json")))
 SPLIT = Path(os.getenv("HBN_SPLIT", str(ROOT / "metadata/stage4_predictive_benchmark_v01.json")))
 QC = Path(os.getenv("HBN_QC", str(ROOT / "metadata/fmri_motion_qc_stage2_v01.csv")))
 PHENO = Path(os.getenv("HBN_PHENO", str(ROOT / "data/HBN_BIDS/study-HBN_desc-participants.tsv")))   # usecols participant_id, age, sex only
@@ -929,14 +931,15 @@ def representation_selection(ni, cand):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--resume", default=None)
+    ap.add_argument("--resume", nargs="?", const="checkpoint", default=None,
+                    help="resume from the checkpoint in the output directory")
     ap.add_argument("--allow-impl-change", action="store_true")
     ap.add_argument("--output-dir", type=Path)
     args = ap.parse_args()
     if ci.sha(msi.__file__) != S5B_IMPL_SHA:
         ap.error("Exact replay requires the original Stage 5B bytes. See the Stage 2 README and HBN_FROZEN_STAGE5_DIR.")
     job = os.environ.get("HBN_RUN_ID", "local")
-    dest = args.output_dir or RESULTS / (args.resume or job)
+    dest = args.output_dir or RESULTS
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "figures").mkdir(exist_ok=True)
     ckdir = dest / "checkpoint"

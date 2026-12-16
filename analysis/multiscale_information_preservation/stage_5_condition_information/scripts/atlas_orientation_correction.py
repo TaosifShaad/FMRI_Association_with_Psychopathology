@@ -50,15 +50,17 @@ sys.path.insert(0, str(HERE.parent))
 import condition_information as ci  # noqa: E402  (Stage 5A, read-only reuse; import has no side effects)
 import multiscale_condition_information as msi  # noqa: E402  (Stage 5B, read-only reuse)
 import atlas_indexing as ai  # noqa: E402  (shared corrected atlas indexing)
+import archive_runs  # noqa: E402  (archived run directories, config/archive_runs.json)
 
 ROOT = ci.ROOT
 EXPERIMENT = "atlas_orientation_correction_v01"
 SMOKE = ci.SMOKE
 RESULTS = HERE.parents[4] / "local/results" / ("development" + ("_smoke" if SMOKE else ""))
-R5A_JOB, R5B_JOB, R2B_JOB, R2B_RESUME = "9360273", "9852405", "9868863", "9874000"
-R5A = STAGE / "results/condition_information_baseline_v01" / R5A_JOB
-R5B = STAGE / "results/multiscale_condition_information_v01" / R5B_JOB
-R2B = PROJECT / "stage_2_reliability/results/multiscale_reliability_confirmation_v01" / R2B_JOB
+R5A_JOB, R5B_JOB = archive_runs.job("condition_development"), archive_runs.job("multiscale_development")
+R2B_JOB, R2B_RESUME = archive_runs.job("reliability_confirmation"), archive_runs.RUNS["reliability_confirmation"]["resume_job"]
+R5A = archive_runs.path("condition_development", ROOT)
+R5B = archive_runs.path("multiscale_development", ROOT)
+R2B = archive_runs.path("reliability_confirmation", ROOT)
 S2B_SCRIPT = PROJECT / "stage_2_reliability/scripts/multiscale_reliability.py"
 S2A_SCRIPT = PROJECT / "stage_2_reliability/scripts/reconfiguration_feasibility.py"
 S3_SCRIPTS = [PROJECT / "stage_3_normalization/scripts/normalization_robustness.py",
@@ -66,7 +68,7 @@ S3_SCRIPTS = [PROJECT / "stage_3_normalization/scripts/normalization_robustness.
 ISC_SCRIPT = ROOT / "scripts/preprocessing/stage_3/ISC/scripts/stage_3_isc.py"
 CONN_SCRIPT = ROOT / "scripts/stage_3_connectivity.py"
 STAGE2_PROD = ROOT / "scripts/preprocessing/stage_2/scripts/stage_2.py"
-EMO = ROOT / "scripts/preprocessing/stage_3/emotion_aware/results/emotion_production_v01/8855623"
+EMO = archive_runs.path("emotion_production", ROOT)
 EMO_SCRIPT = ROOT / "scripts/preprocessing/stage_3/emotion_aware/scripts/stage_3_emotion.py"
 RETAINED = ROOT / "models/retained_validation_results"
 REHO = ROOT / "processed/regional_homogeneity/reho27_v01"
@@ -489,8 +491,9 @@ def phase_audit(A, V, ids):
                  f"; Fortran-order flattening occurrences: {len(lines(S2A_SCRIPT, F_ORDER))}",
                  "executed-version checksum not recorded; current source inspected (no Fortran flattening)",
                  "regional reliability valid"))
-    for s, job in zip(S3_SCRIPTS, ("9335501", "9335500")):
-        rec = json.loads((PROJECT / "stage_3_normalization/results" / (s.stem + "_v01") / job / "config.json").read_text()
+    for s in S3_SCRIPTS:
+        job = archive_runs.job(s.stem)
+        rec = json.loads((archive_runs.path(s.stem, ROOT) / "config.json").read_text()
                          ).get("implementation_sha256")
         pats = (r"atlas_any=atlas\.any\(0\)", r"\.ravel\(\)\[ctx\[\"flat\"\]\]") if "robust" in s.name else \
             (r"np\.flatnonzero\(r\) for r in atlas", r"region_of\[atlas\[j\]\] = j", r"flat = np\.flatnonzero\(prod\.ravel\(\)\)")
@@ -1179,7 +1182,8 @@ def frames_equal(a, b, keys, tol=1e-10):
 # ============================================================================ main
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--resume", default=None)
+    ap.add_argument("--resume", nargs="?", const="checkpoint", default=None,
+                    help="resume from the checkpoint in the output directory")
     ap.add_argument("--output-dir", type=Path, help="Local directory for a new run or its resume state")
     ap.add_argument("--synthetic-checks", action="store_true", help="Test atlas indexing and shuffling without study inputs")
     a = ap.parse_args()
@@ -1189,7 +1193,7 @@ def main():
             print(row["status"], row["check"], row["detail"])
         return int(any(row["status"] != "PASS" for row in rows))
     job = os.getenv("SLURM_JOB_ID", "local")
-    dest = a.output_dir or RESULTS / (a.resume or job)
+    dest = a.output_dir or RESULTS
     dest.mkdir(parents=True, exist_ok=True)
     ck = dest / "checkpoint"
     ck.mkdir(exist_ok=True)

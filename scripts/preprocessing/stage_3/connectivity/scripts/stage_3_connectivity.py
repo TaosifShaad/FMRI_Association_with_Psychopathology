@@ -1009,8 +1009,8 @@ def main():
             setattr(OPTIONS, name, path.absolute())
     run = OPTIONS.run
     ATLAS = OPTIONS.yeo_root
-    OUTPUTS = (run / "network_connectivity" / "yeo7_v01",
-               run / "regional_homogeneity" / "reho27_v01")
+    OUTPUTS = (run / "network_connectivity" / "yeo7",
+               run / "regional_homogeneity" / "reho27")
     if OPTIONS.mode == "prepare":
         prepare(run)
     elif OPTIONS.mode == "produce":

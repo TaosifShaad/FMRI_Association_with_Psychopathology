@@ -41,10 +41,12 @@ CLIN = ROOT / "models/multiscale_clinical"
 RET = Path(os.environ.get("HBN_RETAINED_RESULTS", ROOT / "models/retained_validation_results"))
 E9DIR = RET / "externalizing/emotion_movie_sex"
 EMO = ROOT / "processed/emotion_aware/w2_rms_v01"
-PRODRUN = ROOT / "scripts/preprocessing/stage_3/emotion_aware/results/emotion_production_v01/8855623"
 EMO_VALID = SCRIPT_DIR / "replay_support"
-S5B = ROOT / "analysis/multiscale_information_preservation/stage_5_condition_information/results/multiscale_condition_information_v01/9852405"
-CLIN_JOB = CLIN / "results/externalizing/movie_pscsd/multiscale_exp/10298902"
+sys.path.insert(0, str(SCRIPT_DIR.parents[1] / "shared"))
+import archive_runs  # noqa: E402  (archived run directories, config/archive_runs.json)
+PRODRUN = archive_runs.path("emotion_production", ROOT)
+S5B = archive_runs.path("multiscale_development", ROOT)
+CLIN_JOB = archive_runs.path("movie_pscsd", ROOT)
 
 sys.path.insert(0, str(SCRIPT_DIR))
 sys.path.insert(0, str(EMO_VALID))
@@ -235,7 +237,7 @@ def main():
     global DEST
     smoke = bool(SMOKE)
     if DEST is None:
-        DEST = SCRIPT_DIR.parents[3] / "local/results" / ("emotion_aware" + ("_smoke" if smoke else "")) / JOB
+        DEST = SCRIPT_DIR.parents[3] / "local/results" / ("emotion_aware" + ("_smoke" if smoke else ""))
     DEST.mkdir(parents=True, exist_ok=True)
     (DEST / "experiment_A").mkdir(exist_ok=True)
     (DEST / "experiment_B").mkdir(exist_ok=True)

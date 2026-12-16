@@ -21,7 +21,7 @@ ROOT="$ARCHIVE" HBN_PROJECT_ROOT="$ARCHIVE" \
   python -B analysis/multiscale_information_preservation/stage_6_clinical_information/scripts/multiscale_emotion.py
 ```
 
-Experiment 2 verifies the archived report of experiment 1. `DEST` overrides the output directory (default `local/results/movie_pscsd/<run>` and `local/results/emotion_aware/<run>`). `SLURM_JOB_ID` names the run and `SLURM_CPUS_PER_TASK` sets the worker count when present. The modules in [`replay_support/`](scripts/replay_support/) are imported by both drivers. They reproduce the reference models, demographic fits and annotation weights.
+Experiment 2 verifies the archived report of experiment 1. `DEST` overrides the output directory (default `local/results/movie_pscsd/` and `local/results/emotion_aware/`). `SLURM_JOB_ID`, when present, is recorded in the run's configuration and completion records, and `SLURM_CPUS_PER_TASK` sets the worker count when present. The modules in [`replay_support/`](scripts/replay_support/) are imported by both drivers. They reproduce the reference models, demographic fits and annotation weights.
 
 ## Important parameters
 

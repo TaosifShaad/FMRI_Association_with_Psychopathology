@@ -49,13 +49,15 @@ import integrated_evaluation as ie  # noqa: E402  (registry + helpers only; its 
 JOB = os.environ.get("SLURM_JOB_ID", "local")
 SMOKE = os.environ.get("SMOKE", "0") not in ("", "0")
 EXPERIMENT = "final_scientific_synthesis_v01" + ("_smoke" if SMOKE else "")
-DEST = Path(os.environ.get("DEST", SOURCE_ANALYSIS.parents[1] / "local/results/final_synthesis" / JOB))
+DEST = Path(os.environ.get("DEST", SOURCE_ANALYSIS.parents[1] / "local/results/final_synthesis"))
 SELF = Path(__file__).resolve()
 
-S7A = "stage_7_integrated_evaluation/results/integrated_development_evaluation_v01/10111715"
-S4C = "stage_4_spatial_information/results/spatial_information_consolidation_v01/10111715"
-AUD = "stage_7_integrated_evaluation/results/benchmark_independence_audit_v01/10184263"
-BEN = "stage_7_integrated_evaluation/results/locked_benchmark_v01/10188138"
+sys.path.insert(0, str(SOURCE_ANALYSIS / "shared"))
+import archive_runs  # noqa: E402  (archived run directories, config/archive_runs.json)
+_rel = lambda name: archive_runs.relpath(name, within=archive_runs.ANALYSIS)  # noqa: E731
+S7A, S4C = _rel("development_integration"), _rel("spatial_information")
+AUD, BEN = _rel("benchmark_independence_audit"), _rel("locked_benchmark")
+ATLAS_DIR = archive_runs.path("isc_atlas", ROOT)
 S2B, S5B, COR, S5A = ie.S2B, ie.S5B, ie.COR, ie.S5A
 S3D, S3N, S2A, S1 = ie.S3D, ie.S3N, ie.S2A, ie.S1
 
@@ -308,7 +310,7 @@ def sources():
         ("S2A_DECISION_JSON", "2A", "9335499", A / S2A / "feasibility_decision.json", "Stage 2A decision (also in 7A registry)", None),
         ("CLEANUP_RECEIPT", "storage", "-", ROOT / "metadata/storage_cleanup/cleanup_receipt_20261211.json",
          "deleted caches and regeneration instructions", None),
-        ("ATLAS_NPY", "atlas", "7793951", ROOT / "scripts/preprocessing/stage_3/ISC/results/isc_production_exp/7793951/frozen/atlas.npy",
+        ("ATLAS_NPY", "atlas", archive_runs.job("isc_atlas"), ATLAS_DIR / "atlas.npy",
          "frozen Harvard-Oxford atlas array (C-order rows)", None),
         ("ATLAS_INDEXING", "shared", "-", A / "shared/atlas_indexing.py", "shared atlas-indexing module (C-order)", None),
         ("PROVENANCE", "project", "-", A / "provenance_manifest.json", "permanent provenance (living document; read at start)", None),
@@ -1466,7 +1468,7 @@ def repro_manifest(V, reg):
                                    "config/feasibility_config_9128063.json", "config/diagnostics_config_9236822.json",
                                    "config/normalization_config_9287169.json", "config/simulation_config_9287169.json"]]
     configs += [f(ROOT / "metadata/stage4_predictive_benchmark_v01.json"),
-                f(ROOT / "scripts/preprocessing/stage_3/ISC/results/isc_production_exp/7793951/frozen/plan.json"),
+                f(ATLAS_DIR / "plan.json"),
                 f(f"{S5B}/config.json"), f(f"{BEN}/config.json"), f(f"{BEN}/approved_methodology_freeze.json")]
     results = {
         "Stage 1 representation audit": dict(job="9335499", dir=S1, retain=["report.md", "completion.json", "verification.tsv"]),
@@ -1491,7 +1493,7 @@ def repro_manifest(V, reg):
         required_inputs=dict(
             production_maps="processed/variability_sd/sub-<ID>/{rest_sd,movie_sd,shared_mask}.nii.gz (production Stage 2; frozen; must be retained)",
             raw_inputs="data/HBN_fMRIPrep-Func (fMRIPrep derivatives; needed only to regenerate production maps or temporal subsets)",
-            atlas=f(ROOT / "scripts/preprocessing/stage_3/ISC/results/isc_production_exp/7793951/frozen/atlas.npy"),
+            atlas=f(ATLAS_DIR / "atlas.npy"),
             atlas_note="rows are C-order flattened; index with shared/atlas_indexing.py",
             emotion_maps="processed/emotion_aware/w2_rms_v01 (Stage 6 only)"),
         scripts_and_wrappers=scripts, frozen_configurations=configs, authoritative_results=results,

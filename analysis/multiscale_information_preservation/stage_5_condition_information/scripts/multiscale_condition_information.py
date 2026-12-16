@@ -33,6 +33,8 @@ STAGE = HERE.parents[1]
 PROJECT = STAGE.parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(PROJECT / "stage_2_reliability/scripts"))
+sys.path.insert(0, str(PROJECT / "shared"))
+import archive_runs  # noqa: E402  (archived run directories, config/archive_runs.json)
 import condition_information as ci  # noqa: E402  (Stage 5A; main() guarded, import has no side effects)
 import reconfiguration_feasibility as feas  # noqa: E402  (Stage 2A; exact smooth()/fwhm_sigma())
 
@@ -40,8 +42,9 @@ ROOT = ci.ROOT
 EXPERIMENT = "multiscale_condition_information_v01"
 SMOKE = ci.SMOKE
 RESULTS = HERE.parents[4] / "local/results" / ("multiscale" + ("_smoke" if SMOKE else ""))
-REF_JOB = "9359324" if SMOKE else "9360273"
-REF_DIR = Path(os.getenv("HBN_STAGE5A_RESULT", str(STAGE / "results" / ("condition_information_baseline_v01" + ("_smoke" if SMOKE else "")) / REF_JOB)))
+_REF_RUN = "condition_development_smoke" if SMOKE else "condition_development"
+REF_JOB = archive_runs.job(_REF_RUN)
+REF_DIR = Path(os.getenv("HBN_STAGE5A_RESULT", str(archive_runs.path(_REF_RUN, ROOT))))
 STAGE5A_PROTECTED = [STAGE / "scripts/condition_information.py", *(
     REF_DIR / name for name in ("report.md", "out_of_fold_predictions.tsv.gz",
                                 "cross_site_predictions.tsv.gz", "config.json",
@@ -471,11 +474,12 @@ def synthetic_tests():
 # ============================================================================ main
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--resume", default=None)
+    ap.add_argument("--resume", nargs="?", const="checkpoint", default=None,
+                    help="resume from the checkpoint in the output directory")
     ap.add_argument("--allow-impl-change", action="store_true")
     a = ap.parse_args()
     job = os.getenv("HBN_RUN_ID", "local")
-    dest = RESULTS / (a.resume or job)
+    dest = RESULTS
     dest.mkdir(parents=True, exist_ok=True)
     ck = dest / "checkpoint"
     ck.mkdir(exist_ok=True)

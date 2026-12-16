@@ -32,8 +32,10 @@ from pathlib import Path
 
 import numpy as np
 
+import archive_runs  # same folder: archived run directories, config/archive_runs.json
+
 ROOT = Path(os.getenv("HBN_PROJECT_ROOT", os.getenv("ROOT", Path(__file__).resolve().parents[3])))
-FROZEN = ROOT / "scripts/preprocessing/stage_3/ISC/results/isc_production_exp/7793951/frozen"
+FROZEN = archive_runs.path("isc_atlas", ROOT)
 ATLAS = Path(os.getenv("HBN_ATLAS", FROZEN / "atlas.npy"))
 PLAN = Path(os.getenv("HBN_ATLAS_PLAN", FROZEN / "plan.json"))
 SHAPE = (91, 109, 91)

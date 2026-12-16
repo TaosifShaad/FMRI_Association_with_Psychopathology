@@ -48,10 +48,11 @@ import reconfiguration_diagnostics as D   # noqa: E402  (module import only)
 
 S2, ROOT, require, corr = F.S2, F.ROOT, F.require, F.corr
 EXPERIMENT = "normalization_robustness_v01"
-RESULTS = HERE.parent / "results" / EXPERIMENT
-# [relocation: path] regenerated Stage 2 feasibility and Stage 3 diagnostics result directories (set by the wrapper); frozen inputs from config/
-PREV = Path(os.environ.get("STAGE2_RESULT", str(PROJECT / "stage_2_reliability/results/reconfiguration_feasibility_v01/UNSET")))
-PREV_DIAG = Path(os.environ.get("STAGE3_DIAG_RESULT", str(HERE.parent / "results/reconfiguration_diagnostics_v01/UNSET")))
+LOCAL = PROJECT.parents[1] / "local/results"
+OUTPUT = Path(os.environ.get("HBN_OUTPUT_DIR", str(LOCAL / "normalization_robustness")))
+# regenerated Stage 2A feasibility and Stage 3 diagnostics outputs (default: local/results); frozen inputs from config/
+PREV = Path(os.environ.get("STAGE2_RESULT", str(LOCAL / "reliability_feasibility")))
+PREV_DIAG = Path(os.environ.get("STAGE3_DIAG_RESULT", str(LOCAL / "reconfiguration_diagnostics")))
 INPUTS = PROJECT / "config"
 ROSTER_SHA = D.ROSTER_SHA
 SEED, BOOT, ALPHA = 41973, 5000, .05
@@ -1445,10 +1446,9 @@ def run(dest, job, resume):
 
 
 def main():
-    resume = len(sys.argv) == 3 and sys.argv[1] == "--resume"
-    job = sys.argv[2] if resume else os.environ["HBN_RUN_ID"]
-    require(os.environ.get("EXPERIMENT_NAME") == EXPERIMENT, "Run via the Slurm wrapper")
-    dest = RESULTS / job
+    resume = len(sys.argv) >= 2 and sys.argv[1] == "--resume"
+    job = sys.argv[2] if resume and len(sys.argv) == 3 else os.environ.get("HBN_RUN_ID", "local")
+    dest = OUTPUT
     dest.mkdir(parents=True, exist_ok=True)
     q0 = quota()
     try:
@@ -1466,7 +1466,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-# EXP=normalization_robustness_v01
-# STAGE2_RESULT=...; STAGE3_DIAG_RESULT=$ROOT/analysis/multiscale_information_preservation/stage_3_normalization/results/reconfiguration_diagnostics_v01/<DIAG_JOB>
-# Resume from compact checkpoints (roster, config and compute-stage checksums verified):

@@ -1,0 +1,28 @@
+{
+  "description": "Archived run directories used only for exact replay and verification. Paths are relative to the archived project root (HBN_PROJECT_ROOT, or ROOT for the Stage 7 scripts) unless 'base' is 'historical', in which case they are relative to HBN_HISTORICAL_RESULTS. Directory names and job numbers are the recorded identities of the archived runs and are not renamed. New runs write to local/results/<experiment>/ without job numbers.",
+  "runs": {
+    "representation_audit": {"job": "9335499", "path": "analysis/multiscale_information_preservation/stage_1_representation_audit/results/audit_9335499"},
+    "reliability_feasibility": {"job": "9335499", "path": "analysis/multiscale_information_preservation/stage_2_reliability/results/reconfiguration_feasibility_v01/9335499"},
+    "reconfiguration_diagnostics": {"job": "9335500", "path": "analysis/multiscale_information_preservation/stage_3_normalization/results/reconfiguration_diagnostics_v01/9335500"},
+    "normalization_robustness": {"job": "9335501", "path": "analysis/multiscale_information_preservation/stage_3_normalization/results/normalization_robustness_v01/9335501"},
+    "spatial_information_reproduction": {"job": "9339796", "path": "analysis/multiscale_information_preservation/stage_4_spatial_information/results/consolidated_9335499_9335500_9335501"},
+    "spatial_information": {"job": "10111715", "path": "analysis/multiscale_information_preservation/stage_4_spatial_information/results/spatial_information_consolidation_v01/10111715"},
+    "reliability_confirmation": {"job": "9868863", "resume_job": "9874000", "path": "analysis/multiscale_information_preservation/stage_2_reliability/results/multiscale_reliability_confirmation_v01/9868863"},
+    "condition_development": {"job": "9360273", "path": "analysis/multiscale_information_preservation/stage_5_condition_information/results/condition_information_baseline_v01/9360273"},
+    "condition_development_smoke": {"job": "9359324", "path": "analysis/multiscale_information_preservation/stage_5_condition_information/results/condition_information_baseline_v01_smoke/9359324"},
+    "multiscale_development": {"job": "9852405", "path": "analysis/multiscale_information_preservation/stage_5_condition_information/results/multiscale_condition_information_v01/9852405"},
+    "development": {"job": "9894342", "path": "analysis/multiscale_information_preservation/stage_5_condition_information/results/atlas_orientation_correction_v01/9894342"},
+    "development_integration": {"job": "10111715", "path": "analysis/multiscale_information_preservation/stage_7_integrated_evaluation/results/integrated_development_evaluation_v01/10111715"},
+    "benchmark_independence_audit": {"job": "10184263", "path": "analysis/multiscale_information_preservation/stage_7_integrated_evaluation/results/benchmark_independence_audit_v01/10184263"},
+    "locked_benchmark": {"job": "10188138", "path": "analysis/multiscale_information_preservation/stage_7_integrated_evaluation/results/locked_benchmark_v01/10188138"},
+    "final_synthesis": {"job": "10193801", "path": "analysis/multiscale_information_preservation/stage_7_integrated_evaluation/results/final_scientific_synthesis_v01/10193801"},
+    "movie_pscsd": {"job": "10298902", "path": "models/multiscale_clinical/results/externalizing/movie_pscsd/multiscale_exp/10298902"},
+    "emotion_aware": {"job": "10385840", "path": "models/multiscale_emotion/results/emotion_preservation_exp/10385840"},
+    "isc_atlas": {"job": "7793951", "path": "scripts/preprocessing/stage_3/ISC/results/isc_production_exp/7793951/frozen"},
+    "emotion_production": {"job": "8855623", "path": "scripts/preprocessing/stage_3/emotion_aware/results/emotion_production_v01/8855623"},
+    "connectivity_production": {"job": "9037663", "path": "scripts/preprocessing/stage_3/connectivity/results/connectivity_production_v01/9037663"},
+    "historical_feasibility": {"job": "9128063", "base": "historical", "path": "reconfiguration_feasibility_v01/9128063"},
+    "historical_diagnostics": {"job": "9236822", "base": "historical", "path": "reconfiguration_diagnostics_v01/9236822"},
+    "historical_normalization": {"job": "9287169", "base": "historical", "path": "normalization_robustness_v01/9287169"}
+  }
+}
