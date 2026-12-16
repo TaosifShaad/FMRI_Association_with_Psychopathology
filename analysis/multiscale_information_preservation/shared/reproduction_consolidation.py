@@ -271,7 +271,7 @@ def stage4(new2, newd, newn, tag):
 # ============================================================================ Stage 6
 def stage6():
     dest = PROJECT / "stage_6_clinical_information/results"
-    base = ROOT / "models/retained_validation_results"
+    base = Path(os.environ.get("HBN_RETAINED_RESULTS", ROOT / "models/retained_validation_results"))
     man = json.loads((base / "reproduction_manifest.json").read_text())
     rows = []
     for key, m in man["models"].items():

@@ -44,7 +44,9 @@ STAGE = HERE.parents[1]                      # stage_2_reliability
 PROJECT = STAGE.parent                       # analysis/multiscale_information_preservation
 if os.getenv("SMOKE", "0") not in ("", "0"):
     raise SystemExit("Use SMOKE2B (not SMOKE): SMOKE alters the imported Stage 5A/5B constants")
-sys.path.insert(0, str(PROJECT / "stage_5_condition_information/scripts"))
+stage5_source = Path(os.environ.get("HBN_FROZEN_STAGE5_DIR",
+                                       PROJECT / "stage_5_condition_information/scripts")).resolve()
+sys.path.insert(0, str(stage5_source))
 sys.path.insert(0, str(STAGE / "scripts"))
 import multiscale_condition_information as msi  # noqa: E402  (Stage 5B; import has no side effects)
 ci, feas = msi.ci, msi.feas
@@ -929,9 +931,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--resume", default=None)
     ap.add_argument("--allow-impl-change", action="store_true")
+    ap.add_argument("--output-dir", type=Path)
     args = ap.parse_args()
+    if ci.sha(msi.__file__) != S5B_IMPL_SHA:
+        ap.error("Exact replay requires the original Stage 5B bytes. See the Stage 2 README and HBN_FROZEN_STAGE5_DIR.")
     job = os.environ.get("HBN_RUN_ID", "local")
-    dest = RESULTS / (args.resume or job)
+    dest = args.output_dir or RESULTS / (args.resume or job)
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "figures").mkdir(exist_ok=True)
     ckdir = dest / "checkpoint"

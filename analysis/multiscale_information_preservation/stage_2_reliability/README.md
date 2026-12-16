@@ -20,3 +20,17 @@ receipts, including the original selection and prediction artifacts,
 plus the immutable cohort and subset provenance. The original representative
 inputs and checkpoints are private. The atlas orientation audit's historical
 regional limitations remain documented.
+
+## Exact confirmation replay
+
+Stage 2B verifies the original Stage 5B source bytes and recorded source hash before reproducing the historical selection. The public Stage 5 directory provides [frozen Stage 5A/5B source files](../stage_5_condition_information/scripts/frozen_sources/) for use in a separate authorized replay tree. Their original file layout matters because the scripts resolve dependencies from their own location. Place the frozen source files at `analysis/multiscale_information_preservation/stage_5_condition_information/scripts/` inside that tree. Place the associated Stage 2A source and the frozen study inputs and outputs at their historical relative paths. Set `HBN_FROZEN_STAGE5_DIR` to that Stage 5 script directory if invoking the public Stage 2B entry point. The Stage 2B driver also resolves historical result and configuration directories relative to its own file, so use the published entry point at the matching Stage 2 location inside the authorized replay tree.
+
+From the root of that prepared tree, run:
+
+```bash
+ROOT="$PWD" HBN_RUN_ID=1007 HBN_WORKERS=1 \
+  python -B analysis/multiscale_information_preservation/stage_2_reliability/scripts/multiscale_reliability.py \
+  --output-dir "$PWD/local/reliability-confirmation"
+```
+
+The source hash, reference report hash and frozen cohort checks remain active. The initial 60-person consolidation can read the authorized retained-model bundle through `HBN_RETAINED_RESULTS` if it has been stored outside its original location. Published retained-model results are separately available in [prediction_models](../../../prediction_models/).
