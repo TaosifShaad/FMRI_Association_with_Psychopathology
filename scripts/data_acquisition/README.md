@@ -10,8 +10,8 @@ The study's inputs are HBN functional derivatives preprocessed with fMRIPrep 25.
 
 | Item | Recorded value |
 | --- | --- |
-| Derivatives | `HBN_fMRIPrep-Func` at `0185632b5b7e948421251ee229a02999606a1e6d` (6 July 2026; RBC's fMRIPrep/XCP-D release) |
-| Raw inventory | `HBN_BIDS` at `053dfef3ec6179298ed3bbf39b54f8ec360df0d7` (17 June 2024; upstream has newer commits) |
+| Derivatives | `HBN_fMRIPrep-Func` at `0185632b5b7e948421251ee229a02999606a1e6d` (RBC fMRIPrep release of 6 July 2026) |
+| Raw inventory | `HBN_BIDS` at `053dfef3ec6179298ed3bbf39b54f8ec360df0d7` (17 June 2024) |
 | Files | `ses-1` `space-MNI152NLin6Asym_res-2_desc-preproc_bold.nii.gz`, `desc-brain_mask.nii.gz` and `desc-confounds_timeseries.tsv` for `task-rest` and `task-movieTP` |
 | Grid | 91 × 109 × 91, 2 mm, TR 0.8 s (header and sidecar) |
 | Processing by fMRIPrep | Motion correction, slice-timing correction, fieldmap-based distortion correction, BBR coregistration and one-step resampling. No temporal filtering, nuisance regression or smoothing. Full boilerplate is in the dataset's `logs/CITATION.md`. |
@@ -23,7 +23,7 @@ The fMRIPrep derivatives are not affected by RBC's TR metadata notice:
 - every BOLD input used here has a header TR of 0.8 s;
 - [Stage 2](../preprocessing/stage_2/README.md) rejects headers outside 0.8 ± 0.01 s.
 
-Do not substitute the current upstream state, or another RBC pipeline, without rechecking file names, headers and the confounds columns. RBC's QC tables (`study-HBN_desc-*_qc.tsv`) were not used: participants were selected by the study's own motion QC. Licence and citation requirements are in the [main README](../../README.md#4-dataset).
+Use the pinned commits: other RBC releases or pipelines may differ in file names, headers and confounds columns. RBC's QC tables (`study-HBN_desc-*_qc.tsv`) were not used: participants were selected by the study's own motion QC. Licence and citation requirements are in the [main README](../../README.md#4-dataset).
 
 ## Commands
 
@@ -44,9 +44,9 @@ column. The raw inventory matches tracked Rest and MovieTP BOLD paths. The
 derivative inventory requires a preprocessed BOLD image, matching brain mask
 and confounds TSV for each acquisition. The BOLD and mask must be fMRIPrep 25.0.0
 MNI152NLin6Asym 2 mm derivatives. Prefer Rest run-1, otherwise select the first
-listed Rest path. Select the first listed MovieTP candidate. The historical
+listed Rest path. Select the first listed MovieTP candidate. The study's
 matcher did not impose a separate MovieTP tie-break when multiple complete
-acquisitions existed. Preserve local inventory order for historical replay.
+acquisitions existed. Preserve local inventory order to reproduce the study's selection.
 
 For selective retrieval, run the following from the publication repository root.
 The manifest paths are relative to the derivative checkout.

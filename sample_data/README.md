@@ -6,16 +6,9 @@
 
 The figure shows a single axial slice (z = 24 mm) through each representation. Rows show Rest, Movie (*The Present*) and Movie − Rest. Rest and Movie share one viridis colour scale, set from the 2nd–98th percentiles of G0 across both conditions. The difference row uses a symmetric diverging scale. Grey marks voxels outside the representation's support.
 
-## Why the example is synthetic
+## Data sources and licensing
 
-The study's inputs are HBN fMRIPrep derivatives distributed by Reproducible Brain Charts (RBC). The terms we found for redistributing participant-level derivatives were incomplete:
-
-- HBN distributes its data under CC BY 4.0, but a subset of the MRI data is under CC BY-NC-SA.
-- RBC's `HBN_BIDS` dataset declares CC BY-NC-SA.
-- `HBN_fMRIPrep-Func` declares no licence.
-- This repository has no licence of its own.
-
-Because redistribution of individual maps is not clearly permitted, no HBN image, derivative or identifier is included here. Authorized researchers can repeat every step on their own HBN data (see [Reproducing with HBN data](#reproducing-with-hbn-data)).
+The study's inputs are HBN fMRIPrep derivatives distributed by Reproducible Brain Charts (RBC). HBN data are distributed under CC BY 4.0, with a subset under CC BY-NC-SA. RBC's `HBN_BIDS` dataset declares CC BY-NC-SA. The sample therefore contains no HBN images, derivatives or identifiers. Researchers with access to HBN data can repeat every step on their own data (see [Reproducing with HBN data](#reproducing-with-hbn-data)), subject to the HBN and RBC terms.
 
 ## How the example was generated
 
@@ -27,7 +20,7 @@ Because redistribution of individual maps is not clearly permitted, no HBN image
    - a confounds TSV with motion, framewise displacement, aCompCor and nonsteady-state columns.
 
    Each target SD map is a smooth spatial field. For Movie, an occipital increase is added. Frames 0–1 are nonsteady. Rest frames 60, 61, 140 and 200, and Movie frames 90, 170 and 171, have FD > 0.5 mm. [`input/README.md`](input/README.md) describes the real inputs that these files stand in for.
-2. **PSC-SD.** The public [PSC-SD writer](../scripts/preprocessing/stage_3/variability_sd/README.md) runs with the production [motion policy](../config/preprocessing_motion_policy_v02.json), unchanged.
+2. **PSC-SD.** The [PSC-SD script](../scripts/preprocessing/stage_3/variability_sd/README.md) runs with the production [motion policy](../config/preprocessing_motion_policy_v02.json), unchanged.
 3. **Spatial representations.** These come from the Stage 5B `derive()` function and the Stage 2A mask-aware Gaussian, both unchanged.
 4. **Regional features.** The A4 features are computed with the Stage 5A loader on the ordered 63-region atlas.
 
@@ -51,7 +44,7 @@ Common properties:
 
 | File | Stage | Shape, voxel size | Contents |
 | --- | --- | --- | --- |
-| `psc_sd/rest_psc_sd.nii.gz`, `psc_sd/movie_psc_sd.nii.gz` | PSC-SD (Stage 3) | 91 × 109 × 91, 2 mm | Representation G0: standard deviation of the nuisance-regressed percent-signal-change series. The SD uses `n_retained − rank` degrees of freedom. Values are 0 outside the shared mask. These are the writer's `rest_sd`/`movie_sd` outputs, renamed. |
+| `psc_sd/rest_psc_sd.nii.gz`, `psc_sd/movie_psc_sd.nii.gz` | PSC-SD (Stage 3) | 91 × 109 × 91, 2 mm | Representation G0: standard deviation of the nuisance-regressed percent-signal-change series. The SD uses `n_retained − rank` degrees of freedom. Values are 0 outside the shared mask. The PSC-SD script writes them as `rest_sd`/`movie_sd`. |
 | `psc_sd/shared_mask.nii.gz` | PSC-SD (Stage 3) | 91 × 109 × 91, 2 mm | Rest mask ∩ Movie mask (1/0). |
 | `gaussian/common_support.nii.gz` | Multiscale (Stage 5B) | 91 × 109 × 91, 2 mm, uint8 | Common support C: shared mask AND kernel mass ≥ 0.5 at every Gaussian scale. G0m is G0 restricted to C. |
 | `gaussian/{rest,movie}_G{2,4,6,8,9,12}.nii.gz` | Multiscale (Stage 5B) | 91 × 109 × 91, 2 mm | Mask-aware Gaussian smoothing, G(map·mask)/G(mask), at FWHM 2, 4, 6, 8, 9 and 12 mm. σ (voxels) = FWHM / (2√(2 ln 2)) / 2 mm. The kernel is truncated at 4 SD with a constant-zero boundary and computed in float64. NaN outside C. |
@@ -93,8 +86,8 @@ The same seed reproduces the same maps. `--seed` gives a different synthetic par
 Authorized researchers can produce the same files for one of their own participants:
 
 1. Retrieve the participant's Rest and *The Present* derivatives as described in [`input/README.md`](input/README.md).
-2. Run [motion QC and preprocessing](../README.md#6-quality-control-and-preprocessing) and the [PSC-SD writer](../scripts/preprocessing/stage_3/variability_sd/README.md).
-3. Derive the representations from the writer's output, skipping the synthetic steps:
+2. Run [motion QC and preprocessing](../README.md#6-quality-control-and-preprocessing) and the [PSC-SD script](../scripts/preprocessing/stage_3/variability_sd/README.md).
+3. Derive the representations from the PSC-SD output, skipping the synthetic steps:
 
 ```bash
 python -B sample_data/scripts/make_synthetic_sample.py \

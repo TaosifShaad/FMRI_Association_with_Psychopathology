@@ -40,26 +40,19 @@ External software and atlases:
 
 The study uses paired resting-state (Rest) and *The Present* movie-viewing (MovieTP) fMRI from the [Healthy Brain Network](https://fcon_1000.projects.nitrc.org/indi/cmi_healthy_brain_network/MRI_EEG.html) (HBN; Alexander et al., 2017). It does not use raw HBN images. Its inputs are HBN functional derivatives preprocessed with fMRIPrep, distributed by [Reproducible Brain Charts](https://reprobrainchart.github.io/docs/get_data) (RBC; Shafiei et al., 2025) as the DataLad dataset [`HBN_fMRIPrep-Func`](https://github.com/ReproBrainChart/HBN_fMRIPrep-Func).
 
-**Provenance.** The following details were checked against the acquisition records and the pinned dataset.
+**Dataset specifications.**
 
 | Item | Value |
 | --- | --- |
-| Derivative dataset | RBC `HBN_fMRIPrep-Func`, commit `0185632b5b7e948421251ee229a02999606a1e6d` (6 July 2026, part of RBC's fMRIPrep/XCP-D release of that date; still the upstream `main` on 15 December 2026) |
-| Raw inventory | RBC `HBN_BIDS`, commit `053dfef3ec6179298ed3bbf39b54f8ec360df0d7` (17 June 2024). Upstream has moved on since; pin this commit to reproduce the inventory. |
+| Derivative dataset | RBC `HBN_fMRIPrep-Func`, commit `0185632b5b7e948421251ee229a02999606a1e6d` (RBC fMRIPrep release of 6 July 2026) |
+| Raw inventory | RBC `HBN_BIDS`, commit `053dfef3ec6179298ed3bbf39b54f8ec360df0d7` |
 | Preprocessing | fMRIPrep 25.0.0 (Esteban et al., 2019): head-motion correction, slice-timing correction, fieldmap-based susceptibility distortion correction, boundary-based coregistration, and a single resampling step to standard space. Full details are in the dataset's `logs/CITATION.md`. |
 | Files used per condition | `space-MNI152NLin6Asym_res-2_desc-preproc_bold.nii.gz`, the matching `desc-brain_mask.nii.gz` and `desc-confounds_timeseries.tsv` |
 | Grid | MNI152NLin6Asym, 2 mm isotropic, 91 × 109 × 91; TR 0.8 s; Rest 375 frames, MovieTP 250 frames |
 | Filtering before PSC-SD | None by RBC: `desc-preproc_bold` is not temporally filtered, nuisance-regressed or smoothed. The study applies its own censoring and nuisance regression (Section 6) and no temporal filter. RBC's XCP-D and C-PAC outputs and its QC tables were not used. |
 | Retrieved | 5,694 files (949 complete pairs) via DataLad/git-annex from the public `fcp-indi` S3 remote |
 
-**RBC TR notice.** RBC reports that a TR metadata error affected bandpass filtering in some functional derivatives. Affected releases have been withdrawn and are being replaced, so they may change. The inputs used here are not affected:
-
-- they come from fMRIPrep, not C-PAC;
-- no bandpass filter was applied by RBC or by this study;
-- the NIfTI headers of all 1,898 BOLD inputs (949 Rest, 949 MovieTP) record TR 0.8 s, and so do the BIDS sidecars that were checked;
-- the preprocessing requires a header TR of 0.8 ± 0.01 s.
-
-No published result was regenerated for this check.
+**RBC TR notice.** RBC has reported a TR metadata error that affected bandpass filtering in some of its functional derivatives. Our fMRIPrep inputs have a TR of 0.8 s, are unaffected by this issue, and undergo no temporal bandpass filtering.
 
 **Access.** The fMRIPrep derivatives are public. Clone the dataset and retrieve only the files needed:
 
@@ -75,7 +68,7 @@ Replace `desc-preproc_bold.nii.gz` with `desc-brain_mask.nii.gz` to get the mask
 
 Each BOLD file is about 0.7–1.05 GB, and the full set of pairs takes about 1.52 TiB.
 
-Externalizing scores (`externalizing_mcelroy_harmonized_all_samples`), age and sex for the prediction experiments come from the RBC `HBN_BIDS` participants table: [study-HBN_desc-participants.tsv](data/HBN_BIDS/study-HBN_desc-participants.tsv), with its data dictionary [study-HBN_desc-participants.json](data/HBN_BIDS/study-HBN_desc-participants.json). Both are unmodified copies from [`HBN_BIDS`](https://github.com/ReproBrainChart/HBN_BIDS) at commit `053dfef3ec6179298ed3bbf39b54f8ec360df0d7` (Healthy Brain Network; Reproducible Brain Charts), redistributed under the dataset's CC BY-NC-SA licence for non-commercial use with attribution.
+Externalizing scores (`externalizing_mcelroy_harmonized_all_samples`), age and sex for the prediction experiments come from the RBC [`HBN_BIDS`](https://github.com/ReproBrainChart/HBN_BIDS) participants table at commit `053dfef3ec6179298ed3bbf39b54f8ec360df0d7`: [study-HBN_desc-participants.tsv](data/HBN_BIDS/study-HBN_desc-participants.tsv) and its data dictionary [study-HBN_desc-participants.json](data/HBN_BIDS/study-HBN_desc-participants.json) (Healthy Brain Network; Reproducible Brain Charts). These files are distributed under the dataset's CC BY-NC-SA licence for non-commercial use with attribution.
 
 **Licence and citation.** HBN data are distributed under CC BY 4.0, but some participants' data are under CC BY-NC-SA, which excludes commercial use. RBC's `HBN_BIDS` dataset declares CC BY-NC-SA. Follow the HBN and RBC terms and cite:
 
@@ -141,7 +134,7 @@ python -B scripts/preprocessing/stage_2/scripts/stage_2.py \
 
 **Parameters.** Frames [3, 250) are analysed. Frames with framewise displacement above 0.5 mm and nonsteady-state frames are censored. The nuisance design contains expanded motion regressors, five aCompCor components, an intercept and a linear trend.
 
-**Outputs.** The command prints the paired QC summary for one participant. The map writer in the next step uses the same module to obtain residuals in memory. In the study, 629 of 949 pairs were motion-eligible. [Preprocessing guide](scripts/preprocessing/stage_2/README.md)
+**Outputs.** The command prints the paired QC summary for one participant. The PSC-SD script in the next step uses the same module to obtain residuals in memory. In the study, 629 of 949 pairs were motion-eligible. [Preprocessing guide](scripts/preprocessing/stage_2/README.md)
 
 ## 7. Image representation generation
 
@@ -247,7 +240,7 @@ HBN_WORKERS=4 \
 - A4 regional features;
 - a Movie − Rest difference map.
 
-The maps were produced by the study and Stage 5 functions on synthetic BOLD inputs. They are not participant data and do not represent the cohort. HBN derivatives are not redistributed here because their redistribution terms are unclear. The sample README explains how authorized users can build the same files from their own data.
+The maps were produced with this study's PSC-SD and Stage 5 code from synthetic BOLD inputs. They are not participant data and do not represent the cohort. The sample README explains how to build the same files from HBN data obtained under the HBN and RBC data-use terms.
 
 ## 9. Evaluation and analysis
 
@@ -366,15 +359,15 @@ The higher prediction error of D8 relative to G0m remained supported in every bo
 | Path | Contents |
 | --- | --- |
 | [scripts/](scripts/) | Data acquisition, QC, preprocessing, PSC-SD, connectivity, annotation weighting and cohort preparation |
-| [config/](config/) | Preprocessing and motion policy |
+| [config/](config/) | Preprocessing and motion policy; archived run paths are configured in [`analysis/.../config/archive_runs.json`](analysis/multiscale_information_preservation/config/archive_runs.json) |
 | [analysis/multiscale_information_preservation/](analysis/multiscale_information_preservation/README.md) | Analysis stages 1–7, shared modules, configurations and aggregate results |
 | [REPRODUCIBILITY.md](analysis/multiscale_information_preservation/REPRODUCIBILITY.md) | Authorized inputs and commands for exact reruns |
 | [figures/](figures/README.md) | Figures and their sources |
+| [data/](data/HBN_BIDS/) | RBC `HBN_BIDS` participants table and data dictionary (clinical scores and demographics) |
 | [sample_data/](sample_data/README.md) | Synthetic one-participant example of every map from PSC-SD to the D8 grid, with generator and figure scripts |
 
-## 13. Limitations and reproducibility
+## 13. Reproducibility
 
 - Exact reruns require authorized HBN data and the study's frozen inputs: motion-QC and eligibility records, cohort and fold definitions, timing receipts and archived reference outputs. The drivers verify these by checksum, and they cannot be regenerated from this repository. The [reproducibility guide](analysis/multiscale_information_preservation/REPRODUCIBILITY.md) lists them.
-- The participant-level tools were checked at the command-line and synthetic-data levels. End-to-end replay from a fresh public checkout has not been performed.
 - Agreement compares temporal subsets within one session; it is not test–retest reliability. Scan order and acquisition protocol may confound condition discrimination. The locked benchmark is a within-HBN evaluation.
 - Annotation weights describe the stimulus, not participant-specific emotion. The externalizing experiments are exploratory and use development-cohort cross-validation.

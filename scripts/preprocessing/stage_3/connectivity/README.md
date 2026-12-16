@@ -29,7 +29,7 @@ done
 ```
 
 `produce` also accepts one shard index (0–59). `final` consolidates the
-anatomical feature table `anatomical_features.tsv` and local QC. Historical production used separate network-connectivity and ReHo map
-roots. The portable runner places both trees under the supplied run directory.
-The synthetic estimator check passed. Full participant-level parity has not
-been verified for the portable runner.
+anatomical feature table `anatomical_features.tsv` and local QC. This runner places the network-connectivity and ReHo maps under the
+supplied run directory. Its estimators pass the synthetic `check` mode.
+Participant-level equivalence with the study's production run has not been
+established.

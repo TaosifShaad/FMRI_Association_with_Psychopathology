@@ -11,7 +11,7 @@ sum-of-squares estimator. Outputs are three float32 NIfTI files
 checks run identities, geometry and map integrity. No cleaned 4D files are
 written.
 
-Historical production yielded 627 accepted historical pairs. The original
-combined production implementation resides in the historical research tree.
-The standalone writer passed lightweight checks. Full participant-level
-numerical parity has not been verified.
+The study's production run accepted 627 pairs, using a combined
+implementation held in the study archive. This standalone script implements
+the same estimator with per-participant integrity checks. Participant-level
+numerical equivalence with the production run has not been established.

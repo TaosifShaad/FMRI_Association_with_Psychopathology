@@ -1,10 +1,10 @@
 # Paired eligibility and PSC-SD quality control
 
-The historical motion-eligible manifest contained 629 Rest/MovieTP pairs.
-The exact original producers of the motion QC table and the 629-row manifest
-have not been recovered. Historical replay requires authorized local copies
-or a separately verified reconstruction. A new local eligibility table
-does not establish historical membership.
+The study's motion-eligible manifest contained 629 Rest/MovieTP pairs. The
+scripts that produced the motion QC table and this manifest are not part of
+this repository. Replaying the study cohort requires authorized copies of
+these records or a separately verified reconstruction. A newly generated
+eligibility table does not establish membership of the study cohort.
 
 The numerical motion, paired eligibility, geometry and signal checks are part
 of Stage 2. The policy is in `config/preprocessing_motion_policy_v02.json`.

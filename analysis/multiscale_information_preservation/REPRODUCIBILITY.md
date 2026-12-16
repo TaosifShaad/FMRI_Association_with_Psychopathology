@@ -45,7 +45,7 @@ Several replay checks compare source files with recorded SHA-256 values. Do not 
 | [`locked_benchmark.py`](stage_5_condition_information/scripts/locked_benchmark.py) | The final synthesis verifies its hash against the benchmark record. |
 | [`replay_support/`](stage_6_clinical_information/scripts/replay_support/) | Modules imported by both Stage 6 drivers to reproduce the reference models and annotation weights. |
 
-The public copies of the other drivers and of [`shared/atlas_indexing.py`](shared/atlas_indexing.py) differ from the archived bytes, mainly in their path and output handling. The locked benchmark and the final synthesis hash the archived copies under `ROOT`, not the public ones. The anatomical-alignment driver records whether each current source equals the executed one, but it does not stop on a difference.
+The repository copies of the other drivers and of [`shared/atlas_indexing.py`](shared/atlas_indexing.py) differ from the archived bytes, mainly in their path and output handling. The locked benchmark and the final synthesis hash the archived copies under `ROOT`, not the repository copies. The anatomical-alignment driver records whether each current source equals the executed one, but it does not stop on a difference.
 
 ## Public results and archived run directories
 
@@ -176,4 +176,4 @@ ROOT="$ARCHIVE" DEST="$PWD/local/results/final_synthesis" \
   python -B "$ANALYSIS/stage_7_integrated_evaluation/scripts/final_synthesis.py"
 ```
 
-The public drivers report the final aligned estimates and the two Stage 6 experiments. The synthesis reads the accepted integration outputs from the archive, so its checks compare against the archived integration driver rather than the public copy. A byte-exact copy of the archived synthesis report requires the archived synthesis driver.
+The repository drivers report the final aligned estimates and the two Stage 6 experiments. The synthesis reads the accepted integration outputs from the archive, so its checks compare against the archived integration driver rather than the repository copy. A byte-exact copy of the archived synthesis report requires the archived synthesis driver.

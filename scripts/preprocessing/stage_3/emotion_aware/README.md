@@ -3,8 +3,8 @@
 These maps use stimulus-content annotations of The Present, with nominal
 zero-shift alignment. They do not measure participant-specific emotions.
 Obtain the 10 Hz and companion 1.2 Hz CSVs from
-[EmoCodes](https://emocodes.org/datasets/). The codes used in the original
-study were supplied under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+[EmoCodes](https://emocodes.org/datasets/). The annotations used in this
+study are distributed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 Credit the source and indicate any changes.
 
 W2 holds annotations on 0.1-second bins, applies the normalized nonnegative
@@ -31,6 +31,6 @@ done
 ```
 
 Keep maps, metadata, anatomical features, control features and worklists local.
-Historical production established the original availability
-counts. Archived trace equality and end-to-end numerical parity for this
-runner remain unverified.
+The availability counts reported in this study come from its production run.
+Trace equality and end-to-end numerical equivalence between this runner and
+that run have not been established.

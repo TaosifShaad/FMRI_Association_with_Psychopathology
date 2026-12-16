@@ -1,7 +1,7 @@
 # Development cohort and anatomical atlas
 
-The historical workflow went from 627 accepted pairs to 488 original
-development participants, then 449 after nominal zero-shift MovieTP admission.
+In this study, the cohort went from 627 accepted pairs to 488 development
+participants, then 449 after nominal zero-shift MovieTP admission.
 The 425-person subset used by selected emotion models additionally requires
 both Positive and Negative representations. The tool projects the original
 folds onto admitted development participants. It does not generate a new split
@@ -25,7 +25,8 @@ versions that match the configuration hashes.
 python scripts/cohort_preparation/scripts/prepare_cohort.py --config local/isc_config.json --split local/original_split.json --accepted-plan local/accepted_plan.json --stage2-manifest local/stage2_manifest.csv --project-root "$PWD" --mask-root local/psc_sd --atlas-root local/atlas_inputs --output-dir local/frozen --reference-plan local/original_isc_plan.json
 ```
 
-If historical absolute paths have moved, pass `--original-root` to rebase them.
+If archived absolute paths have moved, pass `--original-root` to rebase them.
 The command writes a private development plan and ordered 63-region atlas.
 The optional reference verifies development roster, fold-role and atlas
-identity. Exact historical reconstruction has not been demonstrated here.
+identity. Exact reconstruction of the study's plan from these inputs has not been
+demonstrated.

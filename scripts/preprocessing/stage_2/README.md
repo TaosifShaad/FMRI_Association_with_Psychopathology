@@ -12,7 +12,6 @@ python scripts/preprocessing/stage_2/scripts/stage_2.py --subject "$SUBJECT" --m
 The CLI summarizes eligibility. For computation, call
 `preprocess_participant(subject, config=policy)` with `cohort_qc_table`
 and optionally `project_root`. Iterate `Participant.residual_blocks()`
-to consume float64 residuals without writing a cleaned 4D image. The historical
-bounded replay harness checked frozen source, receipts and participant maps.
-It remains with the original research implementation and is independent of
-ordinary preprocessing.
+to consume float64 residuals without writing a cleaned 4D image. The bounded
+replay harness that checks frozen sources, receipts and participant maps is
+part of the study archive and is not required for ordinary preprocessing.
